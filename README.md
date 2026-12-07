@@ -27,9 +27,12 @@ damit Claude das Excel-Format immer einhält.
 
 ## Körperwerte (Fitdays-Waage)
 Tab „Körper“: Gewicht, Körperfett, Muskelmasse, Körperwasser, Viszeralfett, Grundumsatz u. a.
-- **Apple Health:** Fitdays → Apple Health erlauben. Health-App → Profilbild →
-  „Alle Gesundheitsdaten exportieren“ → „In Dateien sichern“ → in der App „Importieren“ → export.zip.
-  Übernommen werden Gewicht, Körperfett, BMI, fettfreie Masse. Mehrfach-Import erzeugt keine Duplikate.
-- **CSV:** Spalte „Datum“ (+ optional „Uhrzeit“) und Werte wie „Gewicht“, „Körperfett“, „Muskelmasse“.
-- **Von Hand:** „＋ Messung eintragen“ – für Werte, die nur Fitdays anzeigt.
+- **Kopieren & Einfügen:** In Fitdays die Werte kopieren → „＋ Messung eintragen“ →
+  „Aus Zwischenablage einfügen“ → erkannte Werte prüfen → speichern.
+- **Von Hand** oder als **CSV** (Spalte „Datum“ + Werte wie „Gewicht“, „Körperfett“).
 Die Entwicklung je Zyklus erscheint auch im „Bericht für Claude“.
+
+## Stoppuhr
+Tab „Stoppuhr“ wie bei iOS: Start/Stopp, Runden (schnellste grün, langsamste rot), Zurücksetzen.
+Läuft im Hintergrund weiter; eine kleine Anzeige unten rechts führt zurück.
+„Zyklen“ ist jetzt oben rechts im Tab „Plan“.

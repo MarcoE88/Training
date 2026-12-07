@@ -19,6 +19,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 const round2 = (n) => Math.round(n * 1000) / 1000;
 const fmt = (n, max = 2) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: max });
+const fmtIn = (n, max = 2) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: max, useGrouping: false });
 const kg = (n) => `${fmt(n)} kg`;
 const signedKg = (n) => `${n > 0 ? '+' : ''}${kg(n)}`;
 const pct = (p) => `${fmt(Math.round(p * 1000) / 10, 1)} %`;
@@ -182,8 +183,8 @@ const seg = (options, current, action, extra = '') =>
 
 function input(label, obj, key, type = 'text', placeholder = '') {
   let value = obj[key];
-  if (type === 'pct') value = fmt((value || 0) * 100, 1);
-  else if (type === 'num' || type === 'int') value = fmt(value);
+  if (type === 'pct') value = fmtIn((value || 0) * 100, 1);
+  else if (type === 'num' || type === 'int') value = fmtIn(value);
   const attrs = type === 'date' ? 'type="date"'
     : type === 'num' || type === 'pct' ? 'type="text" inputmode="decimal"'
       : type === 'int' ? 'type="text" inputmode="numeric"' : 'type="text"';
@@ -206,7 +207,7 @@ function stepper(label, obj, key, delta, { min = 0, unit = 'kg', type = 'num' } 
   const b = bind(obj);
   return `<div class="row field"><span>${label}</span><div class="stepper">
     <button class="round" data-action="inc" data-b="${b}" data-f="${key}" data-d="${-delta}" data-min="${min}">−</button>
-    <input type="text" inputmode="${type === 'int' ? 'numeric' : 'decimal'}" data-b="${b}" data-f="${key}" data-t="${type}" value="${esc(fmt(obj[key]))}">
+    <input type="text" inputmode="${type === 'int' ? 'numeric' : 'decimal'}" data-b="${b}" data-f="${key}" data-t="${type}" value="${esc(fmtIn(obj[key]))}">
     <button class="round" data-action="inc" data-b="${b}" data-f="${key}" data-d="${delta}" data-min="${min}">+</button>
     ${unit ? `<span class="muted">${unit}</span>` : ''}</div></div>`;
 }
@@ -314,7 +315,7 @@ const VIEWS = {};
 VIEWS.plan = () => {
   const c = currentCycle();
   if (!c) {
-    return { tab: 'plan', title: 'Trainingsplan', body: `
+    return { tab: 'plan', title: 'Trainingsplan', action: '<a class="act" href="#/cycles">Zyklen</a>', body: `
       <div class="empty"><div class="icon">🏋️</div><h2>Noch kein Trainingsplan</h2>
       <p>Übernimm deinen Plan „Workout Cycle 061 – 5/3/1 Pervertor“ oder lege einen leeren Zyklus an.</p></div>
       <a class="btn" href="#/import">Zyklus 061 übernehmen</a>
@@ -328,7 +329,7 @@ VIEWS.plan = () => {
 VIEWS.cycle = (id) => {
   const c = cycleById(id);
   if (!c) return VIEWS.cycles();
-  return cycleDetail(c, 'cycles', '#/cycles');
+  return cycleDetail(c, 'plan', '#/cycles');
 };
 
 function cycleDetail(c, tab, back = null) {
@@ -350,6 +351,7 @@ function cycleDetail(c, tab, back = null) {
   const days = sortedDays(c).map((d) => dayRow(c, d, w, `#/day/${c.id}/${d.id}/${w}`)).join('');
   return {
     tab, back, title: c.name,
+    action: back ? '' : '<a class="act" href="#/cycles">Zyklen</a>',
     body: `
       ${group('', statusCard(c) + notice)}
       ${group('Trainingsmax', lifts, `Hauptgewichte = TM × Wochen-%, abgerundet auf ${kg(c.roundingStep)}. Steigerung nach erfolgreichem Zyklus.`)}
@@ -468,7 +470,7 @@ VIEWS.settings = (cId) => {
   const c = cycleById(cId);
   if (!c) return VIEWS.cycles();
   return {
-    tab: 'cycles', back: `#/cycle-home/${c.id}`, title: 'Zyklus bearbeiten',
+    tab: 'plan', back: `#/cycle-home/${c.id}`, title: 'Zyklus bearbeiten',
     body: `
       ${group('Zyklus', input('Name', c, 'name') + input('Nummer', c, 'number', 'int') + input('Programm', c, 'program')
         + input('Start', c, 'startDate', 'date') + select('Dauer', c, 'durationWeeks', [[1, '1 Woche'], [2, '2 Wochen'], [3, '3 Wochen'], [4, '4 Wochen']], 'int'))}
@@ -503,7 +505,7 @@ VIEWS['new-cycle'] = (fromId) => {
   const lifts = dr.lifts.map((l) => {
     if (!prev) {
       return `<div class="row field"><input type="text" class="wide" data-b="${bind(l)}" data-f="name" data-t="text" value="${esc(l.name)}">
-        <input type="text" inputmode="decimal" style="max-width:70px" data-b="${bind(l)}" data-f="trainingMax" data-t="num" value="${fmt(l.trainingMax)}"><span class="muted">kg</span></div>`;
+        <input type="text" inputmode="decimal" style="max-width:70px" data-b="${bind(l)}" data-f="trainingMax" data-t="num" value="${fmtIn(l.trainingMax)}"><span class="muted">kg</span></div>`;
     }
     const newTm = l.success ? l.trainingMax + l.increment : l.trainingMax;
     return `<div class="row" style="display:block">
@@ -515,7 +517,7 @@ VIEWS['new-cycle'] = (fromId) => {
       ${l.logged !== null ? `<div class="tiny">Laut Protokoll in Woche 3 ${l.logged ? '' : 'nicht '}geschafft</div>` : ''}</div>`;
   }).join('');
   return {
-    tab: 'cycles', back: prev ? `#/cycle-home/${prev.id}` : '#/plan', title: 'Neuer Zyklus',
+    tab: 'plan', back: prev ? `#/cycle-home/${prev.id}` : '#/plan', title: 'Neuer Zyklus',
     body: `
       ${group('Zyklus', input('Name', dr, 'name') + input('Nummer', dr, 'number', 'int') + input('Start', dr, 'startDate', 'date'))}
       ${group('Trainingsmax', lifts, prev
@@ -574,7 +576,7 @@ VIEWS.workout = (cId, dId, wStr) => {
           <input type="text" data-b="${b}" data-f="reps" data-t="text" value="${esc(e.reps)}"> ${ex.unit ? esc(ex.unit) : 'Wdh.'}</div>
         ${e.weight > 0 || ex.weight > 0 ? `<div class="line">
           <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${-(ex.increment || 2.5)}" data-min="0">−</button>
-          <input type="text" inputmode="decimal" data-b="${b}" data-f="weight" data-t="num" value="${fmt(e.weight)}">
+          <input type="text" inputmode="decimal" data-b="${b}" data-f="weight" data-t="num" value="${fmtIn(e.weight)}">
           <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${ex.increment || 2.5}" data-min="0">+</button> kg</div>
           ${!ex.tmLift ? `<div class="line"><label><span class="switch"><input type="checkbox" data-r="1" data-b="${b}" data-f="progress" ${e.progress ? 'checked' : ''}><i></i></span>
             Obere Wdh. geschafft → nächste Woche ${signedKg(ex.increment || 2.5)}</label></div>` : ''}` : ''}
@@ -672,7 +674,7 @@ VIEWS.cycles = () => {
       <div class="tiny num">${esc(c.program)} · TM: ${tm}</div></div>`, `#/cycle/${c.id}`);
   }).join('');
   return {
-    tab: 'cycles', title: 'Zyklen',
+    tab: 'plan', back: '#/plan', title: 'Zyklen',
     body: `
       ${group('', list || row('<span class="muted">Noch keine Zyklen</span>'))}
       <button class="btn" data-action="xlsx-pick">📄 Excel-Plan importieren</button>
@@ -1219,7 +1221,7 @@ VIEWS.xlsx = () => {
   const days = p.days.map((d) => row(`<div class="grow"><div class="title">${weekdayName(d.weekday)}</div>
     <div class="sub">${d.mainLift ? `${esc(d.mainLift)} · ` : ''}${d.exercises.length} Übungen</div></div>`)).join('');
   return {
-    tab: 'cycles', back: '#/cycles', title: 'Excel-Import',
+    tab: 'plan', back: '#/cycles', title: 'Excel-Import',
     body: `
       ${group('Datei', row(`<div class="grow"><div class="title">${esc(p.fileName)}</div>
         <div class="sub">${p.number != null ? `Zyklus ${pad3(p.number)} · ` : ''}${esc(p.program)} · ${p.days.length} Tage · ${p.days.reduce((n, d) => n + d.exercises.length, 0)} Übungen</div></div>`))}
@@ -1647,22 +1649,22 @@ VIEWS.body = () => {
   const list = bodyList();
   const actions = `
     <a class="btn" href="#/body-edit/new">＋ Messung eintragen</a>
-    <button class="btn secondary" data-action="body-import">⬇︎ Importieren (Apple Health / CSV)</button>`;
+    <button class="btn secondary" data-action="body-import">⬇︎ CSV-Datei importieren</button>`;
   if (!list.length) {
     return {
       tab: 'body', title: 'Körper',
       body: `<div class="empty"><div class="icon">⚖️</div><h2>Noch keine Messungen</h2>
-        <p>Übernimm die Werte deiner Fitdays-Waage – per Apple-Health-Export, CSV oder von Hand.</p></div>
+        <p>Übernimm die Werte deiner Fitdays-Waage – kopieren &amp; einfügen, von Hand oder als CSV.</p></div>
         ${actions}
         ${group('So kommen die Fitdays-Werte in die App', `
-          <div class="row" style="display:block"><div class="title">Apple Health (automatisch: Gewicht, Körperfett, BMI, fettfreie Masse)</div>
-          <div class="sub">1. Fitdays → Ich/Einstellungen → Apple Health → Schreiben erlauben.<br>
-          2. Health-App → Profilbild → „Alle Gesundheitsdaten exportieren“ → „In Dateien sichern“.<br>
-          3. Hier „Importieren“ → export.zip wählen. Doppelte Messungen werden erkannt.</div></div>
-          <div class="row" style="display:block"><div class="title">Von Hand (alle Fitdays-Werte)</div>
-          <div class="sub">Viszeralfett, Körperwasser, Muskelmasse, Grundumsatz, Körperalter … aus der Fitdays-Auswertung abtippen.</div></div>
-          <div class="row" style="display:block"><div class="title">CSV</div>
-          <div class="sub">Tabelle mit Spalte „Datum“ und z. B. „Gewicht“, „Körperfett“, „Muskelmasse“ – Spalten werden automatisch erkannt.</div></div>`)}`,
+          <div class="row" style="display:block"><div class="title">Kopieren &amp; Einfügen</div>
+          <div class="sub">1. In Fitdays die Messung öffnen und die Werte kopieren.<br>
+          2. Hier „＋ Messung eintragen“ → „Aus Zwischenablage einfügen“.<br>
+          3. Erkannte Werte prüfen → speichern.</div></div>
+          <div class="row" style="display:block"><div class="title">Von Hand</div>
+          <div class="sub">Gewicht, Körperfett, Muskelmasse, Viszeralfett, Grundumsatz … einfach abtippen.</div></div>
+          <div class="row" style="display:block"><div class="title">CSV-Datei</div>
+          <div class="sub">Falls Fitdays eine Tabelle exportiert: Spalten wie „Datum“, „Gewicht“, „Körperfett“ werden automatisch erkannt.</div></div>`)}`,
     };
   }
 
@@ -1744,11 +1746,15 @@ VIEWS['body-edit'] = (id) => {
   const isNew = !m.id;
   const dateObj = isNew ? m : { get date() { return localDateTime(new Date(m.date)); }, set date(v) { m.date = new Date(v).toISOString(); } };
   const fields = BODY_FIELDS.map(([k, label, unit]) => `<label class="row field"><span>${label}${unit ? ` (${unit})` : ''}</span>
-    <input type="text" inputmode="decimal" data-b="${bind(m)}" data-f="${k}" data-t="numnull" value="${m[k] != null ? esc(fmt(m[k], 2)) : ''}" placeholder="–"></label>`).join('');
+    <input type="text" inputmode="decimal" data-b="${bind(m)}" data-f="${k}" data-t="numnull" value="${m[k] != null ? esc(fmtIn(m[k], 2)) : ''}" placeholder="–"></label>`).join('');
   return {
     tab: 'body', back: '#/body', title: isNew ? 'Neue Messung' : 'Messung',
     body: `
       ${group('', `<label class="row field"><span>Zeitpunkt</span><input type="datetime-local" data-b="${bind(dateObj)}" data-f="date" data-t="text" value="${esc(dateObj.date)}"></label>`)}
+      ${isNew ? group('Aus Fitdays einfügen', `<div class="row"><button class="textbtn" data-action="body-paste">📋 Aus Zwischenablage einfügen</button></div>
+        ${textarea(m, 'pasteText', 'Oder hier einfügen: In Fitdays Werte kopieren, hier lange drücken → „Einsetzen“')}
+        <div class="row"><button class="textbtn" data-action="body-parse">Werte erkennen</button></div>`,
+      'Erkannte Werte erscheinen unten – bitte kurz prüfen.') : ''}
       ${group('Werte aus Fitdays', fields, 'Leere Felder werden nicht gespeichert.')}
       ${isNew ? '<button class="btn" data-action="body-save">Messung speichern</button>'
         : `<button class="btn" data-action="body-done">Fertig</button><button class="btn danger" data-action="body-del" data-id="${m.id}">Messung löschen</button>`}`,
@@ -1799,6 +1805,169 @@ function bodyReportLines(c) {
   return lines;
 }
 
+// ---------- Stoppuhr (wie iOS) ----------
+const SW_KEY = 'sport531.stopwatch';
+const sw = (() => {
+  try { const s = JSON.parse(localStorage.getItem(SW_KEY)); if (s && Array.isArray(s.laps)) return s; } catch (e) { /* leer */ }
+  return { running: false, startedAt: 0, elapsed: 0, laps: [] };
+})();
+const swSave = () => { try { localStorage.setItem(SW_KEY, JSON.stringify(sw)); } catch (e) { /* voll */ } };
+const swTotal = () => sw.elapsed + (sw.running ? Date.now() - sw.startedAt : 0);
+const swLapsSum = () => sw.laps.reduce((a, b) => a + b, 0);
+const swCurrentLap = () => swTotal() - swLapsSum();
+
+function swFormat(ms) {
+  const cs = Math.floor(ms / 10) % 100;
+  const s = Math.floor(ms / 1000) % 60;
+  const m = Math.floor(ms / 60000) % 60;
+  const h = Math.floor(ms / 3600000);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${h ? `${h}:${two(m)}` : two(m)}:${two(s)},${two(cs)}`;
+}
+
+let wakeLock = null;
+async function swWakeLock() {
+  try {
+    if (sw.running && document.visibilityState === 'visible' && 'wakeLock' in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } else if (!sw.running && wakeLock) {
+      await wakeLock.release();
+      wakeLock = null;
+    }
+  } catch (e) { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', swWakeLock);
+
+function swLapRows() {
+  const n = sw.laps.length;
+  let best = -1;
+  let worst = -1;
+  if (n >= 2) {
+    best = sw.laps.indexOf(Math.min(...sw.laps));
+    worst = sw.laps.indexOf(Math.max(...sw.laps));
+  }
+  const rows = [];
+  if (sw.running || swTotal() > 0) {
+    rows.push(`<div class="sw-lap"><span>Runde ${n + 1}</span><span id="sw-lap-current">${swFormat(swCurrentLap())}</span></div>`);
+  }
+  for (let i = n - 1; i >= 0; i--) {
+    const cls = i === best ? 'green' : i === worst ? 'red' : '';
+    rows.push(`<div class="sw-lap ${cls}"><span>Runde ${i + 1}</span><span>${swFormat(sw.laps[i])}</span></div>`);
+  }
+  return rows.join('');
+}
+
+VIEWS.stopwatch = () => {
+  const total = swTotal();
+  const left = sw.running
+    ? '<button class="sw-btn gray" data-action="sw-lap">Runde</button>'
+    : total > 0 ? '<button class="sw-btn gray" data-action="sw-reset">Zurücksetzen</button>'
+      : '<button class="sw-btn gray" disabled>Runde</button>';
+  const right = sw.running
+    ? '<button class="sw-btn red" data-action="sw-toggle">Stopp</button>'
+    : '<button class="sw-btn green" data-action="sw-toggle">Start</button>';
+  return {
+    tab: 'stopwatch', title: 'Stoppuhr',
+    body: `
+      <div class="sw-time" id="sw-time">${swFormat(total)}</div>
+      <div class="sw-buttons">${left}${right}</div>
+      <div class="sw-laps">${swLapRows()}</div>`,
+  };
+};
+
+Object.assign(ACTIONS, {
+  'sw-toggle': () => {
+    if (sw.running) { sw.elapsed = swTotal(); sw.running = false; } else { sw.startedAt = Date.now(); sw.running = true; }
+    swSave(); swWakeLock(); render();
+  },
+  'sw-lap': () => { if (!sw.running) return; sw.laps.push(swCurrentLap()); swSave(); render(); },
+  'sw-reset': () => { if (sw.running) return; sw.elapsed = 0; sw.laps = []; swSave(); render(); },
+});
+
+// Laufende Anzeige aktualisieren, ohne die Seite neu aufzubauen.
+(function swTick() {
+  if (sw.running) {
+    const t = document.getElementById('sw-time');
+    if (t) t.textContent = swFormat(swTotal());
+    const l = document.getElementById('sw-lap-current');
+    if (l) l.textContent = swFormat(swCurrentLap());
+    const p = document.getElementById('sw-pill-time');
+    if (p) p.textContent = swFormat(swTotal());
+  }
+  requestAnimationFrame(swTick);
+}());
+
+// ---------- Fitdays-Werte aus kopiertem Text erkennen ----------
+const PASTE_RULES = [
+  ['visceral', /viszeral|visceral/i],
+  ['skeletalMuscle', /skelett|skeletal/i],
+  ['leanMass', /fettfrei|lean|fat.?free/i],
+  ['metabolicAge', /körperalter|koerperalter|stoffwechselalter|metabolic.?age|body.?age/i],
+  ['bmr', /grundumsatz|\bbmr\b|basal|stoffwechselrate/i],
+  ['protein', /protein|eiweiß|eiweiss/i],
+  ['bone', /knochen|bone/i],
+  ['water', /wasser|water|hydration/i],
+  ['bmi', /\bbmi\b/i],
+  ['bodyFat', /körperfett|koerperfett|body.?fat|fettanteil|fettrate|fat.?rate|^\s*fett\b/i],
+  ['muscle', /muskel|muscle/i],
+  ['weight', /gewicht|weight/i],
+];
+
+function parseFitdaysText(text) {
+  const lines = String(text || '').split(/\r?\n|\s{3,}|\t|;|\|/).map((l) => l.trim()).filter(Boolean);
+  const result = {};
+  const numRe = /(-?\d+(?:[.,]\d+)?)/;
+  lines.forEach((line, i) => {
+    const rule = PASTE_RULES.find(([, re]) => re.test(line));
+    if (!rule) return;
+    const [key] = rule;
+    if (result[key] != null) return;
+    // Zahl in derselben Zeile (nach der Bezeichnung) oder in der nächsten Zeile
+    const afterLabel = line.replace(rule[1], ' ');
+    let src = numRe.test(afterLabel) ? afterLabel : null;
+    if (!src) for (let j = i + 1; j <= i + 2 && j < lines.length; j++) if (numRe.test(lines[j]) && !PASTE_RULES.some(([, re]) => re.test(lines[j]))) { src = lines[j]; break; }
+    if (!src) return;
+    let v = parseNum(numRe.exec(src)[1]);
+    const hasPct = /%/.test(src);
+    const hasKg = /kg/i.test(src);
+    // Fettmasse in kg ist nicht der Körperfettanteil; Muskelrate in % nicht die Muskelmasse.
+    if (key === 'bodyFat' && hasKg && !hasPct) return;
+    if (key === 'muscle' && hasPct && !/masse|mass/i.test(line)) return; // Muskelrate (%) ist keine Muskelmasse
+    if ((key === 'weight' || key === 'muscle' || key === 'bone' || key === 'leanMass') && /\blbs?\b/i.test(src)) v = Math.round(v * 0.45359237 * 100) / 100;
+    if ((key === 'weight' || key === 'muscle' || key === 'bone' || key === 'leanMass') && /\bjin\b|斤/i.test(src)) v /= 2;
+    result[key] = v;
+  });
+  const dm = /(\d{4}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]\d{2,4})(?:\D{1,3}(\d{1,2}:\d{2}))?/.exec(text || '');
+  if (dm) {
+    const d = parseAnyDate(dm[2] ? `${dm[1]} ${dm[2]}` : dm[1]);
+    if (d) result.date = localDateTime(d);
+  }
+  return result;
+}
+
+function applyPastedText(text) {
+  const parsed = parseFitdaysText(text);
+  const keys = Object.keys(parsed).filter((k) => k !== 'date');
+  if (!keys.length) { alert('Im eingefügten Text wurden keine bekannten Werte gefunden (z. B. „Gewicht 79,3 kg“). Schick mir gern ein Beispiel, dann passe ich die Erkennung an.'); return; }
+  ui.bodyDraft = { ...(ui.bodyDraft || {}), ...parsed, pasteText: text };
+  render();
+  toast(`${keys.length} Werte erkannt – bitte prüfen`);
+}
+
+Object.assign(ACTIONS, {
+  'body-paste': async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text && text.trim()) { applyPastedText(text); return; }
+      alert('Die Zwischenablage ist leer. Kopiere die Werte in Fitdays und versuche es erneut – oder füge sie unten ins Textfeld ein.');
+    } catch (e) {
+      alert('Kein Zugriff auf die Zwischenablage. Tippe ins Textfeld unten, halte gedrückt und wähle „Einsetzen“.');
+    }
+  },
+  'body-parse': () => applyPastedText((ui.bodyDraft && ui.bodyDraft.pasteText) || ''),
+});
+
 // ---------- Router ----------
 const route = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 
@@ -1807,9 +1976,10 @@ const TAB_ICONS = {
   training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 12h11"/><rect x="3.5" y="8" width="3" height="8" rx="1"/><rect x="17.5" y="8" width="3" height="8" rx="1"/><path d="M2 10.5v3M22 10.5v3"/></svg>',
   history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
   body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9.5l1.5-2"/></svg>',
+  stopwatch: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M12 2.5V6M18.5 6.5l1.5-1.5"/></svg>',
   cycles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>',
 };
-const TABS = [['plan', 'Plan'], ['training', 'Training'], ['body', 'Körper'], ['history', 'Verlauf'], ['cycles', 'Zyklen']];
+const TABS = [['plan', 'Plan'], ['training', 'Training'], ['stopwatch', 'Stoppuhr'], ['body', 'Körper'], ['history', 'Verlauf']];
 
 function render() {
   bindings.clear();
@@ -1819,6 +1989,7 @@ function render() {
     <header class="bar">${view.back ? `<a class="back" href="${view.back}">‹ Zurück</a>` : '<span></span>'}
       <h1>${esc(view.title)}</h1>${view.action || '<span></span>'}</header>
     <main>${view.body}</main>
+    ${sw.running && view.tab !== 'stopwatch' ? `<a class="sw-pill" href="#/stopwatch">⏱ <span id="sw-pill-time">${swFormat(swTotal())}</span></a>` : ''}
     <nav class="tabs">${TABS.map(([id, label]) => `<a href="#/${id}" class="${view.tab === id ? 'on' : ''}">${TAB_ICONS[id]}<span>${label}</span></a>`).join('')}</nav>`;
 }
 
