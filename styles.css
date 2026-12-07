@@ -81,7 +81,7 @@ main {
   letter-spacing: 0.02em;
   color: var(--muted);
 }
-.group > .foot { margin: 6px 16px 0; font-size: 13px; color: var(--muted); }
+.group > .foot { margin: 6px 16px 0; font-size: 14.5px; color: var(--muted); }
 .card { background: var(--card); border-radius: 12px; overflow: hidden; }
 
 .row {
@@ -104,8 +104,8 @@ main {
 .row .chev { color: var(--faint); font-size: 22px; line-height: 1; margin-left: 4px; }
 .row .right { margin-left: auto; text-align: right; }
 .title { font-weight: 600; }
-.sub { font-size: 16px; font-weight: 600; color: var(--muted); }
-.tiny { font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.sub { font-size: 17px; font-weight: 600; color: var(--muted); }
+.tiny { font-size: 16px; font-weight: 600; color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 .bold { font-weight: 700; }
 .muted { color: var(--muted); }
@@ -246,7 +246,7 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
   background: var(--seg); border: 0; border-radius: 8px;
   padding: 6px 8px; width: 64px; text-align: center;
 }
-.entry .line label { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.entry .line label { display: flex; align-items: center; gap: 8px; font-size: 16px; }
 
 /* Leerer Zustand */
 .empty { text-align: center; padding: 60px 20px 20px; }
@@ -297,7 +297,7 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 }
 @keyframes fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
 
-.hint { font-size: 13px; color: var(--muted); padding: 0 4px; }
+.hint { font-size: 14.5px; color: var(--muted); padding: 0 4px; }
 
 /* Stoppuhr */
 .sw-time {
@@ -346,3 +346,4 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
   box-shadow: 0 4px 14px rgba(0,0,0,0.25);
 }
 .tiny b, .sub b { color: var(--text); font-weight: 700; }
+.row { font-size: 18px; }
