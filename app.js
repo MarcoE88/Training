@@ -1,0 +1,1367 @@
+'use strict';
+/* Sport – 5/3/1 Pervertor Trainingsplan (Web-App). Alle Daten bleiben lokal auf dem Gerät. */
+
+const SEED = {"number":61,"name":"Zyklus 061","program":"5/3/1 Pervertor","roundingStep":2.5,"barWeight":0.0,"pervertorSets":5,"notes":"Gewichte = nur Scheiben (Stange ~17 kg und Kurzhantelgriffe je 6 kg nicht mitgezählt). Plus-Sätze: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.","mainLifts":[{"name":"Kniebeuge","oneRepMax":155.0,"trainingMax":140.0,"previousTrainingMax":135.0,"increment":5.0,"order":0},{"name":"Bankdrücken","oneRepMax":95.0,"trainingMax":85.0,"previousTrainingMax":82.5,"increment":2.5,"order":1},{"name":"Kreuzheben","oneRepMax":160.0,"trainingMax":145.0,"previousTrainingMax":140.0,"increment":5.0,"order":2},{"name":"Military Press","oneRepMax":60.0,"trainingMax":55.0,"previousTrainingMax":52.5,"increment":2.5,"order":3}],"days":[{"weekday":1,"name":"Kniebeuge","mainLift":"Kniebeuge","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Romanian Deadlift","kind":"assistance","sets":3,"reps":"8","unit":"","weight":105.0,"increment":5.0,"remark":"kontrolliert","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Bulgarian Split Squat","kind":"assistance","sets":3,"reps":"8","unit":"","weight":0.0,"increment":2.5,"remark":"je Bein","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Shrugs","kind":"assistance","sets":3,"reps":"12","unit":"","weight":30.0,"increment":2.5,"remark":"je Hand, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":2,"name":"Bankdrücken","mainLift":"Bankdrücken","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Klimmzüge","kind":"assistance","sets":4,"reps":"6-10","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Schrägbankdrücken","kind":"assistance","sets":3,"reps":"8-12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Extensions","kind":"assistance","sets":3,"reps":"15","unit":"","weight":45.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Curls LH (Obergriff)","kind":"assistance","sets":3,"reps":"10-12","unit":"","weight":25.0,"increment":5.0,"remark":"Brachialis","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hanging Leg Raises","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"vom Freitag hierher","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":3,"name":"Military Press","mainLift":"Military Press","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Row","kind":"assistance","sets":4,"reps":"10","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dips","kind":"assistance","sets":3,"reps":"20","unit":"","weight":5.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Farmer's Walk KH","kind":"assistance","sets":3,"reps":"40","unit":"m","weight":30.0,"increment":2.5,"remark":"je Hand; Trapez + Griff","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Suitcase Carry KH","kind":"assistance","sets":3,"reps":"30","unit":"m","weight":30.0,"increment":2.5,"remark":"je Seite, aufrecht bleiben","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":4,"name":"Kreuzheben","mainLift":"Kreuzheben","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontkniebeuge","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Einarmiges Rudern","kind":"assistance","sets":3,"reps":"12","unit":"","weight":32.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Shrugs LH","kind":"assistance","sets":3,"reps":"12","unit":"","weight":100.0,"increment":5.0,"remark":"oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Zottman Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":2.5,"remark":"Brachialis, langsam ablassen","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":5,"name":"Core","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wipers","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hip Raise Twists","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Get Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Back Reach","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dead Bug","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"je Seite, unterer Rücken am Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Ab Roller","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Crunches","kind":"assistance","sets":3,"reps":"20","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hollow Hold","kind":"assistance","sets":3,"reps":"1","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"V-Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Liegendes Beinheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Superman Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":0.0,"increment":2.5,"remark":"Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":6,"name":"Schultern & Unterarme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Seitheben","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Flys","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Face Pulls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":17.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"YTW Raises","kind":"assistance","sets":2,"reps":"10","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"External Rotations","kind":"assistance","sets":3,"reps":"15","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Nackendrücken","kind":"assistance","sets":2,"reps":"12","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Trizepsdrücken stehend","kind":"assistance","sets":3,"reps":"15","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Kickbacks","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"Trizeps seitlicher Kopf, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plate Pinch Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Cross-Body Hammer Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":15.0,"increment":2.5,"remark":"Brachialis, je Arm","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":7,"name":"Arme","mainLift":"","exercises":[{"name":"Dumbbell Complex","kind":"assistance","sets":3,"reps":"8","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hang Cleans","kind":"assistance","sets":3,"reps":"8","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Arnold Press","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Biceps Curls","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hammer Curls","kind":"assistance","sets":4,"reps":"8-10","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":3,"deloadReps":"12","tmLift":"","tmPercent":0.0},{"name":"Enges Bankdrücken","kind":"assistance","sets":3,"reps":"8","unit":"","weight":50.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"Bankdrücken","tmPercent":0.6}]}]};
+const STORE_KEY = 'sport531.v1';
+
+const WAVE = [
+  { title: '5er-Woche', percents: [0.65, 0.75, 0.85], reps: ['5', '5', '5+'], perv: 0, pervReps: 5 },
+  { title: '3er-Woche', percents: [0.70, 0.80, 0.90], reps: ['3', '3', '3+'], perv: 1, pervReps: 3 },
+  { title: '5/3/1-Woche', percents: [0.75, 0.85, 0.95], reps: ['5', '3', '1+'], perv: 2, pervReps: 1 },
+  { title: 'Deload', percents: [0.40, 0.50, 0.60], reps: ['5', '5', '5'], perv: null, pervReps: 0 },
+];
+const WEEKDAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+const LIFT_COLORS = ['#F4542E', '#2E86F4', '#2EAF6A', '#9B59D0', '#F0A800'];
+const UNITS = [['', 'Wdh.'], ['Min.', 'Minuten'], ['Sek.', 'Sekunden'], ['m', 'Meter']];
+
+// ---------- Hilfsfunktionen ----------
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const round2 = (n) => Math.round(n * 1000) / 1000;
+const fmt = (n, max = 2) => Number(n || 0).toLocaleString('de-DE', { maximumFractionDigits: max });
+const kg = (n) => `${fmt(n)} kg`;
+const signedKg = (n) => `${n > 0 ? '+' : ''}${kg(n)}`;
+const pct = (p) => `${fmt(Math.round(p * 1000) / 10, 1)} %`;
+const pad3 = (n) => String(n).padStart(3, '0');
+const parseNum = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? n : 0; };
+const roundDown = (w, step) => (step > 0 ? Math.floor(w / step + 1e-9) * step : w);
+const wave = (w) => WAVE[Math.min(Math.max(w, 1), 4) - 1];
+const weekdayName = (d) => WEEKDAYS[d - 1] || `Tag ${d}`;
+
+const parseDate = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const addDays = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const daysBetween = (a, b) => Math.round((b - a) / 86400000);
+const weekdayToday = () => ((new Date().getDay() + 6) % 7) + 1;
+const mondayThisWeek = () => addDays(today(), -(weekdayToday() - 1));
+const fmtDate = (d) => (d instanceof Date ? d : new Date(d)).toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
+const localDateTime = (d = new Date()) => { const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return z.toISOString().slice(0, 16); };
+
+// ---------- Speicher ----------
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && Array.isArray(s.cycles)) return s;
+  } catch (e) { /* leer */ }
+  return { version: 1, cycles: [], logs: [] };
+}
+let state = load();
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Speichern nicht möglich'); }
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+// ---------- Fachlogik ----------
+const cycleById = (id) => state.cycles.find((c) => c.id === id);
+const dayById = (c, id) => c && c.days.find((d) => d.id === id);
+const liftByName = (c, name) => c && c.lifts.find((l) => l.name === name);
+const sortedCycles = () => [...state.cycles].sort((a, b) => a.startDate.localeCompare(b.startDate));
+const sortedDays = (c) => [...c.days].sort((a, b) => a.weekday - b.weekday);
+
+const cycleStart = (c) => parseDate(c.startDate);
+const cycleEnd = (c) => addDays(cycleStart(c), c.durationWeeks * 7);
+const cycleLastDay = (c) => addDays(cycleEnd(c), -1);
+const isUpcoming = (c) => today() < cycleStart(c);
+const isExpired = (c) => today() >= cycleEnd(c);
+const currentWeek = (c) => Math.min(Math.max(Math.floor(daysBetween(cycleStart(c), today()) / 7) + 1, 1), c.durationWeeks);
+const daysRemaining = (c) => Math.max(daysBetween(today(), cycleEnd(c)), 0);
+const cycleProgress = (c) => Math.min(Math.max((Date.now() - cycleStart(c)) / (cycleEnd(c) - cycleStart(c)), 0), 1);
+
+function currentCycle() {
+  const list = sortedCycles().reverse();
+  return list.find((c) => cycleStart(c) <= today()) || list[list.length - 1] || null;
+}
+function successor(c) {
+  return sortedCycles().find((x) => x.startDate > c.startDate) || null;
+}
+
+function liftSets(c, lift, week) {
+  const s = wave(week);
+  const sets = s.percents.map((p, i) => ({
+    id: i, label: `Satz ${i + 1}`, sets: 1, reps: s.reps[i],
+    weight: roundDown(lift.trainingMax * p, c.roundingStep), percent: p,
+    plus: s.reps[i].endsWith('+'), perv: false,
+  }));
+  if (s.perv !== null && c.pervertorSets > 0) {
+    sets.push({ id: 3, label: 'Pervertor', sets: c.pervertorSets, reps: String(s.pervReps),
+      weight: sets[s.perv].weight, percent: s.percents[s.perv], plus: false, perv: true });
+  }
+  return sets;
+}
+const platesPerSide = (c, w) => Math.max((w - (c.barWeight || 0)) / 2, 0);
+
+const exSets = (ex, w) => (w === 4 && ex.deloadSets > 0 ? ex.deloadSets : ex.sets);
+const exReps = (ex, w) => (w === 4 && ex.deloadReps ? ex.deloadReps : ex.reps);
+function exWeight(c, ex) {
+  if (ex.tmLift) {
+    const lift = liftByName(c, ex.tmLift);
+    if (lift) return roundDown(lift.trainingMax * ex.tmPercent, c.roundingStep);
+  }
+  return ex.weight || 0;
+}
+function exSummary(c, ex, w) {
+  const parts = [];
+  const s = exSets(ex, w);
+  const r = exReps(ex, w);
+  const unit = ex.unit ? ` ${ex.unit}` : '';
+  if (s === 1 && ex.unit) parts.push(`${r}${unit}`);
+  else if (s > 0) parts.push(r ? `${s} × ${r}${unit}` : `${s} Sätze`);
+  const wt = exWeight(c, ex);
+  if (wt > 0) parts.push(kg(wt));
+  return parts.join(' · ');
+}
+
+/** Woche 3: 1+-Satz geschafft? null = nicht protokolliert. */
+function week3Result(c, lift) {
+  const logs = state.logs.filter((l) => l.isMainLift && l.exerciseName === lift.name && l.cycleNumber === c.number && l.week === 3 && l.plusReps >= 0);
+  if (!logs.length) return null;
+  return logs.some((l) => l.plusReps >= 1);
+}
+
+function importSeed(startDate) {
+  const s = SEED;
+  const c = {
+    id: uid(), number: s.number, name: s.name, program: s.program, startDate,
+    durationWeeks: 4, roundingStep: s.roundingStep, barWeight: s.barWeight, pervertorSets: s.pervertorSets, notes: s.notes,
+    lifts: s.mainLifts.map((l) => ({ id: uid(), name: l.name, trainingMax: l.trainingMax, increment: l.increment,
+      oneRepMax: l.oneRepMax, previousTrainingMax: l.previousTrainingMax, success: true, order: l.order })),
+    days: s.days.map((d) => ({ id: uid(), weekday: d.weekday, name: d.name, mainLift: d.mainLift,
+      exercises: d.exercises.map((e) => ({ id: uid(), ...e, startWeight: e.weight })) })),
+  };
+  state.cycles.push(c);
+  save();
+  return c;
+}
+
+function createCycle(draft, prev) {
+  const c = {
+    id: uid(), number: draft.number, name: draft.name.trim() || `Zyklus ${pad3(draft.number)}`,
+    program: prev ? prev.program : '5/3/1 Pervertor', startDate: draft.startDate,
+    durationWeeks: prev ? prev.durationWeeks : 4, roundingStep: prev ? prev.roundingStep : 2.5,
+    barWeight: prev ? prev.barWeight : 0, pervertorSets: prev ? prev.pervertorSets : 5, notes: prev ? prev.notes : '',
+    lifts: draft.lifts.map((l, i) => ({
+      id: uid(), name: l.name, increment: l.increment, oneRepMax: l.oneRepMax || 0, success: true, order: i,
+      trainingMax: prev && l.success ? round2(l.trainingMax + l.increment) : l.trainingMax,
+      previousTrainingMax: prev ? l.trainingMax : 0,
+    })),
+    days: [],
+  };
+  if (prev && draft.copyDays) {
+    c.days = prev.days.map((d) => ({ ...d, id: uid(), exercises: d.exercises.map((e) => ({ ...e, id: uid(), startWeight: e.weight })) }));
+  } else {
+    c.days = draft.lifts.map((l, i) => ({ id: uid(), weekday: i + 1, name: l.name, mainLift: l.name, exercises: [] }));
+  }
+  state.cycles.push(c);
+  save();
+  return c;
+}
+
+function newExercise(kind) {
+  return { id: uid(), name: '', kind, sets: kind === 'cardio' ? 1 : 3, reps: '10', unit: kind === 'cardio' ? 'Min.' : '',
+    weight: 0, increment: 2.5, tmLift: '', tmPercent: 0, deloadSets: 0, deloadReps: '', remark: '' };
+}
+
+// ---------- UI-Zustand & Bindungen ----------
+const ui = { planWeek: {}, trainWeek: {}, session: null, draft: null, historyMode: 'main', historyEx: null,
+  pendingExercise: null, importDate: isoDate(mondayThisWeek()), lastRoute: '' };
+const bindings = new Map();
+const bind = (obj) => { const id = `b${bindings.size + 1}`; bindings.set(id, obj); return id; };
+
+// ---------- Bausteine ----------
+const group = (title, inner, foot = '') =>
+  `<section class="group">${title ? `<h2>${title}</h2>` : ''}<div class="card">${inner}</div>${foot ? `<p class="foot">${foot}</p>` : ''}</section>`;
+const row = (inner, href) => (href
+  ? `<a class="row link" href="${href}">${inner}<span class="chev">›</span></a>`
+  : `<div class="row">${inner}</div>`);
+const seg = (options, current, action, extra = '') =>
+  `<div class="seg">${options.map(([v, l]) => `<button data-action="${action}" data-value="${v}" ${extra} class="${String(v) === String(current) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+
+function input(label, obj, key, type = 'text', placeholder = '') {
+  let value = obj[key];
+  if (type === 'pct') value = fmt((value || 0) * 100, 1);
+  else if (type === 'num' || type === 'int') value = fmt(value);
+  const attrs = type === 'date' ? 'type="date"'
+    : type === 'num' || type === 'pct' ? 'type="text" inputmode="decimal"'
+      : type === 'int' ? 'type="text" inputmode="numeric"' : 'type="text"';
+  const r = type === 'date' ? 'data-r="1"' : '';
+  return `<label class="row field"><span>${label}</span><input ${attrs} ${r} data-b="${bind(obj)}" data-f="${key}" data-t="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}"></label>`;
+}
+function textInput(obj, key, placeholder, cls = 'wide') {
+  return `<label class="row field"><input type="text" class="${cls}" data-b="${bind(obj)}" data-f="${key}" data-t="text" value="${esc(obj[key])}" placeholder="${esc(placeholder)}"></label>`;
+}
+function textarea(obj, key, placeholder) {
+  return `<label class="row field"><textarea data-b="${bind(obj)}" data-f="${key}" data-t="text" placeholder="${esc(placeholder)}">${esc(obj[key])}</textarea></label>`;
+}
+function select(label, obj, key, options, type = 'text') {
+  return `<label class="row field"><span>${label}</span><select data-r="1" data-b="${bind(obj)}" data-f="${key}" data-t="${type}">${options.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(obj[key]) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+}
+function toggle(label, obj, key, sub = '') {
+  return `<label class="row"><span class="grow">${label}${sub ? `<div class="tiny">${sub}</div>` : ''}</span><span class="switch"><input type="checkbox" data-r="1" data-b="${bind(obj)}" data-f="${key}" ${obj[key] ? 'checked' : ''}><i></i></span></label>`;
+}
+function stepper(label, obj, key, delta, { min = 0, unit = 'kg', type = 'num' } = {}) {
+  const b = bind(obj);
+  return `<div class="row field"><span>${label}</span><div class="stepper">
+    <button class="round" data-action="inc" data-b="${b}" data-f="${key}" data-d="${-delta}" data-min="${min}">−</button>
+    <input type="text" inputmode="${type === 'int' ? 'numeric' : 'decimal'}" data-b="${b}" data-f="${key}" data-t="${type}" value="${esc(fmt(obj[key]))}">
+    <button class="round" data-action="inc" data-b="${b}" data-f="${key}" data-d="${delta}" data-min="${min}">+</button>
+    ${unit ? `<span class="muted">${unit}</span>` : ''}</div></div>`;
+}
+
+function badge(c) {
+  if (isUpcoming(c)) return '<span class="badge upcoming">Geplant</span>';
+  if (isExpired(c)) return '<span class="badge done">Abgeschlossen</span>';
+  return '<span class="badge active">Aktiv</span>';
+}
+
+function statusCard(c) {
+  let body = '';
+  if (isUpcoming(c)) {
+    body = `<div class="big">Startet in ${daysBetween(today(), cycleStart(c))} Tagen</div>`;
+  } else if (!isExpired(c)) {
+    const w = currentWeek(c);
+    const rem = daysRemaining(c);
+    body = `<div class="big">Woche ${w} von ${c.durationWeeks} · ${wave(w).title}</div>
+      <div class="progress"><div style="width:${Math.round(cycleProgress(c) * 100)}%"></div></div>
+      <div class="sub">${rem === 1 ? 'Noch 1 Tag' : `Noch ${rem} Tage`} bis zur Anpassung</div>`;
+  } else {
+    body = `<div class="big">Zyklus beendet</div>`;
+  }
+  return `<div class="row status"><div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="sub">${fmtDate(cycleStart(c))} – ${fmtDate(cycleLastDay(c))}</span>${badge(c)}</div>${body}</div>`;
+}
+
+function setRow(c, s, { check = null } = {}) {
+  const per = platesPerSide(c, s.weight);
+  return `<div class="row">
+    ${check !== null ? `<button class="check ${check ? 'on' : ''}" data-action="main-done" data-id="${s.id}">${check ? '✓' : ''}</button>` : ''}
+    <div class="grow"><div>${s.label}</div><div class="tiny">${s.perv ? `@ Gewicht ${pct(s.percent)}` : pct(s.percent)}</div></div>
+    <div class="right num"><div class="${s.plus ? 'bold' : ''}">${s.sets} × ${s.reps} · ${kg(s.weight)}</div>
+    ${per > 0 ? `<div class="tiny">je Seite ${kg(per)}</div>` : ''}</div></div>`;
+}
+
+function dayRow(c, d, w, href, highlightToday = false) {
+  const lift = liftByName(c, d.mainLift);
+  let info = `${d.exercises.length} Übungen`;
+  if (lift) {
+    const top = liftSets(c, lift, w)[2];
+    info = `${esc(lift.name)}: ${top.reps} @ ${kg(top.weight)}`;
+  }
+  const todayBadge = highlightToday && d.weekday === weekdayToday() ? ' <span class="badge today">Heute</span>' : '';
+  return row(`<div class="grow"><div class="title">${weekdayName(d.weekday)}${todayBadge}</div>
+    <div class="sub">${esc(d.name)}</div><div class="tiny num">${info}</div></div>`, href);
+}
+
+function exerciseRow(c, ex, w, href) {
+  const summary = exSummary(c, ex, w);
+  const deload = w === 4 && (ex.deloadSets > 0 || ex.deloadReps) ? ' <span class="badge deload">Deload</span>' : '';
+  return row(`<div class="grow"><div>${esc(ex.name || 'Neue Übung')}${deload}</div>
+    ${summary ? `<div class="sub num">${esc(summary)}</div>` : ''}
+    ${ex.remark ? `<div class="tiny">${esc(ex.remark)}</div>` : ''}</div>`, href);
+}
+
+function weekSeg(c, current, action) {
+  const opts = [];
+  for (let w = 1; w <= c.durationWeeks; w++) opts.push([w, `W${w}`]);
+  return seg(opts, current, action, `data-c="${c.id}"`);
+}
+
+// ---------- Diagramm ----------
+function niceStep(raw) {
+  const p = 10 ** Math.floor(Math.log10(raw || 1));
+  return [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw) || p * 10;
+}
+function lineChart(series, xLabel) {
+  const pts = series.flatMap((s) => s.points);
+  if (!pts.length) return '';
+  const W = 340, H = 200, pl = 38, pr = 12, pt = 12, pb = 26;
+  let x0 = Math.min(...pts.map((p) => p.x)), x1 = Math.max(...pts.map((p) => p.x));
+  if (x0 === x1) { x0 -= 1; x1 += 1; }
+  let y0 = Math.min(...pts.map((p) => p.y)), y1 = Math.max(...pts.map((p) => p.y));
+  const pad = (y1 - y0) * 0.15 || 5;
+  y0 = Math.max(0, y0 - pad); y1 += pad;
+  const step = niceStep((y1 - y0) / 4);
+  const sx = (x) => pl + ((x - x0) / (x1 - x0)) * (W - pl - pr);
+  const sy = (y) => pt + (1 - (y - y0) / (y1 - y0)) * (H - pt - pb);
+  let svg = '';
+  for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) {
+    svg += `<line class="grid" x1="${pl}" x2="${W - pr}" y1="${sy(y)}" y2="${sy(y)}"/><text class="axis" x="${pl - 6}" y="${sy(y) + 3}" text-anchor="end">${fmt(y)}</text>`;
+  }
+  const xs = [...new Set(pts.map((p) => p.x))].sort((a, b) => a - b);
+  const every = Math.ceil(xs.length / 6);
+  xs.forEach((x, i) => {
+    if (i % every === 0 || i === xs.length - 1) svg += `<text class="axis" x="${sx(x)}" y="${H - 8}" text-anchor="middle">${esc(xLabel(x))}</text>`;
+  });
+  for (const s of series) {
+    const p = [...s.points].sort((a, b) => a.x - b.x);
+    if (p.length > 1) svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" points="${p.map((q) => `${sx(q.x)},${sy(q.y)}`).join(' ')}"/>`;
+    svg += p.map((q) => `<circle cx="${sx(q.x)}" cy="${sy(q.y)}" r="3.5" fill="${s.color}"/>`).join('');
+  }
+  const legend = series.length > 1 ? `<div class="legend">${series.map((s) => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>` : '';
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}">${svg}</svg>${legend}</div>`;
+}
+
+// ---------- Ansichten ----------
+const VIEWS = {};
+
+VIEWS.plan = () => {
+  const c = currentCycle();
+  if (!c) {
+    return { tab: 'plan', title: 'Trainingsplan', body: `
+      <div class="empty"><div class="icon">🏋️</div><h2>Noch kein Trainingsplan</h2>
+      <p>Übernimm deinen Plan „Workout Cycle 061 – 5/3/1 Pervertor“ oder lege einen leeren Zyklus an.</p></div>
+      <a class="btn" href="#/import">Zyklus 061 übernehmen</a>
+      <button class="btn secondary" data-action="xlsx-pick">Excel-Plan importieren (.xlsx)</button>
+      <a class="btn secondary" href="#/new-cycle">Leeren Zyklus anlegen</a>
+      <p class="hint" style="margin-top:16px">Hast du eine Sicherung? Unter „Zyklen“ → „Daten importieren“.</p>` };
+  }
+  return cycleDetail(c, 'plan');
+};
+
+VIEWS.cycle = (id) => {
+  const c = cycleById(id);
+  if (!c) return VIEWS.cycles();
+  return cycleDetail(c, 'cycles', '#/cycles');
+};
+
+function cycleDetail(c, tab, back = null) {
+  const w = ui.planWeek[c.id] || currentWeek(c);
+  const next = successor(c);
+  let notice = '';
+  if (isExpired(c) && !next) {
+    notice = `<div class="row banner"><div class="head">🔔 Zyklus beendet – Zeit zum Anpassen!</div>
+      <div class="sub" style="margin:4px 0 10px">Lass Claude mit deinem Bericht die Excel für den nächsten Zyklus anpassen und importiere sie hier.</div>
+      <a class="btn" href="#/report/${c.id}">1. Bericht für Claude</a>
+      <button class="btn secondary" data-action="xlsx-pick">2. Neue Excel importieren</button>
+      <a class="btn secondary" href="#/new-cycle/${c.id}">Oder in der App planen</a></div>`;
+  } else if (next && !isExpired(c)) {
+    notice = row(`<span class="sub">📅 ${esc(next.name)} startet am ${fmtDate(cycleStart(next))}.</span>`);
+  }
+  const lifts = [...c.lifts].sort((a, b) => a.order - b.order).map((l) =>
+    row(`<span class="grow">${esc(l.name)}</span><span class="num">TM ${kg(l.trainingMax)}</span><span class="tiny">${signedKg(l.increment)}</span>`,
+      `#/lift/${c.id}/${l.id}`)).join('');
+  const days = sortedDays(c).map((d) => dayRow(c, d, w, `#/day/${c.id}/${d.id}/${w}`)).join('');
+  return {
+    tab, back, title: c.name,
+    body: `
+      ${group('', statusCard(c) + notice)}
+      ${group('Trainingsmax', lifts, `Hauptgewichte = TM × Wochen-%, abgerundet auf ${kg(c.roundingStep)}. Steigerung nach erfolgreichem Zyklus.`)}
+      <section class="group"><h2>Woche ${w} · ${wave(w).title}</h2>${weekSeg(c, w, 'plan-week')}
+        <div class="card">${days || row('<span class="muted">Keine Trainingstage</span>')}</div></section>
+      ${group('', `
+        ${row('<span class="grow">Zyklus bearbeiten</span>', `#/settings/${c.id}`)}
+        ${row('<span class="grow">Bericht für Claude</span><span class="tiny">für die Excel-Anpassung</span>', `#/report/${c.id}`)}
+        <div class="row"><button class="textbtn" data-action="xlsx-pick">📄 Angepasste Excel importieren</button></div>
+        ${row('<span class="grow">Nächsten Zyklus in der App planen</span>', `#/new-cycle/${c.id}`)}
+        <div class="row"><button class="textbtn" data-action="add-day" data-c="${c.id}">＋ Trainingstag hinzufügen</button></div>`)}
+      ${c.notes ? group('Hinweise', `<div class="row sub">${esc(c.notes)}</div>`) : ''}`,
+  };
+}
+
+VIEWS.import = () => ({
+  tab: 'plan', back: '#/plan', title: 'Zyklus 061 übernehmen',
+  body: `
+    ${group('', input('Start (Montag Woche 1)', ui, 'importDate', 'date'),
+    'Übernommen werden die Trainingsmaxe (KB 140, BD 85, KH 145, MP 55 kg), alle 7 Trainingstage mit Kondition und Assistenz sowie die Deload-Anpassungen für Woche 4.')}
+    <button class="btn" data-action="import-seed">Übernehmen</button>`,
+});
+
+VIEWS.day = (cId, dId, wStr) => {
+  const c = cycleById(cId);
+  const d = dayById(c, dId);
+  if (!d) return VIEWS.plan();
+  const w = Number(wStr) || 1;
+  const lift = liftByName(c, d.mainLift);
+  const section = (kind, title) => {
+    const items = d.exercises.filter((e) => e.kind === kind);
+    return group(title, items.map((e) => exerciseRow(c, e, w, `#/exercise/${c.id}/${d.id}/${e.id}/${w}`)).join('')
+      + `<div class="row"><button class="textbtn" data-action="add-ex" data-kind="${kind}" data-c="${c.id}" data-d="${d.id}" data-w="${w}">＋ ${title} hinzufügen</button></div>`);
+  };
+  const liftOptions = [['', 'Keine'], ...c.lifts.map((l) => [l.name, l.name])];
+  return {
+    tab: 'plan', back: `#/cycle-home/${c.id}`, title: `${weekdayName(d.weekday)} · W${w}`,
+    body: `
+      ${weekSeg(c, w, 'day-week')}
+      ${group('', textInput(d, 'name', 'Bezeichnung')
+        + select('Wochentag', d, 'weekday', WEEKDAYS.map((n, i) => [i + 1, n]), 'int')
+        + select('Hauptübung', d, 'mainLift', liftOptions))}
+      ${section('cardio', 'Kondition')}
+      ${lift ? group(`Hauptübung · ${esc(lift.name)} (TM ${kg(lift.trainingMax)})`,
+        liftSets(c, lift, w).map((s) => setRow(c, s)).join(''),
+        w < 4 ? 'Plus-Satz: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.' : 'Deload-Woche: keine Pervertor-Sätze.') : ''}
+      ${section('assistance', 'Assistenz')}
+      <button class="btn danger" data-action="del-day" data-c="${c.id}" data-d="${d.id}">Trainingstag löschen</button>`,
+  };
+};
+
+// Zurück aus einem Tag: zum Zyklus (Plan oder Zyklen-Tab).
+VIEWS['cycle-home'] = (cId) => {
+  const c = cycleById(cId);
+  if (c && currentCycle() && currentCycle().id === c.id) { location.replace('#/plan'); return VIEWS.plan(); }
+  location.replace(`#/cycle/${cId}`);
+  return VIEWS.cycle(cId);
+};
+
+VIEWS.exercise = (cId, dId, eId, wStr) => {
+  const c = cycleById(cId);
+  const d = dayById(c, dId);
+  const ex = d && d.exercises.find((e) => e.id === eId);
+  if (!ex) return VIEWS.plan();
+  const w = Number(wStr) || 1;
+  const liftOpts = [['', 'Nein – festes Gewicht'], ...c.lifts.map((l) => [l.name, l.name])];
+  const logs = state.logs.filter((l) => l.exerciseName === ex.name && ex.name).slice(-10).reverse();
+  const weightPart = ex.tmLift
+    ? row(`<span class="grow">Gewicht</span><span class="num">${kg(exWeight(c, ex))}</span>`)
+      + input('Anteil vom TM (%)', ex, 'tmPercent', 'pct')
+    : stepper('Gewicht', ex, 'weight', ex.increment || 2.5)
+      + select('Steigerung', ex, 'increment', [[1.25, '+1,25 kg'], [2.5, '+2,5 kg (KH)'], [5, '+5 kg (LH)']], 'num');
+  return {
+    tab: 'plan', back: `#/day/${c.id}/${d.id}/${w}`, title: ex.name || 'Neue Übung',
+    body: `
+      ${group('', textInput(ex, 'name', 'Name der Übung'))}
+      ${seg([['cardio', 'Kondition'], ['assistance', 'Assistenz']], ex.kind, 'ex-kind', `data-b="${bind(ex)}"`)}
+      ${group('Umfang', stepper('Sätze', ex, 'sets', 1, { unit: '', type: 'int' })
+        + input('Wiederholungen', ex, 'reps', 'text', 'z. B. 8-10')
+        + select('Einheit', ex, 'unit', UNITS))}
+      ${group('Gewicht', weightPart + select('Aus Trainingsmax', ex, 'tmLift', liftOpts),
+        ex.tmLift ? 'Das Gewicht wird aus dem Trainingsmax berechnet und steigt mit ihm.'
+          : '0 kg = ohne Gewicht. Schaffst du in allen Sätzen die obere Wdh.-Zahl, steigt das Gewicht nächste Woche um die Steigerung.')}
+      ${group('Woche 4 (Deload)', input('Sätze (0 = wie sonst)', ex, 'deloadSets', 'int')
+        + input('Wiederholungen', ex, 'deloadReps', 'text', 'wie sonst'))}
+      ${group('Bemerkung', textarea(ex, 'remark', 'z. B. je Seite, oben 1 Sek. halten'))}
+      ${group('Reihenfolge', `<div class="row"><button class="textbtn" data-action="move-ex" data-dir="-1" data-c="${c.id}" data-d="${d.id}" data-e="${ex.id}">↑ Nach oben</button>
+        <span class="grow"></span><button class="textbtn" data-action="move-ex" data-dir="1" data-c="${c.id}" data-d="${d.id}" data-e="${ex.id}">↓ Nach unten</button></div>`)}
+      ${logs.length ? group('Zuletzt trainiert', logs.map((l) => row(`<span class="grow sub">${fmtDate(l.date)} · W${l.week}</span>
+        <span class="num">${l.sets} × ${esc(l.reps)}${l.weight > 0 ? ` · ${kg(l.weight)}` : ''}</span>`)).join('')) : ''}
+      <button class="btn danger" data-action="del-ex" data-c="${c.id}" data-d="${d.id}" data-e="${ex.id}" data-w="${w}">Übung löschen</button>`,
+  };
+};
+
+VIEWS.lift = (cId, lId) => {
+  const c = cycleById(cId);
+  const l = c && c.lifts.find((x) => x.id === lId);
+  if (!l) return VIEWS.plan();
+  const from1rm = roundDown((l.oneRepMax || 0) * 0.85, c.roundingStep);
+  const weeks = [1, 2, 3, 4].map((w) => group(`Woche ${w} · ${wave(w).title}`, liftSets(c, l, w).map((s) => setRow(c, s)).join(''))).join('');
+  return {
+    tab: 'plan', back: `#/cycle-home/${c.id}`, title: l.name,
+    body: `
+      ${group('', textInput(l, 'name', 'Name')
+        + stepper('Trainingsmax', l, 'trainingMax', l.increment || 2.5)
+        + select('Steigerung je Zyklus', l, 'increment', [[2.5, '+2,5 kg'], [5, '+5 kg']], 'num')
+        + toggle('1+-Satz in Woche 3 geschafft', l, 'success'),
+      `Nächster Zyklus: TM ${kg(l.success ? l.trainingMax + l.increment : l.trainingMax)}`)}
+      ${group('1RM', input('1RM (kg)', l, 'oneRepMax', 'num')
+        + (l.oneRepMax > 0 ? `<div class="row"><button class="textbtn" data-action="tm-from-1rm" data-b="${bind(l)}" data-v="${from1rm}">TM = 85 % vom 1RM (${kg(from1rm)})</button></div>` : ''))}
+      ${weeks}`,
+  };
+};
+
+VIEWS.settings = (cId) => {
+  const c = cycleById(cId);
+  if (!c) return VIEWS.cycles();
+  return {
+    tab: 'cycles', back: `#/cycle-home/${c.id}`, title: 'Zyklus bearbeiten',
+    body: `
+      ${group('Zyklus', input('Name', c, 'name') + input('Nummer', c, 'number', 'int') + input('Programm', c, 'program')
+        + input('Start', c, 'startDate', 'date') + select('Dauer', c, 'durationWeeks', [[1, '1 Woche'], [2, '2 Wochen'], [3, '3 Wochen'], [4, '4 Wochen']], 'int'))}
+      ${group('Hauptübungen', select('Abrunden auf', c, 'roundingStep', [[1, '1 kg'], [1.25, '1,25 kg'], [2.5, '2,5 kg'], [5, '5 kg']], 'num')
+        + input('Stangengewicht (kg)', c, 'barWeight', 'num')
+        + stepper('Pervertor-Sätze', c, 'pervertorSets', 1, { unit: '', type: 'int' }),
+      'Stangengewicht 0 = Gewichte zählen nur die Scheiben.')}
+      ${group('Hinweise', textarea(c, 'notes', 'Notizen'))}
+      <button class="btn danger" data-action="del-cycle" data-c="${c.id}">Zyklus löschen</button>`,
+  };
+};
+
+VIEWS['new-cycle'] = (fromId) => {
+  const prev = fromId ? cycleById(fromId) : sortedCycles().slice(-1)[0] || null;
+  const key = `new-${prev ? prev.id : 'none'}`;
+  if (!ui.draft || ui.draft.key !== key) {
+    const number = (prev ? prev.number : Math.max(0, ...state.cycles.map((c) => c.number))) + 1;
+    ui.draft = {
+      key, number, name: `Zyklus ${pad3(number)}`, copyDays: true,
+      startDate: prev ? isoDate(new Date(Math.max(cycleEnd(prev), today()))) : isoDate(mondayThisWeek()),
+      lifts: prev
+        ? [...prev.lifts].sort((a, b) => a.order - b.order).map((l) => {
+          const logged = week3Result(prev, l);
+          return { name: l.name, trainingMax: l.trainingMax, increment: l.increment, oneRepMax: l.oneRepMax,
+            success: logged === null ? l.success : logged, logged };
+        })
+        : [['Kniebeuge', 100, 5], ['Bankdrücken', 60, 2.5], ['Military Press', 40, 2.5], ['Kreuzheben', 110, 5]]
+          .map(([name, trainingMax, increment]) => ({ name, trainingMax, increment, oneRepMax: 0, success: false, logged: null })),
+    };
+  }
+  const dr = ui.draft;
+  const lifts = dr.lifts.map((l) => {
+    if (!prev) {
+      return `<div class="row field"><input type="text" class="wide" data-b="${bind(l)}" data-f="name" data-t="text" value="${esc(l.name)}">
+        <input type="text" inputmode="decimal" style="max-width:70px" data-b="${bind(l)}" data-f="trainingMax" data-t="num" value="${fmt(l.trainingMax)}"><span class="muted">kg</span></div>`;
+    }
+    const newTm = l.success ? l.trainingMax + l.increment : l.trainingMax;
+    return `<div class="row" style="display:block">
+      <div style="display:flex;align-items:center;gap:8px"><span class="title grow">${esc(l.name)}</span>
+        <span class="muted num">${kg(l.trainingMax)}</span><span class="muted">→</span>
+        <span class="bold num ${l.success ? 'green' : ''}">${kg(newTm)}</span></div>
+      <label style="display:flex;align-items:center;margin-top:8px"><span class="grow sub">1+-Satz geschafft (${signedKg(l.increment)})</span>
+        <span class="switch"><input type="checkbox" data-r="1" data-b="${bind(l)}" data-f="success" ${l.success ? 'checked' : ''}><i></i></span></label>
+      ${l.logged !== null ? `<div class="tiny">Laut Protokoll in Woche 3 ${l.logged ? '' : 'nicht '}geschafft</div>` : ''}</div>`;
+  }).join('');
+  return {
+    tab: 'cycles', back: prev ? `#/cycle-home/${prev.id}` : '#/plan', title: 'Neuer Zyklus',
+    body: `
+      ${group('Zyklus', input('Name', dr, 'name') + input('Nummer', dr, 'number', 'int') + input('Start', dr, 'startDate', 'date'))}
+      ${group('Trainingsmax', lifts, prev
+        ? 'Regel: Schaffst du in Woche 3 mindestens 1 Wdh. im 1+-Satz, steigt das TM (Bankdrücken/Military Press +2,5 kg, Kniebeuge/Kreuzheben +5 kg). Sonst bleibt es gleich.'
+        : 'Trainingsmax ≈ 85 % deines 1RM.')}
+      ${prev ? group('', toggle(`Tage & Übungen aus ${esc(prev.name)} übernehmen`, dr, 'copyDays'),
+        'Assistenz-Gewichte werden mit dem aktuellen Stand übernommen. Danach kannst du im Plan Übungen tauschen, hinzufügen oder Gewichte ändern.') : ''}
+      <button class="btn" data-action="create-cycle" data-prev="${prev ? prev.id : ''}">Zyklus anlegen</button>`,
+  };
+};
+
+VIEWS.training = () => {
+  const c = currentCycle();
+  if (!c || !c.days.length) {
+    return { tab: 'training', title: 'Training', body: `<div class="empty"><div class="icon">💪</div><h2>Kein Trainingstag</h2><p>Lege zuerst im Tab „Plan“ einen Zyklus an.</p></div>` };
+  }
+  const w = ui.trainWeek[c.id] || currentWeek(c);
+  const days = sortedDays(c).map((d) => dayRow(c, d, w, `#/workout/${c.id}/${d.id}/${w}`, true)).join('');
+  return {
+    tab: 'training', title: 'Training',
+    body: `
+      ${group(`${esc(c.name)} · ${esc(c.program)}`, statusCard(c))}
+      <section class="group"><h2>Woche ${w} · ${wave(w).title}</h2>${weekSeg(c, w, 'train-week')}<div class="card">${days}</div></section>`,
+  };
+};
+
+VIEWS.workout = (cId, dId, wStr) => {
+  const c = cycleById(cId);
+  const d = dayById(c, dId);
+  if (!d) return VIEWS.training();
+  const w = Number(wStr) || 1;
+  const lift = liftByName(c, d.mainLift);
+  const sets = lift ? liftSets(c, lift, w) : [];
+  const plusSet = sets.find((s) => s.plus);
+  const key = `${cId}-${dId}-${w}`;
+  if (!ui.session || ui.session.key !== key) {
+    ui.session = {
+      key, date: localDateTime(), mainDone: [], plusReps: plusSet ? parseInt(plusSet.reps, 10) : 0,
+      entries: Object.fromEntries(d.exercises.map((ex) => [ex.id,
+        { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }])),
+    };
+  }
+  const s = ui.session;
+  const total = d.exercises.length + sets.length;
+  const done = d.exercises.filter((ex) => s.entries[ex.id] && s.entries[ex.id].done).length + s.mainDone.length;
+
+  const entryView = (ex) => {
+    const e = s.entries[ex.id];
+    if (!e) return '';
+    const sub = [exSummary(c, ex, w), ex.remark].filter(Boolean).join(' · ');
+    let details = '';
+    if (e.done && ex.kind === 'assistance') {
+      const b = bind(e);
+      details = `<div class="details">
+        <div class="line"><input type="text" inputmode="numeric" data-b="${b}" data-f="sets" data-t="int" value="${e.sets}"> ×
+          <input type="text" data-b="${b}" data-f="reps" data-t="text" value="${esc(e.reps)}"> ${ex.unit ? esc(ex.unit) : 'Wdh.'}</div>
+        ${e.weight > 0 || ex.weight > 0 ? `<div class="line">
+          <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${-(ex.increment || 2.5)}" data-min="0">−</button>
+          <input type="text" inputmode="decimal" data-b="${b}" data-f="weight" data-t="num" value="${fmt(e.weight)}">
+          <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${ex.increment || 2.5}" data-min="0">+</button> kg</div>
+          ${!ex.tmLift ? `<div class="line"><label><span class="switch"><input type="checkbox" data-r="1" data-b="${b}" data-f="progress" ${e.progress ? 'checked' : ''}><i></i></span>
+            Obere Wdh. geschafft → nächste Woche ${signedKg(ex.increment || 2.5)}</label></div>` : ''}` : ''}
+      </div>`;
+    }
+    return `<div class="row entry"><div class="top">
+      <button class="check ${e.done ? 'on' : ''}" data-action="toggle-done" data-e="${ex.id}">${e.done ? '✓' : ''}</button>
+      <div class="grow"><div>${esc(ex.name)}</div>${sub ? `<div class="tiny num">${esc(sub)}</div>` : ''}</div></div>${details}</div>`;
+  };
+
+  const cardio = d.exercises.filter((e) => e.kind === 'cardio');
+  const assistance = d.exercises.filter((e) => e.kind === 'assistance');
+  let main = '';
+  if (lift) {
+    const e1rm = plusSet && s.plusReps > 0 ? plusSet.weight * (1 + s.plusReps / 30) : 0;
+    main = group(`Hauptübung · ${esc(lift.name)}`,
+      sets.map((st) => setRow(c, st, { check: s.mainDone.includes(st.id) })).join('')
+      + (plusSet ? `<div class="row field"><span>Wdh. im ${plusSet.reps}-Satz</span><div class="stepper">
+          <button class="round" data-action="plus" data-d="-1">−</button><span class="num bold" style="min-width:28px;text-align:center">${s.plusReps}</span>
+          <button class="round" data-action="plus" data-d="1">+</button></div></div>` : '')
+      + (e1rm ? row(`<span class="grow sub">Geschätztes 1RM</span><span class="num">${fmt(e1rm, 1)} kg</span>`) : ''),
+      w === 3 ? `Mindestens 1 Wdh. im 1+-Satz → im nächsten Zyklus TM ${signedKg(lift.increment)}.` : '');
+  }
+  return {
+    tab: 'training', back: '#/training', title: `${weekdayName(d.weekday)} · W${w}`,
+    action: '<button class="act" data-action="all-done">Alle</button>',
+    body: `
+      ${group('', `<label class="row field"><span>Datum</span><input type="datetime-local" data-b="${bind(s)}" data-f="date" data-t="text" value="${esc(s.date)}"></label>
+        <div class="row" style="display:block"><div class="sub">${done} von ${total} erledigt</div>
+        <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`)}
+      ${cardio.length ? group('Kondition', cardio.map(entryView).join('')) : ''}
+      ${main}
+      ${assistance.length ? group('Assistenz', assistance.map(entryView).join('')) : ''}
+      <button class="btn" data-action="save-workout" ${done ? '' : 'disabled'}>✓ Training speichern</button>`,
+  };
+};
+
+VIEWS.history = () => {
+  const modeSeg = seg([['main', 'Hauptübungen'], ['assistance', 'Assistenz']], ui.historyMode, 'hist-mode');
+  const cycles = sortedCycles();
+  if (!cycles.length) {
+    return { tab: 'history', title: 'Verlauf', body: `<div class="empty"><div class="icon">📈</div><h2>Noch kein Verlauf</h2><p>Lege einen Zyklus an und speichere Trainings.</p></div>` };
+  }
+  let body = modeSeg;
+  if (ui.historyMode === 'main') {
+    const labels = [];
+    const first = cycles[0];
+    const hasPrev = first.lifts.some((l) => l.previousTrainingMax > 0);
+    if (hasPrev) labels.push(pad3(first.number - 1));
+    cycles.forEach((c) => labels.push(pad3(c.number)));
+    const names = [...new Set(cycles.flatMap((c) => [...c.lifts].sort((a, b) => a.order - b.order).map((l) => l.name)))];
+    const series = names.map((name, i) => {
+      const points = [];
+      if (hasPrev) { const l = liftByName(first, name); if (l && l.previousTrainingMax > 0) points.push({ x: 0, y: l.previousTrainingMax }); }
+      cycles.forEach((c, ci) => { const l = liftByName(c, name); if (l) points.push({ x: ci + (hasPrev ? 1 : 0), y: l.trainingMax }); });
+      return { name, color: LIFT_COLORS[i % LIFT_COLORS.length], points };
+    });
+    const latest = currentCycle() || cycles[cycles.length - 1];
+    const current = [...latest.lifts].sort((a, b) => a.order - b.order).map((l) => row(`<span class="grow">${esc(l.name)}</span>
+      ${l.previousTrainingMax > 0 && l.previousTrainingMax !== l.trainingMax ? `<span class="muted num">${kg(l.previousTrainingMax)} →</span>` : ''}
+      <span class="bold num">${kg(l.trainingMax)}</span>`)).join('');
+    const plusLogs = state.logs.filter((l) => l.isMainLift && l.plusReps >= 0).slice().reverse();
+    body += group('Trainingsmax je Zyklus', lineChart(series, (x) => labels[x] || ''))
+      + group(`Aktuell (${esc(latest.name)})`, current)
+      + (plusLogs.length ? group('Plus-Sätze', plusLogs.map((l) => {
+        const e1rm = l.plusReps > 0 && l.weight > 0 ? l.weight * (1 + l.plusReps / 30) : 0;
+        return row(`<div class="grow"><div>${esc(l.exerciseName)}</div><div class="tiny">${fmtDate(l.date)} · Z${pad3(l.cycleNumber)} W${l.week}</div></div>
+          <div class="right num"><div>${l.plusReps} × ${kg(l.weight)}</div>${e1rm ? `<div class="tiny">1RM ≈ ${fmt(e1rm, 1)} kg</div>` : ''}</div>`);
+      }).join('')) : '');
+  } else {
+    const planned = cycles.flatMap((c) => c.days.flatMap((d) => d.exercises.filter((e) => e.kind === 'assistance').map((e) => e.name)));
+    const logged = state.logs.filter((l) => !l.isMainLift).map((l) => l.exerciseName);
+    const names = [...new Set([...planned, ...logged])].filter(Boolean).sort((a, b) => a.localeCompare(b, 'de'));
+    if (!names.includes(ui.historyEx)) ui.historyEx = names[0] || '';
+    const entries = state.logs.filter((l) => l.exerciseName === ui.historyEx);
+    const withWeight = entries.filter((l) => l.weight > 0);
+    body += group('', select('Übung', ui, 'historyEx', names.map((n) => [n, n])))
+      + (withWeight.length ? group('Gewicht', lineChart([{ name: ui.historyEx, color: LIFT_COLORS[0],
+        points: withWeight.map((l) => ({ x: new Date(l.date).getTime(), y: l.weight })) }],
+      (x) => new Date(x).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }))) : '')
+      + group(`Trainings (${entries.length})`, entries.length
+        ? entries.slice().reverse().map((l) => row(`<span class="grow sub">${fmtDate(l.date)} · W${l.week}</span>
+          <span class="num">${l.sets} × ${esc(l.reps)}${l.weight > 0 ? ` · ${kg(l.weight)}` : ''}</span>`)).join('')
+        : row('<span class="muted">Noch nicht protokolliert</span>'));
+  }
+  return { tab: 'history', title: 'Verlauf', body };
+};
+
+VIEWS.cycles = () => {
+  const list = sortedCycles().reverse().map((c) => {
+    const short = { Kniebeuge: 'KB', 'Bankdrücken': 'BD', 'Military Press': 'MP', Kreuzheben: 'KH' };
+    const tm = [...c.lifts].sort((a, b) => a.order - b.order).map((l) => `${short[l.name] || l.name.slice(0, 3)} ${fmt(l.trainingMax)}`).join(' · ');
+    return row(`<div class="grow"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="title">${esc(c.name)}</span>${badge(c)}</div>
+      <div class="sub">${fmtDate(cycleStart(c))} – ${fmtDate(cycleLastDay(c))} · ${c.durationWeeks} Wochen</div>
+      <div class="tiny num">${esc(c.program)} · TM: ${tm}</div></div>`, `#/cycle/${c.id}`);
+  }).join('');
+  return {
+    tab: 'cycles', title: 'Zyklen',
+    body: `
+      ${group('', list || row('<span class="muted">Noch keine Zyklen</span>'))}
+      <button class="btn" data-action="xlsx-pick">📄 Excel-Plan importieren</button>
+      <a class="btn secondary" href="#/new-cycle">＋ Neuer Zyklus in der App</a>
+      ${group('Daten', `
+        <div class="row"><button class="textbtn" data-action="export">⬆︎ Sicherung exportieren</button></div>
+        <div class="row"><button class="textbtn" data-action="import-file">⬇︎ Sicherung importieren</button></div>
+        <div class="row"><button class="textbtn danger" data-action="reset-all">Alle Daten löschen</button></div>`,
+      'Alle Daten liegen nur auf diesem Gerät. Exportiere ab und zu eine Sicherung (z. B. in die Dateien-App oder iCloud Drive).')}
+      <p class="hint">${state.logs.length} gespeicherte Trainingseinträge · ${state.cycles.length} Zyklen</p>`,
+  };
+};
+
+// ---------- Aktionen ----------
+const go = (hash) => { location.hash = hash; };
+
+function toast(message) {
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = message;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2300);
+}
+
+const ACTIONS = {
+  'plan-week': (d) => { ui.planWeek[d.c] = Number(d.value); render(); },
+  'train-week': (d) => { ui.trainWeek[d.c] = Number(d.value); render(); },
+  'day-week': (d) => { const [, cId, dId] = route(); location.replace(`#/day/${cId}/${dId}/${d.value}`); },
+  'hist-mode': (d) => { ui.historyMode = d.value; render(); },
+  inc: (d) => {
+    const obj = bindings.get(d.b);
+    if (!obj) return;
+    obj[d.f] = Math.max(round2((Number(obj[d.f]) || 0) + Number(d.d)), Number(d.min || 0));
+    save(); render();
+  },
+  'ex-kind': (d) => { const ex = bindings.get(d.b); if (ex) { ex.kind = d.value; save(); render(); } },
+  'tm-from-1rm': (d) => { const l = bindings.get(d.b); if (l) { l.trainingMax = Number(d.v); save(); render(); } },
+  'add-day': (d) => {
+    const c = cycleById(d.c);
+    const used = new Set(c.days.map((x) => x.weekday));
+    const weekday = [1, 2, 3, 4, 5, 6, 7].find((x) => !used.has(x)) || 7;
+    const day = { id: uid(), weekday, name: 'Neuer Tag', mainLift: '', exercises: [] };
+    c.days.push(day);
+    save();
+    go(`#/day/${c.id}/${day.id}/${ui.planWeek[c.id] || currentWeek(c)}`);
+  },
+  'del-day': (d) => {
+    const c = cycleById(d.c);
+    if (!confirm('Trainingstag mit allen Übungen löschen?')) return;
+    c.days = c.days.filter((x) => x.id !== d.d);
+    save();
+    go(`#/cycle-home/${c.id}`);
+  },
+  'add-ex': (d) => {
+    const day = dayById(cycleById(d.c), d.d);
+    const ex = newExercise(d.kind);
+    const lastSame = day.exercises.map((e) => e.kind).lastIndexOf(d.kind);
+    if (d.kind === 'cardio' && lastSame >= 0) day.exercises.splice(lastSame + 1, 0, ex);
+    else if (d.kind === 'cardio') day.exercises.unshift(ex);
+    else day.exercises.push(ex);
+    ui.pendingExercise = { c: d.c, d: d.d, e: ex.id };
+    save();
+    go(`#/exercise/${d.c}/${d.d}/${ex.id}/${d.w}`);
+  },
+  'del-ex': (d) => {
+    const day = dayById(cycleById(d.c), d.d);
+    if (!confirm('Übung löschen? Gespeicherte Trainings bleiben im Verlauf.')) return;
+    day.exercises = day.exercises.filter((e) => e.id !== d.e);
+    save();
+    go(`#/day/${d.c}/${d.d}/${d.w}`);
+  },
+  'move-ex': (d) => {
+    const day = dayById(cycleById(d.c), d.d);
+    const list = day.exercises;
+    const i = list.findIndex((e) => e.id === d.e);
+    const dir = Number(d.dir);
+    let j = i + dir;
+    while (j >= 0 && j < list.length && list[j].kind !== list[i].kind) j += dir;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    save(); toast(dir < 0 ? 'Nach oben verschoben' : 'Nach unten verschoben');
+  },
+  'import-seed': () => {
+    if (!SEED) return;
+    importSeed(ui.importDate || isoDate(mondayThisWeek()));
+    toast('Zyklus 061 übernommen');
+    go('#/plan');
+  },
+  'create-cycle': (d) => {
+    const prev = d.prev ? cycleById(d.prev) : null;
+    const c = createCycle(ui.draft, prev);
+    ui.draft = null;
+    toast(`${c.name} angelegt`);
+    go('#/plan');
+  },
+  'del-cycle': (d) => {
+    const c = cycleById(d.c);
+    if (!confirm(`${c.name} löschen? Gespeicherte Trainings bleiben im Verlauf.`)) return;
+    state.cycles = state.cycles.filter((x) => x.id !== c.id);
+    save();
+    go('#/cycles');
+  },
+  'toggle-done': (d) => { const e = ui.session.entries[d.e]; e.done = !e.done; render(); },
+  'main-done': (d) => {
+    const id = Number(d.id);
+    const s = ui.session;
+    s.mainDone = s.mainDone.includes(id) ? s.mainDone.filter((x) => x !== id) : [...s.mainDone, id];
+    render();
+  },
+  plus: (d) => { ui.session.plusReps = Math.max(0, Math.min(30, ui.session.plusReps + Number(d.d))); render(); },
+  'all-done': () => {
+    const [, cId, dId, wStr] = route();
+    const c = cycleById(cId);
+    const day = dayById(c, dId);
+    const lift = liftByName(c, day.mainLift);
+    Object.values(ui.session.entries).forEach((e) => { e.done = true; });
+    ui.session.mainDone = lift ? liftSets(c, lift, Number(wStr)).map((s) => s.id) : [];
+    render();
+  },
+  'save-workout': () => {
+    const [, cId, dId, wStr] = route();
+    const c = cycleById(cId);
+    const day = dayById(c, dId);
+    const w = Number(wStr);
+    const s = ui.session;
+    const date = new Date(s.date || Date.now()).toISOString();
+    for (const ex of day.exercises) {
+      const e = s.entries[ex.id];
+      if (!e || !e.done) continue;
+      state.logs.push({ id: uid(), date, cycleNumber: c.number, week: w, weekday: day.weekday, exerciseName: ex.name, sets: e.sets,
+        reps: e.reps, weight: e.weight, isMainLift: false, plusReps: -1 });
+      if (e.progress && !ex.tmLift) ex.weight = round2(e.weight + (ex.increment || 2.5));
+    }
+    const lift = liftByName(c, day.mainLift);
+    if (lift && s.mainDone.length) {
+      const sets = liftSets(c, lift, w);
+      const top = sets[2];
+      const plusSet = sets.find((x) => x.plus);
+      const plusDone = plusSet ? s.mainDone.includes(plusSet.id) : false;
+      state.logs.push({ id: uid(), date, cycleNumber: c.number, week: w, weekday: day.weekday, exerciseName: lift.name, sets: s.mainDone.length,
+        reps: top.reps, weight: top.weight, isMainLift: true, plusReps: plusDone ? s.plusReps : -1 });
+      if (w === 3 && plusDone) lift.success = s.plusReps >= 1;
+    }
+    save();
+    ui.session = null;
+    toast('Training gespeichert 💪');
+    go('#/training');
+  },
+  export: async () => {
+    const json = JSON.stringify(state, null, 2);
+    const name = `Sport-Sicherung-${isoDate(new Date())}.json`;
+    const file = new File([json], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  },
+  'import-file': () => document.getElementById('file-import').click(),
+  'reset-all': () => {
+    if (!confirm('Wirklich ALLE Zyklen und Trainings löschen?')) return;
+    state = { version: 1, cycles: [], logs: [] };
+    save();
+    go('#/plan');
+    render();
+  },
+};
+
+// ---------- Ereignisse ----------
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const fn = ACTIONS[el.dataset.action];
+  if (fn) { e.preventDefault(); fn(el.dataset, el); }
+});
+
+function applyInput(el, isChange) {
+  const obj = bindings.get(el.dataset.b);
+  if (!obj) return;
+  const t = el.dataset.t;
+  let v;
+  if (el.type === 'checkbox') v = el.checked;
+  else if (t === 'num') v = parseNum(el.value);
+  else if (t === 'int') v = Math.round(parseNum(el.value));
+  else if (t === 'pct') v = parseNum(el.value) / 100;
+  else v = el.value;
+  obj[el.dataset.f] = v;
+  save();
+  if (isChange && el.dataset.r) render();
+}
+document.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.b) applyInput(e.target, false); });
+document.addEventListener('change', (e) => { if (e.target.dataset && e.target.dataset.b) applyInput(e.target, true); });
+
+document.getElementById('file-import').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !Array.isArray(data.cycles) || !Array.isArray(data.logs)) throw new Error('Format');
+    if (!confirm(`Sicherung mit ${data.cycles.length} Zyklen und ${data.logs.length} Trainingseinträgen importieren? Aktuelle Daten werden ersetzt.`)) return;
+    state = data;
+    save();
+    toast('Sicherung importiert');
+    go('#/plan');
+    render();
+  } catch (err) {
+    alert('Die Datei ist keine gültige Sport-Sicherung.');
+  }
+});
+
+// ---------- Excel-Import (.xlsx) ----------
+// Liest „Workout_Cycle_0xx.xlsx“ (Blätter „Übersicht“ und „Start“) ohne externe Bibliotheken.
+
+async function unzip(buffer) {
+  const dv = new DataView(buffer);
+  const u8 = new Uint8Array(buffer);
+  let eocd = -1;
+  for (let i = buffer.byteLength - 22; i >= Math.max(0, buffer.byteLength - 65557); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Keine gültige Excel-Datei (.xlsx).');
+  const count = dv.getUint16(eocd + 10, true);
+  let off = dv.getUint32(eocd + 16, true);
+  const files = {};
+  for (let n = 0; n < count && dv.getUint32(off, true) === 0x02014b50; n++) {
+    const nameLen = dv.getUint16(off + 28, true);
+    const extraLen = dv.getUint16(off + 30, true);
+    const commentLen = dv.getUint16(off + 32, true);
+    const name = new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nameLen));
+    files[name] = { method: dv.getUint16(off + 10, true), size: dv.getUint32(off + 20, true), local: dv.getUint32(off + 42, true) };
+    off += 46 + nameLen + extraLen + commentLen;
+  }
+  return {
+    async text(name) {
+      const f = files[name];
+      if (!f) return null;
+      const start = f.local + 30 + dv.getUint16(f.local + 26, true) + dv.getUint16(f.local + 28, true);
+      const data = u8.subarray(start, start + f.size);
+      let out = data;
+      if (f.method === 8) {
+        if (typeof DecompressionStream === 'undefined') throw new Error('Dieses Gerät kann die Excel-Datei nicht entpacken (iOS 16.4 oder neuer nötig).');
+        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+        out = new Uint8Array(await new Response(stream).arrayBuffer());
+      } else if (f.method !== 0) {
+        throw new Error('Unbekanntes Kompressionsverfahren in der Excel-Datei.');
+      }
+      return new TextDecoder().decode(out);
+    },
+  };
+}
+
+const xmlDoc = (text) => new DOMParser().parseFromString(text, 'application/xml');
+const tags = (node, name) => Array.from(node.getElementsByTagNameNS('*', name));
+const colIndex = (letters) => letters.split('').reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0);
+
+async function readWorkbook(buffer) {
+  const zip = await unzip(buffer);
+  const shared = [];
+  const sst = await zip.text('xl/sharedStrings.xml');
+  if (sst) tags(xmlDoc(sst), 'si').forEach((si) => shared.push(tags(si, 't').map((t) => t.textContent).join('')));
+  const wb = xmlDoc(await zip.text('xl/workbook.xml'));
+  const rels = xmlDoc(await zip.text('xl/_rels/workbook.xml.rels'));
+  const targets = {};
+  tags(rels, 'Relationship').forEach((r) => { targets[r.getAttribute('Id')] = r.getAttribute('Target'); });
+  const sheets = {};
+  for (const s of tags(wb, 'sheet')) {
+    const rid = s.getAttribute('r:id') || s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let target = targets[rid] || '';
+    target = target.startsWith('/') ? target.slice(1) : `xl/${target}`;
+    const xml = await zip.text(target);
+    if (!xml) continue;
+    const cells = new Map();
+    let maxRow = 0;
+    for (const c of tags(xmlDoc(xml), 'c')) {
+      const ref = c.getAttribute('r');
+      const m = /^([A-Z]+)(\d+)$/.exec(ref || '');
+      if (!m) continue;
+      const t = c.getAttribute('t');
+      const v = tags(c, 'v')[0];
+      let value = null;
+      if (t === 'inlineStr') value = tags(c, 't').map((x) => x.textContent).join('');
+      else if (v) {
+        const raw = v.textContent;
+        if (t === 's') value = shared[Number(raw)] ?? '';
+        else if (t === 'str' || t === 'e') value = raw;
+        else if (t === 'b') value = raw === '1';
+        else value = raw === '' ? null : Number(raw);
+      }
+      if (value === '') value = null;
+      const row = Number(m[2]);
+      maxRow = Math.max(maxRow, row);
+      cells.set(`${colIndex(m[1])}:${row}`, value);
+    }
+    sheets[s.getAttribute('name')] = { get: (col, row) => cells.get(`${col}:${row}`) ?? null, maxRow };
+  }
+  return sheets;
+}
+
+const DAY_NAMES = { monday: 1, montag: 1, tuesday: 2, dienstag: 2, wednesday: 3, mittwoch: 3, thursday: 4, donnerstag: 4,
+  friday: 5, freitag: 5, saturday: 6, samstag: 6, sunday: 7, sonntag: 7 };
+const CARDIO_RE = /minute workout|hiit|joggen|laufen|boxing|boxen|seilspringen|rudergerät|ergometer|cardio/i;
+const LH_RE = /\bLH\b|romanian deadlift|hang clean|landmine|enges bankdrücken|frontkniebeuge|langhantel/i;
+const LIFT_ALIASES = { kb: 'Kniebeuge', bd: 'Bankdrücken', bank: 'Bankdrücken', kh: 'Kreuzheben', mp: 'Military Press', military: 'Military Press', ohp: 'Military Press' };
+const numOrNull = (v) => (typeof v === 'number' ? v : (v != null && v !== '' && !Number.isNaN(parseNum(v)) && /^\s*[\d.,]+\s*$/.test(String(v)) ? parseNum(v) : null));
+const str = (v) => (v == null ? '' : typeof v === 'number' ? fmt(v) : String(v).trim());
+
+function splitUnit(remark, name) {
+  const r = str(remark);
+  for (const [word, unit] of [['Minuten', 'Min.'], ['Minute', 'Min.'], ['Sekunden', 'Sek.'], ['Meter', 'm']]) {
+    if (r.startsWith(word)) return [unit, r.slice(word.length).replace(/^[\s,]+/, '')];
+  }
+  if (/^(hiit|joggen|laufen)$/i.test(name)) return ['Min.', r];
+  return ['', r];
+}
+
+/** Liest Plan + Einstellungen aus der Excel-Datei. */
+function parsePlanWorkbook(sheets, fileName) {
+  const names = Object.keys(sheets);
+  const start = sheets.Start || sheets[names.find((n) => /start|einstellung/i.test(n))];
+  const over = sheets['Übersicht'] || sheets[names.find((n) => /übersicht|uebersicht|plan/i.test(n))];
+  if (!start || !over) throw new Error('Blätter „Übersicht“ und „Start“ nicht gefunden.');
+
+  // --- Einstellungen & Trainingsmaxe (Blatt „Start“) ---
+  const settings = { roundingStep: 2.5, barWeight: 0, pervertorSets: 5, basis: '' };
+  let headerRow = 0;
+  for (let r = 1; r <= start.maxRow; r++) {
+    const label = str(start.get(2, r));
+    const val = start.get(3, r);
+    if (/^abrunden/i.test(label)) settings.roundingStep = numOrNull(val) || 2.5;
+    else if (/^stangengewicht/i.test(label)) settings.barWeight = numOrNull(val) || 0;
+    else if (/pervertor/i.test(label) && numOrNull(val) !== null) settings.pervertorSets = numOrNull(val);
+    else if (/^tm-basis/i.test(label)) settings.basis = str(val);
+    else if (/^übung$/i.test(label) && !headerRow) headerRow = r;
+  }
+  if (!headerRow) throw new Error('Tabelle der Hauptübungen im Blatt „Start“ nicht gefunden.');
+  const headers = [];
+  for (let c = 2; c <= 12; c++) headers[c] = str(start.get(c, headerRow)).toLowerCase();
+  const col = (re) => headers.findIndex((h) => h && re.test(h));
+  const cOneRm = col(/1rm \(kg\)|^1rm/), cPct = col(/tm-%/), cPrev = col(/^tm zyklus|vorher/), cOk = col(/geschafft/),
+    cInc = col(/steigerung/), cTm = col(/dieser zyklus|^tm$/);
+  const lifts = [];
+  for (let r = headerRow + 1; r <= headerRow + 10; r++) {
+    const name = str(start.get(2, r));
+    if (!name) break;
+    const oneRm = numOrNull(start.get(cOneRm, r)) || 0;
+    const tmPct = numOrNull(start.get(cPct, r)) || 0.85;
+    const prev = numOrNull(start.get(cPrev, r)) || 0;
+    const ok = /^ja/i.test(str(start.get(cOk, r)));
+    const inc = numOrNull(start.get(cInc, r)) || (/kniebeuge|kreuzheben/i.test(name) ? 5 : 2.5);
+    let tm = cTm > 0 ? numOrNull(start.get(cTm, r)) : null;
+    // Formel nachrechnen, falls die Datei keine berechneten Werte enthält.
+    if (!tm) {
+      if (/1rm/i.test(settings.basis) || !prev) tm = roundDown(oneRm * tmPct, settings.roundingStep);
+      else tm = ok ? prev + inc : prev;
+    }
+    lifts.push({ name, trainingMax: tm, increment: inc, oneRepMax: oneRm, previousTrainingMax: prev, order: lifts.length });
+  }
+  if (!lifts.length) throw new Error('Keine Hauptübungen im Blatt „Start“ gefunden.');
+  const liftNames = new Set(lifts.map((l) => l.name));
+
+  const rules = [];
+  for (let r = headerRow; r <= start.maxRow; r++) {
+    const t = str(start.get(2, r));
+    if (t.startsWith('•')) rules.push(t);
+  }
+
+  // --- Titel / Nummer ---
+  let title = '';
+  for (let r = 1; r <= 5 && !title; r++) for (let c = 1; c <= 4 && !title; c++) {
+    const t = str(start.get(c, r)) || str(over.get(c, r));
+    if (/zyklus|cycle|workout/i.test(t)) title = t;
+  }
+  const numMatch = /(?:cycle|zyklus)[\s_-]*0*(\d+)/i.exec(title) || /(?:cycle|zyklus)[\s_-]*0*(\d+)/i.exec(fileName || '') || /0*(\d{2,3})/.exec(fileName || '');
+  const number = numMatch ? Number(numMatch[1]) : null;
+  const progMatch = /5\/3\/1[^()\n]*/i.exec(title);
+  const program = progMatch ? progMatch[0].replace(/\(.*$/, '').trim() : '5/3/1';
+
+  // --- Wochenblöcke (Blatt „Übersicht“) ---
+  const weekRows = [];
+  for (let r = 1; r <= over.maxRow; r++) {
+    for (let c = 1; c <= 3; c++) {
+      const m = /^(?:week|woche)\s*(\d)/i.exec(str(over.get(c, r)));
+      if (m) { weekRows.push({ row: r, week: Number(m[1]) }); break; }
+    }
+  }
+  if (!weekRows.length) throw new Error('Keine Wochenblöcke („Week 1“ …) im Blatt „Übersicht“ gefunden.');
+  const blocks = {};
+  weekRows.forEach((wr, i) => {
+    const end = i + 1 < weekRows.length ? weekRows[i + 1].row - 1 : over.maxRow;
+    const days = {};
+    for (let c = 2; c <= 80; c++) {
+      const wd = DAY_NAMES[str(over.get(c, wr.row)).toLowerCase()];
+      if (!wd) continue;
+      const items = [];
+      for (let r = wr.row + 1; r <= end; r++) {
+        const name = str(over.get(c, r));
+        if (!name || /^(exercise|übung)$/i.test(name)) continue;
+        items.push({ name, sets: over.get(c + 1, r), reps: over.get(c + 2, r), weight: over.get(c + 3, r), remark: over.get(c + 4, r) });
+      }
+      days[wd] = items;
+    }
+    blocks[wr.week] = days;
+  });
+  const weeks = Object.keys(blocks).map(Number).sort((a, b) => a - b);
+  const base = blocks[weeks[0]];
+  const deload = blocks[4] || null;
+  const alt = blocks[2] || {};
+
+  const days = Object.keys(base).map(Number).sort((a, b) => a - b).map((wd) => {
+    const items = base[wd];
+    const mainLift = (items.find((it) => liftNames.has(it.name)) || {}).name || '';
+    const exercises = items.filter((it) => !liftNames.has(it.name)).map((it) => {
+      const isBlock = /minute workout/i.test(it.name);
+      const [unit, remark0] = splitUnit(it.remark, it.name);
+      let remark = remark0;
+      if (!remark) {
+        const other = (alt[wd] || []).find((x) => x.name === it.name);
+        if (other) remark = splitUnit(other.remark, it.name)[1];
+      }
+      let tmLift = '';
+      let tmPercent = 0;
+      const tmMatch = /(\d+(?:[.,]\d+)?)\s*%\s*(?:vom|des|von)\s+([A-Za-zÄÖÜäöüß]+)[\s-]*TM/i.exec(remark);
+      if (tmMatch) {
+        const key = tmMatch[2].toLowerCase();
+        const lift = lifts.find((l) => l.name.toLowerCase() === key) || lifts.find((l) => l.name === LIFT_ALIASES[key])
+          || lifts.find((l) => l.name.toLowerCase().startsWith(key));
+        if (lift) {
+          tmLift = lift.name;
+          tmPercent = parseNum(tmMatch[1]) / 100;
+          remark = remark.replace(tmMatch[0], '').replace(/^[\s,;]+|[\s,;]+$/g, '');
+        }
+      }
+      const sets = isBlock ? 0 : (numOrNull(it.sets) || 0);
+      const reps = isBlock ? '' : str(it.reps);
+      const ex = {
+        id: uid(), name: it.name, kind: CARDIO_RE.test(it.name) ? 'cardio' : 'assistance', sets, reps, unit,
+        weight: numOrNull(it.weight) || 0, increment: LH_RE.test(it.name) ? 5 : 2.5, tmLift, tmPercent,
+        deloadSets: 0, deloadReps: '', remark,
+      };
+      ex.startWeight = ex.weight;
+      const d4 = deload && (deload[wd] || []).find((x) => x.name === it.name);
+      if (d4 && !isBlock) {
+        const s4 = numOrNull(d4.sets) || 0;
+        if (s4 && s4 !== sets) ex.deloadSets = s4;
+        const r4 = str(d4.reps);
+        // Nur echte Deload-Änderungen: Woche 2 entspricht noch Woche 1, erst Woche 4 weicht ab.
+        // (Klimmzüge „6-10“ → ab Woche 2 „10“ ist Fortschritt, kein Deload.)
+        const w2 = (alt[wd] || []).find((x) => x.name === it.name);
+        const sameInW2 = !w2 || str(w2.reps) === reps;
+        if (r4 && r4 !== reps && sameInW2) ex.deloadReps = r4;
+      }
+      return ex;
+    });
+    return { id: uid(), weekday: wd, name: mainLift || '', mainLift, exercises };
+  }).filter((d) => d.mainLift || d.exercises.length);
+
+  return {
+    number, program, settings, lifts, days, fileName,
+    notes: rules.length ? rules.join('\n') : 'Gewichte = nur Scheiben (Stange und Kurzhantelgriffe nicht mitgezählt).',
+  };
+}
+
+/** Unterschiede zwischen importiertem Plan und einem bestehenden Zyklus. */
+function planDiff(parsed, c) {
+  if (!c) return [];
+  const lines = [];
+  parsed.lifts.forEach((l) => {
+    const old = liftByName(c, l.name);
+    if (!old) lines.push(`➕ Hauptübung ${l.name} (TM ${kg(l.trainingMax)})`);
+    else if (old.trainingMax !== l.trainingMax) lines.push(`🏋️ ${l.name}: TM ${kg(old.trainingMax)} → ${kg(l.trainingMax)}`);
+  });
+  for (const d of parsed.days) {
+    const od = c.days.find((x) => x.weekday === d.weekday);
+    const oldEx = od ? od.exercises : [];
+    const changes = [];
+    d.exercises.forEach((e) => {
+      const o = oldEx.find((x) => x.name === e.name);
+      if (!o) { changes.push(`➕ ${e.name} (${exSummary({ ...c, lifts: parsed.lifts, roundingStep: parsed.settings.roundingStep }, e, 1)})`); return; }
+      const diffs = [];
+      if (o.sets !== e.sets || String(o.reps) !== String(e.reps)) diffs.push(`${o.sets}×${o.reps} → ${e.sets}×${e.reps}`);
+      if (!e.tmLift && (o.weight || 0) !== (e.weight || 0)) diffs.push(`${kg(o.weight || 0)} → ${kg(e.weight || 0)}`);
+      if (diffs.length) changes.push(`✏️ ${e.name}: ${diffs.join(', ')}`);
+    });
+    oldEx.filter((o) => !d.exercises.some((e) => e.name === o.name)).forEach((o) => changes.push(`➖ ${o.name}`));
+    if (od && od.mainLift !== d.mainLift) changes.push(`Hauptübung: ${od.mainLift || '–'} → ${d.mainLift || '–'}`);
+    if (changes.length) lines.push(`<b>${weekdayName(d.weekday)}</b><br>${changes.map(esc).join('<br>')}`);
+  }
+  c.days.filter((od) => !parsed.days.some((d) => d.weekday === od.weekday)).forEach((od) => lines.push(`➖ ${weekdayName(od.weekday)} entfällt`));
+  return lines;
+}
+
+function applyParsedPlan(parsed, opts) {
+  const prev = currentCycle();
+  const dayName = (d) => {
+    if (d.mainLift) return d.mainLift;
+    const old = prev && prev.days.find((x) => x.weekday === d.weekday);
+    if (old && old.name && old.name !== 'Training') return old.name;
+    const seedDay = SEED && SEED.days.find((x) => x.weekday === d.weekday && !x.mainLift);
+    return seedDay ? seedDay.name : 'Training';
+  };
+  const days = parsed.days.map((d) => ({
+    ...d, name: dayName(d),
+    exercises: d.exercises.map((e) => {
+      const old = prev && prev.days.flatMap((x) => x.exercises).find((x) => x.name === e.name);
+      return old ? { ...e, increment: old.increment } : e;
+    }),
+  }));
+  const lifts = parsed.lifts.map((l) => ({ id: uid(), ...l, success: true }));
+  const existing = opts.replaceId ? cycleById(opts.replaceId) : null;
+  if (existing) {
+    Object.assign(existing, {
+      program: parsed.program, startDate: opts.startDate, roundingStep: parsed.settings.roundingStep,
+      barWeight: parsed.settings.barWeight, pervertorSets: parsed.settings.pervertorSets, notes: parsed.notes, lifts, days,
+    });
+    save();
+    return existing;
+  }
+  const number = opts.number;
+  const c = {
+    id: uid(), number, name: `Zyklus ${pad3(number)}`, program: parsed.program, startDate: opts.startDate, durationWeeks: 4,
+    roundingStep: parsed.settings.roundingStep, barWeight: parsed.settings.barWeight, pervertorSets: parsed.settings.pervertorSets,
+    notes: parsed.notes, lifts, days,
+  };
+  state.cycles.push(c);
+  save();
+  return c;
+}
+
+VIEWS.xlsx = () => {
+  const imp = ui.xlsx;
+  if (!imp) return VIEWS.cycles();
+  const p = imp.parsed;
+  const target = p.number != null ? state.cycles.find((c) => c.number === p.number) : null;
+  const compare = target || currentCycle();
+  const diff = planDiff(p, compare);
+  const lifts = p.lifts.map((l) => row(`<span class="grow">${esc(l.name)}</span><span class="num">TM ${kg(l.trainingMax)}</span>
+    <span class="tiny">${l.previousTrainingMax ? `vorher ${kg(l.previousTrainingMax)}` : ''}</span>`)).join('');
+  const days = p.days.map((d) => row(`<div class="grow"><div class="title">${weekdayName(d.weekday)}</div>
+    <div class="sub">${d.mainLift ? `${esc(d.mainLift)} · ` : ''}${d.exercises.length} Übungen</div></div>`)).join('');
+  return {
+    tab: 'cycles', back: '#/cycles', title: 'Excel-Import',
+    body: `
+      ${group('Datei', row(`<div class="grow"><div class="title">${esc(p.fileName)}</div>
+        <div class="sub">${p.number != null ? `Zyklus ${pad3(p.number)} · ` : ''}${esc(p.program)} · ${p.days.length} Tage · ${p.days.reduce((n, d) => n + d.exercises.length, 0)} Übungen</div></div>`))}
+      ${group('Trainingsmax', lifts, `Abrunden auf ${kg(p.settings.roundingStep)} · ${p.settings.pervertorSets} Pervertor-Sätze`)}
+      ${compare ? group(`Änderungen gegenüber ${esc(compare.name)}`, diff.length
+        ? diff.map((l) => `<div class="row" style="display:block;font-size:15px">${l}</div>`).join('')
+        : row('<span class="muted">Keine Änderungen am Plan</span>')) : ''}
+      ${group('Trainingstage', days)}
+      ${group('Übernehmen', (target ? '' : input('Nummer', imp, 'number', 'int')) + input('Start (Montag Woche 1)', imp, 'startDate', 'date'),
+        target ? `${esc(target.name)} existiert bereits und wird mit dem Plan aus der Excel-Datei aktualisiert. Gespeicherte Trainings bleiben erhalten.`
+          : 'Wird als neuer Zyklus angelegt.')}
+      <button class="btn" data-action="xlsx-apply" data-replace="${target ? target.id : ''}">${target ? `${esc(target.name)} aktualisieren` : 'Als neuen Zyklus anlegen'}</button>`,
+  };
+};
+
+async function handleXlsxFile(file) {
+  try {
+    const sheets = await readWorkbook(await file.arrayBuffer());
+    const parsed = parsePlanWorkbook(sheets, file.name);
+    const latest = sortedCycles().slice(-1)[0];
+    const existing = parsed.number != null ? state.cycles.find((c) => c.number === parsed.number) : null;
+    const number = parsed.number != null ? parsed.number : (latest ? latest.number + 1 : 1);
+    const startDate = existing ? existing.startDate
+      : latest ? isoDate(new Date(Math.max(cycleEnd(latest), today()))) : isoDate(mondayThisWeek());
+    ui.xlsx = { parsed, number, startDate };
+    go('#/xlsx');
+    render();
+  } catch (err) {
+    alert(`Import fehlgeschlagen: ${err.message}`);
+  }
+}
+
+// ---------- Bericht für Claude ----------
+function cycleReport(c) {
+  const logs = state.logs.filter((l) => l.cycleNumber === c.number);
+  const lines = [];
+  lines.push(`# Trainingsbericht ${c.name} (${c.program})`);
+  lines.push(`Zeitraum: ${fmtDate(cycleStart(c))} – ${fmtDate(cycleLastDay(c))} · Stand: ${fmtDate(new Date())}${isExpired(c) ? ' · abgeschlossen' : ` · Woche ${currentWeek(c)} von ${c.durationWeeks}`}`);
+  lines.push('');
+  lines.push('## Hauptübungen (Plus-Sätze)');
+  lines.push('| Übung | TM | W1 5+ | W2 3+ | W3 1+ | 1RM geschätzt | 1+ geschafft |');
+  lines.push('|---|---|---|---|---|---|---|');
+  [...c.lifts].sort((a, b) => a.order - b.order).forEach((l) => {
+    const plus = [1, 2, 3].map((w) => {
+      const hit = logs.filter((x) => x.isMainLift && x.exerciseName === l.name && x.week === w && x.plusReps >= 0).slice(-1)[0];
+      return hit ? `${hit.plusReps} × ${kg(hit.weight)}` : '–';
+    });
+    const e1rm = Math.max(0, ...logs.filter((x) => x.isMainLift && x.exerciseName === l.name && x.plusReps > 0).map((x) => x.weight * (1 + x.plusReps / 30)));
+    const res = week3Result(c, l);
+    lines.push(`| ${l.name} | ${kg(l.trainingMax)} | ${plus.join(' | ')} | ${e1rm ? `${fmt(e1rm, 1)} kg` : '–'} | ${res === null ? (l.success ? 'Ja (manuell)' : 'Nein (manuell)') : res ? 'Ja' : 'Nein'} |`);
+  });
+  lines.push('');
+  lines.push('## Assistenz – Gewichtsänderungen in diesem Zyklus');
+  const changed = [];
+  sortedDays(c).forEach((d) => d.exercises.forEach((e) => {
+    if (e.kind !== 'assistance' || e.tmLift) return;
+    const startW = e.startWeight ?? e.weight;
+    if (startW !== e.weight) changed.push(`- ${weekdayName(d.weekday)} · ${e.name}: ${kg(startW)} → ${kg(e.weight)}`);
+  }));
+  lines.push(...(changed.length ? changed : ['- keine']));
+  lines.push('');
+  lines.push('## Trainingseinheiten');
+  for (let w = 1; w <= c.durationWeeks; w++) {
+    const done = [...new Set(logs.filter((x) => x.week === w && x.weekday).map((x) => x.weekday))].sort();
+    lines.push(`- Woche ${w}: ${done.length ? done.map((d) => weekdayName(d).slice(0, 2)).join(', ') : '–'}`);
+  }
+  lines.push('');
+  lines.push(`Bitte erstelle auf dieser Grundlage die Excel-Datei für ${pad3(c.number + 1)} im gleichen Format wie Workout_Cycle_${pad3(c.number)}.xlsx `
+    + '(Blätter „Übersicht“ und „Start“, Wochenblöcke „Week 1–4“, Spalten Exercise/Sets/Reps/Weight/Remark je Wochentag). '
+    + 'Trage im Blatt „Start“ bei „geschafft?“ Ja/Nein laut Bericht ein und übernimm die neuen Assistenz-Gewichte.');
+  return lines.join('\n');
+}
+
+VIEWS.report = (cId) => {
+  const c = cycleById(cId);
+  if (!c) return VIEWS.plan();
+  ui.reportText = cycleReport(c);
+  return {
+    tab: 'plan', back: `#/cycle-home/${c.id}`, title: 'Bericht für Claude',
+    body: `
+      <p class="hint">Kopiere den Bericht und füge ihn in Claude (Projekt „Sport“) ein, damit Claude die Excel-Datei für den nächsten Zyklus anpasst.</p>
+      <button class="btn" data-action="copy-report">Bericht kopieren</button>
+      <button class="btn secondary" data-action="share-report">Teilen …</button>
+      ${group('Vorschau', `<div class="row"><pre style="white-space:pre-wrap;font-size:12px;margin:0;font-family:ui-monospace,Menlo,monospace">${esc(ui.reportText)}</pre></div>`)}`,
+  };
+};
+
+Object.assign(ACTIONS, {
+  'xlsx-pick': () => document.getElementById('xlsx-import').click(),
+  'xlsx-apply': (d) => {
+    const imp = ui.xlsx;
+    const c = applyParsedPlan(imp.parsed, { replaceId: d.replace || null, startDate: imp.startDate, number: imp.number });
+    ui.xlsx = null;
+    toast(`${c.name} übernommen`);
+    go('#/plan');
+  },
+  'copy-report': async () => {
+    try { await navigator.clipboard.writeText(ui.reportText); toast('Bericht kopiert'); } catch (e) { alert('Kopieren nicht möglich – bitte „Teilen“ verwenden.'); }
+  },
+  'share-report': async () => {
+    if (navigator.share) { try { await navigator.share({ text: ui.reportText }); } catch (e) { /* abgebrochen */ } } else ACTIONS['copy-report']();
+  },
+});
+
+document.getElementById('xlsx-import').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) handleXlsxFile(file);
+});
+
+// ---------- Router ----------
+const route = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+
+const TAB_ICONS = {
+  plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>',
+  training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 12h11"/><rect x="3.5" y="8" width="3" height="8" rx="1"/><rect x="17.5" y="8" width="3" height="8" rx="1"/><path d="M2 10.5v3M22 10.5v3"/></svg>',
+  history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+  cycles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>',
+};
+const TABS = [['plan', 'Plan'], ['training', 'Training'], ['history', 'Verlauf'], ['cycles', 'Zyklen']];
+
+function render() {
+  bindings.clear();
+  const [name, ...args] = route();
+  const view = (VIEWS[name] || VIEWS.plan)(...args);
+  document.getElementById('app').innerHTML = `
+    <header class="bar">${view.back ? `<a class="back" href="${view.back}">‹ Zurück</a>` : '<span></span>'}
+      <h1>${esc(view.title)}</h1>${view.action || '<span></span>'}</header>
+    <main>${view.body}</main>
+    <nav class="tabs">${TABS.map(([id, label]) => `<a href="#/${id}" class="${view.tab === id ? 'on' : ''}">${TAB_ICONS[id]}<span>${label}</span></a>`).join('')}</nav>`;
+}
+
+window.addEventListener('hashchange', () => {
+  // Leere, neu angelegte Übung beim Verlassen wieder entfernen.
+  const p = ui.pendingExercise;
+  if (p && !location.hash.includes(p.e)) {
+    const day = dayById(cycleById(p.c), p.d);
+    const ex = day && day.exercises.find((e) => e.id === p.e);
+    if (ex && !ex.name.trim()) { day.exercises = day.exercises.filter((e) => e.id !== p.e); save(); }
+    ui.pendingExercise = null;
+  }
+  if (!location.hash.startsWith('#/workout')) ui.session = null;
+  if (!location.hash.startsWith('#/new-cycle')) ui.draft = null;
+  if (!location.hash.startsWith('#/xlsx')) ui.xlsx = null;
+  render();
+  window.scrollTo(0, 0);
+});
+
+if (!location.hash) location.replace('#/plan');
+render();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
