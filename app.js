@@ -51,6 +51,7 @@ let state = load();
 // Korrekturen an bereits gespeicherten Daten
 state.cycles.forEach((c) => { if (c.notes) c.notes = c.notes.replace(/ABgerundet/g, 'abgerundet'); });
 state.body = state.body || [];
+state.drafts = state.drafts || {};
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Speichern nicht möglich'); }
 }
@@ -244,6 +245,9 @@ function setRow(c, s, { check = null } = {}) {
     ${per > 0 ? `<div class="tiny">je Seite ${kg(per)}</div>` : ''}</div></div>`;
 }
 
+const dayLogs = (c, d, w) => state.logs.filter((l) => l.cycleNumber === c.number && l.week === w && l.weekday === d.weekday);
+const draftKey = (c, d, w) => `${c.id}-${d.id}-${w}`;
+
 function dayRow(c, d, w, href, highlightToday = false) {
   const lift = liftByName(c, d.mainLift);
   let info = `${d.exercises.length} Übungen`;
@@ -251,7 +255,12 @@ function dayRow(c, d, w, href, highlightToday = false) {
     const top = liftSets(c, lift, w)[2];
     info = `${esc(lift.name)}: ${top.reps} @ ${kg(top.weight)}`;
   }
-  const todayBadge = highlightToday && d.weekday === weekdayToday() ? ' <span class="badge today">Heute</span>' : '';
+  let todayBadge = highlightToday && d.weekday === weekdayToday() ? ' <span class="badge today">Heute</span>' : '';
+  if (highlightToday) {
+    const draft = state.drafts[draftKey(c, d, w)];
+    if (draft && draft.touched) todayBadge += ' <span class="badge upcoming">Begonnen</span>';
+    else if (dayLogs(c, d, w).length) todayBadge += ' <span class="badge active">✓ Erledigt</span>';
+  }
   return row(`<div class="grow"><div class="title">${weekdayName(d.weekday)}${todayBadge}</div>
     <div class="sub">${esc(d.name)}</div><div class="tiny num">${info}</div></div>`, href);
 }
@@ -552,15 +561,24 @@ VIEWS.workout = (cId, dId, wStr) => {
   const lift = liftByName(c, d.mainLift);
   const sets = lift ? liftSets(c, lift, w) : [];
   const plusSet = sets.find((s) => s.plus);
-  const key = `${cId}-${dId}-${w}`;
-  if (!ui.session || ui.session.key !== key) {
-    ui.session = {
-      key, date: localDateTime(), mainDone: [], plusReps: plusSet ? parseInt(plusSet.reps, 10) : 0,
-      entries: Object.fromEntries(d.exercises.map((ex) => [ex.id,
-        { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }])),
+  const key = draftKey(c, d, w);
+  const saved = dayLogs(c, d, w);
+  if (!state.drafts[key]) {
+    const savedMain = saved.find((l) => l.isMainLift);
+    state.drafts[key] = {
+      key, date: saved.length ? localDateTime(new Date(saved[0].date)) : localDateTime(),
+      mainDone: savedMain ? sets.slice(0, savedMain.sets).map((x) => x.id) : [],
+      plusReps: savedMain && savedMain.plusReps >= 0 ? savedMain.plusReps : (plusSet ? parseInt(plusSet.reps, 10) : 0),
+      entries: Object.fromEntries(d.exercises.map((ex) => {
+        const l = saved.find((x) => !x.isMainLift && x.exerciseName === ex.name);
+        return [ex.id, l ? { done: true, sets: l.sets, reps: l.reps, weight: l.weight, progress: false }
+          : { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }];
+      })),
     };
   }
-  const s = ui.session;
+  const s = state.drafts[key];
+  d.exercises.forEach((ex) => { if (!s.entries[ex.id]) s.entries[ex.id] = { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }; });
+  ui.session = s;
   const total = d.exercises.length + sets.length;
   const done = d.exercises.filter((ex) => s.entries[ex.id] && s.entries[ex.id].done).length + s.mainDone.length;
 
@@ -606,11 +624,14 @@ VIEWS.workout = (cId, dId, wStr) => {
     body: `
       ${group('', `<label class="row field"><span>Datum</span><input type="datetime-local" data-b="${bind(s)}" data-f="date" data-t="text" value="${esc(s.date)}"></label>
         <div class="row" style="display:block"><div class="sub">${done} von ${total} erledigt</div>
-        <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`)}
+        <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`,
+        saved.length ? `✓ Gespeichert am ${new Date(saved[0].date).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}. Erneutes Speichern ersetzt diesen Eintrag.`
+          : 'Abgehakte Übungen bleiben erhalten, auch wenn du den Tab wechselst oder die App schließt.')}
       ${cardio.length ? group('Kondition', cardio.map(entryView).join('')) : ''}
       ${main}
       ${assistance.length ? group('Assistenz', assistance.map(entryView).join('')) : ''}
-      <button class="btn" data-action="save-workout" ${done ? '' : 'disabled'}>✓ Training speichern</button>`,
+      <button class="btn" data-action="save-workout" ${done ? '' : 'disabled'}>✓ Training speichern</button>
+      ${s.touched ? '<button class="btn secondary" data-action="discard-workout">Änderungen verwerfen</button>' : ''}`,
   };
 };
 
@@ -777,14 +798,16 @@ const ACTIONS = {
     save();
     go('#/cycles');
   },
-  'toggle-done': (d) => { const e = ui.session.entries[d.e]; e.done = !e.done; render(); },
+  'toggle-done': (d) => { const e = ui.session.entries[d.e]; e.done = !e.done; ui.session.touched = true; save(); render(); },
   'main-done': (d) => {
     const id = Number(d.id);
     const s = ui.session;
     s.mainDone = s.mainDone.includes(id) ? s.mainDone.filter((x) => x !== id) : [...s.mainDone, id];
+    s.touched = true;
+    save();
     render();
   },
-  plus: (d) => { ui.session.plusReps = Math.max(0, Math.min(30, ui.session.plusReps + Number(d.d))); render(); },
+  plus: (d) => { ui.session.plusReps = Math.max(0, Math.min(30, ui.session.plusReps + Number(d.d))); ui.session.touched = true; save(); render(); },
   'all-done': () => {
     const [, cId, dId, wStr] = route();
     const c = cycleById(cId);
@@ -792,6 +815,8 @@ const ACTIONS = {
     const lift = liftByName(c, day.mainLift);
     Object.values(ui.session.entries).forEach((e) => { e.done = true; });
     ui.session.mainDone = lift ? liftSets(c, lift, Number(wStr)).map((s) => s.id) : [];
+    ui.session.touched = true;
+    save();
     render();
   },
   'save-workout': () => {
@@ -801,6 +826,9 @@ const ACTIONS = {
     const w = Number(wStr);
     const s = ui.session;
     const date = new Date(s.date || Date.now()).toISOString();
+    // Bereits gespeicherten Eintrag dieses Tages ersetzen statt doppeln.
+    const old = new Set(dayLogs(c, day, w).map((l) => l.id));
+    state.logs = state.logs.filter((l) => !old.has(l.id));
     for (const ex of day.exercises) {
       const e = s.entries[ex.id];
       if (!e || !e.done) continue;
@@ -818,10 +846,18 @@ const ACTIONS = {
         reps: top.reps, weight: top.weight, isMainLift: true, plusReps: plusDone ? s.plusReps : -1 });
       if (w === 3 && plusDone) lift.success = s.plusReps >= 1;
     }
-    save();
+    delete state.drafts[s.key];
     ui.session = null;
+    save();
     toast('Training gespeichert 💪');
     go('#/training');
+  },
+  'discard-workout': () => {
+    if (!confirm('Abgehakte Übungen dieses Tages verwerfen?')) return;
+    delete state.drafts[ui.session.key];
+    ui.session = null;
+    save();
+    render();
   },
   export: async () => {
     const json = JSON.stringify(state, null, 2);
@@ -839,7 +875,7 @@ const ACTIONS = {
   'import-file': () => document.getElementById('file-import').click(),
   'reset-all': () => {
     if (!confirm('Wirklich ALLE Zyklen und Trainings löschen?')) return;
-    state = { version: 1, cycles: [], logs: [], body: [] };
+    state = { version: 1, cycles: [], logs: [], body: [], drafts: {} };
     save();
     go('#/plan');
     render();
@@ -880,6 +916,7 @@ document.getElementById('file-import').addEventListener('change', async (e) => {
     const data = JSON.parse(await file.text());
     if (!data || !Array.isArray(data.cycles) || !Array.isArray(data.logs)) throw new Error('Format');
     data.body = data.body || [];
+    data.drafts = data.drafts || {};
     if (!confirm(`Sicherung mit ${data.cycles.length} Zyklen und ${data.logs.length} Trainingseinträgen importieren? Aktuelle Daten werden ersetzt.`)) return;
     state = data;
     save();
@@ -2002,7 +2039,11 @@ window.addEventListener('hashchange', () => {
     if (ex && !ex.name.trim()) { day.exercises = day.exercises.filter((e) => e.id !== p.e); save(); }
     ui.pendingExercise = null;
   }
-  if (!location.hash.startsWith('#/workout')) ui.session = null;
+  if (!location.hash.startsWith('#/workout')) {
+    // Nur begonnene Trainings behalten; unberührte werden beim nächsten Öffnen frisch aus dem Plan erzeugt.
+    Object.keys(state.drafts).forEach((k) => { if (!state.drafts[k].touched) delete state.drafts[k]; });
+    ui.session = null;
+  }
   if (!location.hash.startsWith('#/new-cycle')) ui.draft = null;
   if (!location.hash.startsWith('#/xlsx')) ui.xlsx = null;
   if (!location.hash.startsWith('#/body-edit/new')) ui.bodyDraft = null;
