@@ -104,8 +104,8 @@ main {
 .row .chev { color: var(--faint); font-size: 22px; line-height: 1; margin-left: 4px; }
 .row .right { margin-left: auto; text-align: right; }
 .title { font-weight: 600; }
-.sub { font-size: 15px; color: var(--muted); }
-.tiny { font-size: 13px; color: var(--faint); }
+.sub { font-size: 16px; font-weight: 600; color: var(--muted); }
+.tiny { font-size: 14.5px; font-weight: 600; color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
 .bold { font-weight: 700; }
 .muted { color: var(--muted); }
