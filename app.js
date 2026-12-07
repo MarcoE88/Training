@@ -47,6 +47,9 @@ function load() {
   return { version: 1, cycles: [], logs: [] };
 }
 let state = load();
+// Korrekturen an bereits gespeicherten Daten
+state.cycles.forEach((c) => { if (c.notes) c.notes = c.notes.replace(/ABgerundet/g, 'abgerundet'); });
+state.body = state.body || [];
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Speichern nicht möglich'); }
 }
@@ -271,7 +274,7 @@ function niceStep(raw) {
   const p = 10 ** Math.floor(Math.log10(raw || 1));
   return [1, 2, 2.5, 5, 10].map((m) => m * p).find((s) => s >= raw) || p * 10;
 }
-function lineChart(series, xLabel) {
+function lineChart(series, xLabel, opts = {}) {
   const pts = series.flatMap((s) => s.points);
   if (!pts.length) return '';
   const W = 340, H = 200, pl = 38, pr = 12, pt = 12, pb = 26;
@@ -292,6 +295,10 @@ function lineChart(series, xLabel) {
   xs.forEach((x, i) => {
     if (i % every === 0 || i === xs.length - 1) svg += `<text class="axis" x="${sx(x)}" y="${H - 8}" text-anchor="middle">${esc(xLabel(x))}</text>`;
   });
+  for (const mk of opts.markers || []) {
+    svg += `<line x1="${sx(mk.x)}" x2="${sx(mk.x)}" y1="${pt}" y2="${H - pb}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>`
+      + `<text class="axis" x="${sx(mk.x) + 3}" y="${pt + 8}">${esc(mk.label)}</text>`;
+  }
   for (const s of series) {
     const p = [...s.points].sort((a, b) => a.x - b.x);
     if (p.length > 1) svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" points="${p.map((q) => `${sx(q.x)},${sy(q.y)}`).join(' ')}"/>`;
@@ -675,7 +682,7 @@ VIEWS.cycles = () => {
         <div class="row"><button class="textbtn" data-action="import-file">⬇︎ Sicherung importieren</button></div>
         <div class="row"><button class="textbtn danger" data-action="reset-all">Alle Daten löschen</button></div>`,
       'Alle Daten liegen nur auf diesem Gerät. Exportiere ab und zu eine Sicherung (z. B. in die Dateien-App oder iCloud Drive).')}
-      <p class="hint">${state.logs.length} gespeicherte Trainingseinträge · ${state.cycles.length} Zyklen</p>`,
+      <p class="hint">${state.logs.length} gespeicherte Trainingseinträge · ${state.cycles.length} Zyklen · ${(state.body || []).length} Körpermessungen</p>`,
   };
 };
 
@@ -830,7 +837,7 @@ const ACTIONS = {
   'import-file': () => document.getElementById('file-import').click(),
   'reset-all': () => {
     if (!confirm('Wirklich ALLE Zyklen und Trainings löschen?')) return;
-    state = { version: 1, cycles: [], logs: [] };
+    state = { version: 1, cycles: [], logs: [], body: [] };
     save();
     go('#/plan');
     render();
@@ -854,8 +861,9 @@ function applyInput(el, isChange) {
   else if (t === 'num') v = parseNum(el.value);
   else if (t === 'int') v = Math.round(parseNum(el.value));
   else if (t === 'pct') v = parseNum(el.value) / 100;
+  else if (t === 'numnull') v = el.value.trim() === '' ? null : parseNum(el.value);
   else v = el.value;
-  obj[el.dataset.f] = v;
+  if (v === null) delete obj[el.dataset.f]; else obj[el.dataset.f] = v;
   save();
   if (isChange && el.dataset.r) render();
 }
@@ -869,6 +877,7 @@ document.getElementById('file-import').addEventListener('change', async (e) => {
   try {
     const data = JSON.parse(await file.text());
     if (!data || !Array.isArray(data.cycles) || !Array.isArray(data.logs)) throw new Error('Format');
+    data.body = data.body || [];
     if (!confirm(`Sicherung mit ${data.cycles.length} Zyklen und ${data.logs.length} Trainingseinträgen importieren? Aktuelle Daten werden ersetzt.`)) return;
     state = data;
     save();
@@ -1033,7 +1042,7 @@ function parsePlanWorkbook(sheets, fileName) {
   const rules = [];
   for (let r = headerRow; r <= start.maxRow; r++) {
     const t = str(start.get(2, r));
-    if (t.startsWith('•')) rules.push(t);
+    if (t.startsWith('•')) rules.push(t.replace(/ABgerundet/g, 'abgerundet'));
   }
 
   // --- Titel / Nummer ---
@@ -1272,6 +1281,12 @@ function cycleReport(c) {
   }));
   lines.push(...(changed.length ? changed : ['- keine']));
   lines.push('');
+  const bodyLines = bodyReportLines(c);
+  if (bodyLines.length) {
+    lines.push('## Körperzusammensetzung (Fitdays-Waage)');
+    lines.push(...bodyLines);
+    lines.push('');
+  }
   lines.push('## Trainingseinheiten');
   for (let w = 1; w <= c.durationWeeks; w++) {
     const done = [...new Set(logs.filter((x) => x.week === w && x.weekday).map((x) => x.weekday))].sort();
@@ -1321,6 +1336,469 @@ document.getElementById('xlsx-import').addEventListener('change', (e) => {
   if (file) handleXlsxFile(file);
 });
 
+// ---------- Körperzusammensetzung (Fitdays / Apple Health / CSV / manuell) ----------
+const BODY_FIELDS = [
+  // key, Bezeichnung, Einheit, Nachkommastellen, besser wenn: 1 höher / -1 niedriger / 0 neutral
+  ['weight', 'Gewicht', 'kg', 1, 0],
+  ['bodyFat', 'Körperfett', '%', 1, -1],
+  ['muscle', 'Muskelmasse', 'kg', 1, 1],
+  ['skeletalMuscle', 'Skelettmuskel', '%', 1, 1],
+  ['water', 'Körperwasser', '%', 1, 1],
+  ['visceral', 'Viszeralfett', '', 1, -1],
+  ['bone', 'Knochenmasse', 'kg', 1, 0],
+  ['protein', 'Protein', '%', 1, 1],
+  ['bmr', 'Grundumsatz', 'kcal', 0, 0],
+  ['bmi', 'BMI', '', 1, 0],
+  ['leanMass', 'Fettfreie Masse', 'kg', 1, 1],
+  ['metabolicAge', 'Körperalter', 'J.', 0, -1],
+];
+const bodyField = (key) => BODY_FIELDS.find((f) => f[0] === key);
+const bodyVal = (key, v) => {
+  const f = bodyField(key);
+  return v == null ? '–' : `${fmt(v, f[3])}${f[2] ? ` ${f[2]}` : ''}`;
+};
+const bodyList = () => (state.body || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+
+function minuteKey(d) { const x = new Date(d); x.setSeconds(0, 0); return x.toISOString(); }
+
+/** Messungen zusammenführen (gleiche Minute = gleiche Messung). */
+function mergeBody(measurements) {
+  state.body = state.body || [];
+  const byKey = new Map(state.body.map((m) => [minuteKey(m.date), m]));
+  let added = 0;
+  let updated = 0;
+  for (const m of measurements) {
+    if (!m.date || Number.isNaN(new Date(m.date).getTime())) continue;
+    const key = minuteKey(m.date);
+    const existing = byKey.get(key);
+    if (existing) {
+      let changed = false;
+      for (const [k] of BODY_FIELDS) if (m[k] != null && existing[k] !== m[k]) { existing[k] = m[k]; changed = true; }
+      if (changed) updated++;
+    } else {
+      const entry = { id: uid(), date: new Date(m.date).toISOString(), source: m.source || '' };
+      for (const [k] of BODY_FIELDS) if (m[k] != null) entry[k] = m[k];
+      state.body.push(entry);
+      byKey.set(key, entry);
+      added++;
+    }
+  }
+  save();
+  return { added, updated };
+}
+
+// --- Apple Health (export.zip / export.xml), wird gestreamt gelesen ---
+async function zipEntryStream(file, wanted) {
+  const tailSize = Math.min(file.size, 65557 + 20);
+  const tailStart = file.size - tailSize;
+  const tail = new DataView(await file.slice(tailStart).arrayBuffer());
+  let e = -1;
+  for (let i = tailSize - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('Keine gültige ZIP-Datei.');
+  let count = tail.getUint16(e + 10, true);
+  let cdSize = tail.getUint32(e + 12, true);
+  let cdOff = tail.getUint32(e + 16, true);
+  if ((cdOff === 0xFFFFFFFF || count === 0xFFFF || cdSize === 0xFFFFFFFF) && e >= 20 && tail.getUint32(e - 20, true) === 0x07064b50) {
+    const z64 = Number(tail.getBigUint64(e - 12, true));
+    const z = new DataView(await file.slice(z64, z64 + 56).arrayBuffer());
+    count = Number(z.getBigUint64(32, true));
+    cdSize = Number(z.getBigUint64(40, true));
+    cdOff = Number(z.getBigUint64(48, true));
+  }
+  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
+  const u8 = new Uint8Array(cd.buffer);
+  let p = 0;
+  for (let n = 0; n < count && p + 46 <= cd.byteLength; n++) {
+    const method = cd.getUint16(p + 10, true);
+    let csize = cd.getUint32(p + 20, true);
+    let usize = cd.getUint32(p + 24, true);
+    const nl = cd.getUint16(p + 28, true);
+    const xl = cd.getUint16(p + 30, true);
+    const cl = cd.getUint16(p + 32, true);
+    let local = cd.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    let q = p + 46 + nl;
+    const xend = q + xl;
+    while (q + 4 <= xend) {
+      const id = cd.getUint16(q, true);
+      const size = cd.getUint16(q + 2, true);
+      if (id === 1) {
+        let r = q + 4;
+        if (usize === 0xFFFFFFFF) { usize = Number(cd.getBigUint64(r, true)); r += 8; }
+        if (csize === 0xFFFFFFFF) { csize = Number(cd.getBigUint64(r, true)); r += 8; }
+        if (local === 0xFFFFFFFF) { local = Number(cd.getBigUint64(r, true)); }
+      }
+      q += 4 + size;
+    }
+    if (wanted.test(name)) {
+      const lh = new DataView(await file.slice(local, local + 30).arrayBuffer());
+      const start = local + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+      const blob = file.slice(start, start + csize);
+      if (method === 0) return blob.stream();
+      if (typeof DecompressionStream === 'undefined') throw new Error('iOS 16.4 oder neuer nötig.');
+      return blob.stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    }
+    p = xend + cl;
+  }
+  throw new Error('In der ZIP-Datei wurde keine export.xml gefunden.');
+}
+
+const HEALTH_TYPES = {
+  HKQuantityTypeIdentifierBodyMass: 'weight',
+  HKQuantityTypeIdentifierBodyFatPercentage: 'bodyFat',
+  HKQuantityTypeIdentifierBodyMassIndex: 'bmi',
+  HKQuantityTypeIdentifierLeanBodyMass: 'leanMass',
+};
+
+function healthDate(s) {
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) ([+-]\d{2})(\d{2})$/.exec(s || '');
+  return m ? new Date(`${m[1]}T${m[2]}${m[3]}:${m[4]}`) : new Date(s);
+}
+
+async function scanHealthXml(stream, progress) {
+  const reader = stream.pipeThrough(new TextDecoderStream()).getReader();
+  const re = /<Record\b[^>]*\btype="(HKQuantityTypeIdentifier(?:BodyMassIndex|BodyMass|BodyFatPercentage|LeanBodyMass))"[^>]*>/g;
+  const rows = [];
+  let buf = '';
+  let chars = 0;
+  const handle = (chunk) => {
+    if (chunk.indexOf('HKQuantityTypeIdentifierBody') < 0 && chunk.indexOf('HKQuantityTypeIdentifierLeanBodyMass') < 0) return;
+    for (const m of chunk.matchAll(re)) {
+      const a = Object.fromEntries([...m[0].matchAll(/(\w+)="([^"]*)"/g)].map((x) => [x[1], x[2]]));
+      rows.push(a);
+    }
+  };
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += value;
+    chars += value.length;
+    const cut = buf.lastIndexOf('\n');
+    if (cut < 0) continue;
+    handle(buf.slice(0, cut));
+    buf = buf.slice(cut + 1);
+    if (progress) progress(chars);
+  }
+  handle(buf);
+  const byKey = new Map();
+  for (const a of rows) {
+    const key = HEALTH_TYPES[a.type];
+    let v = parseFloat(a.value);
+    if (!key || !Number.isFinite(v)) continue;
+    if (key === 'weight' || key === 'leanMass') {
+      if (a.unit === 'lb') v *= 0.45359237;
+      else if (a.unit === 'g') v /= 1000;
+      v = Math.round(v * 100) / 100;
+    }
+    if (key === 'bodyFat' && v <= 1) v = Math.round(v * 1000) / 10;
+    const d = healthDate(a.startDate);
+    if (Number.isNaN(d.getTime())) continue;
+    const mk = minuteKey(d);
+    const entry = byKey.get(mk) || { date: d.toISOString(), source: a.sourceName || 'Apple Health' };
+    entry[key] = key === 'bmi' ? Math.round(v * 10) / 10 : v;
+    byKey.set(mk, entry);
+  }
+  return { measurements: [...byKey.values()], sources: [...new Set(rows.map((r) => r.sourceName).filter(Boolean))] };
+}
+
+// --- CSV (Fitdays, Health-Export-Apps, eigene Tabellen) ---
+function parseCsvText(text) {
+  text = text.replace(/^﻿/, '');
+  const firstLine = text.split(/\r?\n/)[0];
+  const delim = [';', '\t', ','].map((d) => [d, firstLine.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (ch === '"') quoted = false; else cell += ch;
+    } else if (ch === '"') quoted = true;
+    else if (ch === delim) { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim()));
+}
+
+function parseAnyDate(s) {
+  s = String(s || '').trim();
+  let m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) return new Date(+m[1], m[2] - 1, +m[3], +(m[4] || 12), +(m[5] || 0), +(m[6] || 0));
+  m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) {
+    let [day, month] = [+m[1], +m[2]];
+    if (month > 12 && day <= 12) [day, month] = [month, day];
+    let year = +m[3];
+    if (year < 100) year += 2000;
+    return new Date(year, month - 1, day, +(m[4] || 12), +(m[5] || 0), +(m[6] || 0));
+  }
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+const CSV_COLUMNS = [
+  ['visceral', /viszeral|visceral/i],
+  ['skeletalMuscle', /skelett|skeletal/i],
+  ['leanMass', /fettfrei|lean|fat.?free/i],
+  ['bodyFat', /körperfett|koerperfett|body.?fat|fettanteil|fat.?rate|^fett/i],
+  ['muscle', /muskel|muscle/i],
+  ['water', /wasser|water/i],
+  ['bone', /knochen|bone/i],
+  ['protein', /protein|eiweiß/i],
+  ['bmr', /grundumsatz|bmr|basal/i],
+  ['bmi', /\bbmi\b/i],
+  ['metabolicAge', /stoffwechselalter|metabolic.?age|körperalter|body.?age/i],
+  ['weight', /gewicht|weight|body.?mass|masse/i],
+];
+
+function parseBodyCsv(text) {
+  const rows = parseCsvText(text);
+  if (rows.length < 2) throw new Error('Die CSV-Datei enthält keine Messungen.');
+  const header = rows[0].map((h) => h.trim());
+  const dateCol = header.findIndex((h) => /datum|date|zeitpunkt|messzeit|time|start/i.test(h) && !/uhrzeit|^time$|^zeit$/i.test(h));
+  const timeCol = header.findIndex((h) => /^(uhrzeit|zeit|time)$/i.test(h));
+  if (dateCol < 0) throw new Error('Keine Datumsspalte gefunden (z. B. „Datum“ oder „Date“).');
+  const map = {};
+  header.forEach((h, i) => {
+    if (i === dateCol || i === timeCol) return;
+    const hit = CSV_COLUMNS.find(([key, re]) => re.test(h) && map[key] === undefined);
+    if (hit) map[hit[0]] = i;
+  });
+  if (!Object.keys(map).length) throw new Error('Keine bekannten Messwerte (Gewicht, Körperfett …) in der CSV gefunden.');
+  const out = [];
+  for (const r of rows.slice(1)) {
+    const d = parseAnyDate(timeCol >= 0 ? `${r[dateCol]} ${r[timeCol]}` : r[dateCol]);
+    if (!d) continue;
+    const m = { date: d.toISOString(), source: 'CSV' };
+    for (const [key, i] of Object.entries(map)) {
+      const raw = String(r[i] || '').replace(/[^\d,.-]/g, '');
+      if (!raw) continue;
+      let v = parseNum(raw);
+      if (key === 'bodyFat' && v > 0 && v <= 1) v *= 100;
+      if (v) m[key] = Math.round(v * 100) / 100;
+    }
+    if (Object.keys(m).length > 2) out.push(m);
+  }
+  return { measurements: out, columns: Object.keys(map).map((k) => bodyField(k)[1]) };
+}
+
+async function handleBodyFile(file) {
+  const name = file.name.toLowerCase();
+  const status = document.createElement('div');
+  status.className = 'toast';
+  status.style.animation = 'none';
+  status.textContent = 'Import läuft …';
+  document.body.appendChild(status);
+  try {
+    let result;
+    let info = '';
+    if (name.endsWith('.zip') || name.endsWith('.xml')) {
+      const stream = name.endsWith('.zip') ? await zipEntryStream(file, /(^|\/)export\.xml$/i) : file.stream();
+      const scan = await scanHealthXml(stream, (chars) => { status.textContent = `Lese Health-Export … ${fmt(chars / 1e6, 0)} Mio. Zeichen`; });
+      result = mergeBody(scan.measurements);
+      info = scan.sources.length ? `Quellen: ${scan.sources.join(', ')}` : '';
+    } else {
+      const parsed = parseBodyCsv(await file.text());
+      result = mergeBody(parsed.measurements);
+      info = `Spalten: ${parsed.columns.join(', ')}`;
+    }
+    status.remove();
+    alert(`Import abgeschlossen: ${result.added} neue, ${result.updated} aktualisierte Messungen.${info ? `\n${info}` : ''}`);
+    go('#/body');
+    render();
+  } catch (err) {
+    status.remove();
+    alert(`Import fehlgeschlagen: ${err.message}`);
+  }
+}
+
+/** Messung, die einem Datum am nächsten liegt (max. ±10 Tage). */
+function bodyNear(date, maxDays = 10) {
+  const t = new Date(date).getTime();
+  let best = null;
+  for (const m of state.body || []) {
+    const dt = Math.abs(new Date(m.date).getTime() - t);
+    if (dt <= maxDays * 86400000 && (!best || dt < best.dt)) best = { m, dt };
+  }
+  return best ? best.m : null;
+}
+
+/** Letzter Wert eines Feldes bis einschließlich Datum. */
+function bodyValueAt(key, beforeDate) {
+  const t = new Date(beforeDate).getTime();
+  const list = bodyList().filter((m) => m[key] != null && new Date(m.date).getTime() <= t);
+  return list.length ? list[list.length - 1] : null;
+}
+
+function deltaText(key, delta) {
+  const f = bodyField(key);
+  if (delta == null || Math.abs(delta) < 1e-9) return '<span class="tiny">±0</span>';
+  const good = f[4] === 0 ? null : (delta > 0) === (f[4] > 0);
+  const cls = good === null ? 'muted' : good ? 'green' : 'red';
+  return `<span class="tiny ${cls}">${delta > 0 ? '+' : ''}${fmt(delta, f[3])}${f[2] ? ` ${f[2]}` : ''}</span>`;
+}
+
+VIEWS.body = () => {
+  const list = bodyList();
+  const actions = `
+    <a class="btn" href="#/body-edit/new">＋ Messung eintragen</a>
+    <button class="btn secondary" data-action="body-import">⬇︎ Importieren (Apple Health / CSV)</button>`;
+  if (!list.length) {
+    return {
+      tab: 'body', title: 'Körper',
+      body: `<div class="empty"><div class="icon">⚖️</div><h2>Noch keine Messungen</h2>
+        <p>Übernimm die Werte deiner Fitdays-Waage – per Apple-Health-Export, CSV oder von Hand.</p></div>
+        ${actions}
+        ${group('So kommen die Fitdays-Werte in die App', `
+          <div class="row" style="display:block"><div class="title">Apple Health (automatisch: Gewicht, Körperfett, BMI, fettfreie Masse)</div>
+          <div class="sub">1. Fitdays → Ich/Einstellungen → Apple Health → Schreiben erlauben.<br>
+          2. Health-App → Profilbild → „Alle Gesundheitsdaten exportieren“ → „In Dateien sichern“.<br>
+          3. Hier „Importieren“ → export.zip wählen. Doppelte Messungen werden erkannt.</div></div>
+          <div class="row" style="display:block"><div class="title">Von Hand (alle Fitdays-Werte)</div>
+          <div class="sub">Viszeralfett, Körperwasser, Muskelmasse, Grundumsatz, Körperalter … aus der Fitdays-Auswertung abtippen.</div></div>
+          <div class="row" style="display:block"><div class="title">CSV</div>
+          <div class="sub">Tabelle mit Spalte „Datum“ und z. B. „Gewicht“, „Körperfett“, „Muskelmasse“ – Spalten werden automatisch erkannt.</div></div>`)}`,
+    };
+  }
+
+  const latest = list[list.length - 1];
+  const ref = (key) => {
+    const target = new Date(new Date(latest.date).getTime() - 30 * 86400000);
+    const r = bodyValueAt(key, target) || list.find((m) => m[key] != null);
+    return r && r !== latest ? r[key] : null;
+  };
+  const available = BODY_FIELDS.filter(([k]) => list.some((m) => m[k] != null));
+  const tiles = available.map(([k, label]) => {
+    const last = bodyValueAt(k, latest.date);
+    if (!last) return '';
+    const before = ref(k);
+    return `<div style="background:var(--card);border-radius:12px;padding:10px 12px">
+      <div class="tiny" style="color:var(--muted)">${label}</div>
+      <div class="bold num" style="font-size:20px">${bodyVal(k, last[k])}</div>
+      ${before != null ? `${deltaText(k, last[k] - before)} <span class="tiny">/ 30 T.</span>` : '<span class="tiny">&nbsp;</span>'}</div>`;
+  }).join('');
+
+  if (!available.some(([k]) => k === ui.bodyMetric)) ui.bodyMetric = available[0][0];
+  const metric = ui.bodyMetric;
+  const ranges = [['30', '30 T.'], ['90', '90 T.'], ['365', '1 J.'], ['all', 'Alle']];
+  const range = ui.bodyRange || '90';
+  const since = range === 'all' ? 0 : Date.now() - Number(range) * 86400000;
+  const pts = list.filter((m) => m[metric] != null && new Date(m.date).getTime() >= since)
+    .map((m) => ({ x: new Date(m.date).getTime(), y: m[metric] }));
+  const markers = sortedCycles().map((c) => ({ x: cycleStart(c).getTime(), label: pad3(c.number) }))
+    .filter((mk) => pts.length && mk.x >= pts[0].x && mk.x <= pts[pts.length - 1].x);
+  const chart = pts.length
+    ? lineChart([{ name: bodyField(metric)[1], color: LIFT_COLORS[1], points: pts }],
+      (x) => new Date(x).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }), { markers })
+    : row('<span class="muted">Keine Werte im Zeitraum</span>');
+
+  const cycleRows = sortedCycles().map((c) => {
+    const keys = ['weight', 'bodyFat', 'muscle'].filter((k) => available.some(([a]) => a === k));
+    const startM = keys.map((k) => bodyValueAt(k, addDays(cycleStart(c), 1)) || null);
+    const endDate = isExpired(c) ? cycleEnd(c) : new Date();
+    const endM = keys.map((k) => bodyValueAt(k, endDate));
+    if (!endM.some(Boolean)) return '';
+    const cells = keys.map((k, i) => {
+      const a = startM[i] && new Date(startM[i].date) >= addDays(cycleStart(c), -10) ? startM[i][k] : null;
+      const b = endM[i] && new Date(endM[i].date) >= cycleStart(c) ? endM[i][k] : null;
+      if (b == null) return '';
+      return `<div class="num"><span class="tiny">${bodyField(k)[1]}</span> ${bodyVal(k, b)} ${a != null ? deltaText(k, b - a) : ''}</div>`;
+    }).join('');
+    return cells ? row(`<div class="grow"><div class="title">${esc(c.name)}</div><div class="tiny">${fmtDate(cycleStart(c))} – ${fmtDate(cycleLastDay(c))}</div></div><div class="right">${cells}</div>`) : '';
+  }).join('');
+
+  const recent = list.slice(-15).reverse().map((m) => row(`<div class="grow"><div>${new Date(m.date).toLocaleString('de-DE', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</div>
+    <div class="tiny">${esc(m.source || '')}</div></div>
+    <div class="right num"><div>${m.weight != null ? bodyVal('weight', m.weight) : ''}</div><div class="tiny">${m.bodyFat != null ? `KF ${bodyVal('bodyFat', m.bodyFat)}` : ''}</div></div>`,
+  `#/body-edit/${m.id}`)).join('');
+
+  return {
+    tab: 'body', title: 'Körper',
+    action: '<a class="act" href="#/body-edit/new">＋</a>',
+    body: `
+      <section class="group"><h2>Aktuell · ${fmtDate(latest.date)}</h2>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${tiles}</div></section>
+      <section class="group"><h2>Verlauf</h2>
+        ${seg(available.slice(0, 4).map(([k, l]) => [k, l]), metric, 'body-metric')}
+        ${available.length > 4 ? `<div class="card" style="margin-bottom:10px">${select('Weitere Werte', ui, 'bodyMetric', available.map(([k, l]) => [k, l]))}</div>` : ''}
+        ${seg(ranges, range, 'body-range')}
+        <div class="card">${chart}</div>
+        <p class="foot">Senkrechte Linien = Start eines Trainingszyklus.</p></section>
+      ${cycleRows ? group('Je Trainingszyklus', cycleRows, 'Veränderung vom Zyklusstart bis zum Ende (bzw. heute).') : ''}
+      ${group(`Messungen (${list.length})`, recent)}
+      ${actions}`,
+  };
+};
+
+VIEWS['body-edit'] = (id) => {
+  let m = id && id !== 'new' ? (state.body || []).find((x) => x.id === id) : null;
+  if (!m) {
+    if (!ui.bodyDraft || id !== 'new') ui.bodyDraft = { date: localDateTime() };
+    m = ui.bodyDraft;
+  }
+  const isNew = !m.id;
+  const dateObj = isNew ? m : { get date() { return localDateTime(new Date(m.date)); }, set date(v) { m.date = new Date(v).toISOString(); } };
+  const fields = BODY_FIELDS.map(([k, label, unit]) => `<label class="row field"><span>${label}${unit ? ` (${unit})` : ''}</span>
+    <input type="text" inputmode="decimal" data-b="${bind(m)}" data-f="${k}" data-t="numnull" value="${m[k] != null ? esc(fmt(m[k], 2)) : ''}" placeholder="–"></label>`).join('');
+  return {
+    tab: 'body', back: '#/body', title: isNew ? 'Neue Messung' : 'Messung',
+    body: `
+      ${group('', `<label class="row field"><span>Zeitpunkt</span><input type="datetime-local" data-b="${bind(dateObj)}" data-f="date" data-t="text" value="${esc(dateObj.date)}"></label>`)}
+      ${group('Werte aus Fitdays', fields, 'Leere Felder werden nicht gespeichert.')}
+      ${isNew ? '<button class="btn" data-action="body-save">Messung speichern</button>'
+        : `<button class="btn" data-action="body-done">Fertig</button><button class="btn danger" data-action="body-del" data-id="${m.id}">Messung löschen</button>`}`,
+  };
+};
+
+Object.assign(ACTIONS, {
+  'body-import': () => document.getElementById('body-import').click(),
+  'body-metric': (d) => { ui.bodyMetric = d.value; render(); },
+  'body-range': (d) => { ui.bodyRange = d.value; render(); },
+  'body-save': () => {
+    const m = ui.bodyDraft;
+    const entry = { date: new Date(m.date || Date.now()).toISOString(), source: 'Manuell' };
+    for (const [k] of BODY_FIELDS) if (m[k] != null) entry[k] = m[k];
+    if (Object.keys(entry).length <= 2) { alert('Bitte mindestens einen Wert eintragen.'); return; }
+    mergeBody([entry]);
+    ui.bodyDraft = null;
+    toast('Messung gespeichert');
+    go('#/body');
+  },
+  'body-done': () => { save(); go('#/body'); },
+  'body-del': (d) => {
+    if (!confirm('Messung löschen?')) return;
+    state.body = (state.body || []).filter((x) => x.id !== d.id);
+    save();
+    go('#/body');
+  },
+});
+
+document.getElementById('body-import').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) handleBodyFile(file);
+});
+
+/** Abschnitt für den Bericht an Claude. */
+function bodyReportLines(c) {
+  const keys = ['weight', 'bodyFat', 'muscle', 'water', 'visceral'];
+  const endDate = isExpired(c) ? cycleEnd(c) : new Date();
+  const lines = [];
+  for (const k of keys) {
+    const s = bodyValueAt(k, addDays(cycleStart(c), 1));
+    const e = bodyValueAt(k, endDate);
+    if (!e || new Date(e.date) < addDays(cycleStart(c), -10)) continue;
+    const startOk = s && new Date(s.date) >= addDays(cycleStart(c), -10);
+    lines.push(`- ${bodyField(k)[1]}: ${startOk ? `${bodyVal(k, s[k])} → ` : ''}${bodyVal(k, e[k])}${startOk ? ` (${e[k] - s[k] > 0 ? '+' : ''}${fmt(e[k] - s[k], 1)})` : ''}`);
+  }
+  return lines;
+}
+
 // ---------- Router ----------
 const route = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
 
@@ -1328,9 +1806,10 @@ const TAB_ICONS = {
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>',
   training: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 12h11"/><rect x="3.5" y="8" width="3" height="8" rx="1"/><rect x="17.5" y="8" width="3" height="8" rx="1"/><path d="M2 10.5v3M22 10.5v3"/></svg>',
   history: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
+  body: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9.5l1.5-2"/></svg>',
   cycles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>',
 };
-const TABS = [['plan', 'Plan'], ['training', 'Training'], ['history', 'Verlauf'], ['cycles', 'Zyklen']];
+const TABS = [['plan', 'Plan'], ['training', 'Training'], ['body', 'Körper'], ['history', 'Verlauf'], ['cycles', 'Zyklen']];
 
 function render() {
   bindings.clear();
@@ -1355,6 +1834,7 @@ window.addEventListener('hashchange', () => {
   if (!location.hash.startsWith('#/workout')) ui.session = null;
   if (!location.hash.startsWith('#/new-cycle')) ui.draft = null;
   if (!location.hash.startsWith('#/xlsx')) ui.xlsx = null;
+  if (!location.hash.startsWith('#/body-edit/new')) ui.bodyDraft = null;
   render();
   window.scrollTo(0, 0);
 });

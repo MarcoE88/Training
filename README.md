@@ -24,3 +24,12 @@ damit Claude das Excel-Format immer einhält.
 - Das GitHub-Repository ist öffentlich: Wer die Adresse kennt, sieht den eingebauten Startplan
   (Zyklus 061), aber keine Trainings und keine importierten Excel-Pläne.
 - Die Excel-Datei musst du NICHT zu GitHub hochladen – nur in der App importieren.
+
+## Körperwerte (Fitdays-Waage)
+Tab „Körper“: Gewicht, Körperfett, Muskelmasse, Körperwasser, Viszeralfett, Grundumsatz u. a.
+- **Apple Health:** Fitdays → Apple Health erlauben. Health-App → Profilbild →
+  „Alle Gesundheitsdaten exportieren“ → „In Dateien sichern“ → in der App „Importieren“ → export.zip.
+  Übernommen werden Gewicht, Körperfett, BMI, fettfreie Masse. Mehrfach-Import erzeugt keine Duplikate.
+- **CSV:** Spalte „Datum“ (+ optional „Uhrzeit“) und Werte wie „Gewicht“, „Körperfett“, „Muskelmasse“.
+- **Von Hand:** „＋ Messung eintragen“ – für Werte, die nur Fitdays anzeigt.
+Die Entwicklung je Zyklus erscheint auch im „Bericht für Claude“.

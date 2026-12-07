@@ -1,5 +1,5 @@
 // Offline-Unterstützung: erst Netzwerk (für Updates), sonst Cache.
-const CACHE = 'sport-v2';
+const CACHE = 'sport-v3';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png'];
 
