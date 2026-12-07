@@ -236,12 +236,15 @@ function statusCard(c) {
       <span class="sub">${fmtDate(cycleStart(c))} – ${fmtDate(cycleLastDay(c))}</span>${badge(c)}</div>${body}</div>`;
 }
 
+/** Gewichtsangaben („110 kg“) in bereits escaptem Text fett setzen. */
+const boldKg = (html) => html.replace(/(\d[\d.,]*(?:\s|&nbsp;|\u00a0)?kg)/g, '<b>$1</b>');
+
 function setRow(c, s, { check = null } = {}) {
   const per = platesPerSide(c, s.weight);
   return `<div class="row">
     ${check !== null ? `<button class="check ${check ? 'on' : ''}" data-action="main-done" data-id="${s.id}">${check ? '✓' : ''}</button>` : ''}
     <div class="grow"><div>${s.label}</div><div class="tiny">${s.perv ? `@ Gewicht ${pct(s.percent)}` : pct(s.percent)}</div></div>
-    <div class="right num"><div class="${s.plus ? 'bold' : ''}">${s.sets} × ${s.reps} · ${kg(s.weight)}</div>
+    <div class="right num"><div class="${s.plus ? 'bold' : ''}">${s.sets} × ${s.reps} · <b>${kg(s.weight)}</b></div>
     ${per > 0 ? `<div class="tiny">je Seite ${kg(per)}</div>` : ''}</div></div>`;
 }
 
@@ -269,7 +272,7 @@ function exerciseRow(c, ex, w, href) {
   const summary = exSummary(c, ex, w);
   const deload = w === 4 && (ex.deloadSets > 0 || ex.deloadReps) ? ' <span class="badge deload">Deload</span>' : '';
   return row(`<div class="grow"><div>${esc(ex.name || 'Neue Übung')}${deload}</div>
-    ${summary ? `<div class="sub num">${esc(summary)}</div>` : ''}
+    ${summary ? `<div class="sub num">${boldKg(esc(summary))}</div>` : ''}
     ${ex.remark ? `<div class="tiny">${esc(ex.remark)}</div>` : ''}</div>`, href);
 }
 
@@ -594,7 +597,7 @@ VIEWS.workout = (cId, dId, wStr) => {
           <input type="text" data-b="${b}" data-f="reps" data-t="text" value="${esc(e.reps)}"> ${ex.unit ? esc(ex.unit) : 'Wdh.'}</div>
         ${e.weight > 0 || ex.weight > 0 ? `<div class="line">
           <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${-(ex.increment || 2.5)}" data-min="0">−</button>
-          <input type="text" inputmode="decimal" data-b="${b}" data-f="weight" data-t="num" value="${fmtIn(e.weight)}">
+          <input type="text" inputmode="decimal" data-b="${b}" data-f="weight" data-t="num" style="font-weight:700" value="${fmtIn(e.weight)}">
           <button class="round" data-action="inc" data-b="${b}" data-f="weight" data-d="${ex.increment || 2.5}" data-min="0">+</button> kg</div>
           ${!ex.tmLift ? `<div class="line"><label><span class="switch"><input type="checkbox" data-r="1" data-b="${b}" data-f="progress" ${e.progress ? 'checked' : ''}><i></i></span>
             Obere Wdh. geschafft → nächste Woche ${signedKg(ex.increment || 2.5)}</label></div>` : ''}` : ''}
@@ -602,7 +605,7 @@ VIEWS.workout = (cId, dId, wStr) => {
     }
     return `<div class="row entry"><div class="top">
       <button class="check ${e.done ? 'on' : ''}" data-action="toggle-done" data-e="${ex.id}">${e.done ? '✓' : ''}</button>
-      <div class="grow"><div>${esc(ex.name)}</div>${sub ? `<div class="tiny num">${esc(sub)}</div>` : ''}</div></div>${details}</div>`;
+      <div class="grow"><div>${esc(ex.name)}</div>${sub ? `<div class="tiny num">${boldKg(esc(sub))}</div>` : ''}</div></div>${details}</div>`;
   };
 
   const cardio = d.exercises.filter((e) => e.kind === 'cardio');
