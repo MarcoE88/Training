@@ -18,7 +18,7 @@ Excel-Datei importiert. Wenn du den Plan für einen neuen Zyklus erstellst oder 
    - Hauptübungen (Kniebeuge, Bankdrücken, Military Press, Kreuzheben) heißen genau so wie im
      Blatt „Start“. Ihre Gewichte berechnet die App selbst aus dem TM.
 3. Gewichte sind nur Scheiben (Stange/Griffe nicht mitgezählt), in kg, als Zahl.
-4. Einheiten stehen am Anfang der Remark-Spalte: „Minuten“, „Sekunden“ oder „Meter“.
+4. Einheiten stehen am Anfang der Remark-Spalte: „Minuten“, „Sekunden“, „Meter“ oder „Kilometer“ (Joggen ohne Angabe = Kilometer).
 5. Übungen, deren Gewicht vom Trainingsmax abhängt, bekommen in Remark z. B. „60 % vom Bank-TM“.
 6. Wiederholungsbereiche als Text, z. B. „8-10“; Plus-Sätze „5+“, „3+“, „1+“.
 7. Wenn ich einen „Trainingsbericht“ aus der App schicke: trage im Blatt „Start“ bei

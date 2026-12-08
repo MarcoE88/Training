@@ -36,3 +36,8 @@ Die Entwicklung je Zyklus erscheint auch im „Bericht für Claude“.
 Tab „Stoppuhr“ wie bei iOS: Start/Stopp, Runden (schnellste grün, langsamste rot), Zurücksetzen.
 Läuft im Hintergrund weiter; eine kleine Anzeige unten rechts führt zurück.
 „Zyklen“ ist jetzt oben rechts im Tab „Plan“.
+
+## Wochenplan, Ruhetage, Einheiten
+- Plan und Training zeigen alle 7 Tage der gewählten Woche mit Datum; „Heute“ erscheint nur am echten heutigen Datum.
+- Plan → Tag antippen → „Woche N planen“: anderen Wochentag wählen (belegte Tage werden getauscht) oder „Als Ruhetag markieren“. Optional für alle folgenden Wochen.
+- Plan → unten „Maßeinheiten“: Metrisch (kg, km) oder Imperial (lb, mi). Nur die Anzeige wird umgerechnet; Bericht für Claude bleibt in kg.
