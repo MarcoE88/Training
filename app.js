@@ -2,7 +2,7 @@
 /* Sport – 5/3/1 Pervertor Trainingsplan (Web-App). Alle Daten bleiben lokal auf dem Gerät. */
 
 const SEED = {"number":61,"name":"Zyklus 061","program":"5/3/1 Pervertor","roundingStep":2.5,"barWeight":0.0,"pervertorSets":5,"notes":"Gewichte = nur Scheiben (Stange ~17 kg und Kurzhantelgriffe je 6 kg nicht mitgezählt). Plus-Sätze: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.","mainLifts":[{"name":"Kniebeuge","oneRepMax":155.0,"trainingMax":140.0,"previousTrainingMax":135.0,"increment":5.0,"order":0},{"name":"Bankdrücken","oneRepMax":95.0,"trainingMax":85.0,"previousTrainingMax":82.5,"increment":2.5,"order":1},{"name":"Kreuzheben","oneRepMax":160.0,"trainingMax":145.0,"previousTrainingMax":140.0,"increment":5.0,"order":2},{"name":"Military Press","oneRepMax":60.0,"trainingMax":55.0,"previousTrainingMax":52.5,"increment":2.5,"order":3}],"days":[{"weekday":1,"name":"Kniebeuge","mainLift":"Kniebeuge","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Romanian Deadlift","kind":"assistance","sets":3,"reps":"8","unit":"","weight":105.0,"increment":5.0,"remark":"kontrolliert","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Bulgarian Split Squat","kind":"assistance","sets":3,"reps":"8","unit":"","weight":0.0,"increment":2.5,"remark":"je Bein","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Shrugs","kind":"assistance","sets":3,"reps":"12","unit":"","weight":30.0,"increment":2.5,"remark":"je Hand, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":2,"name":"Bankdrücken","mainLift":"Bankdrücken","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Klimmzüge","kind":"assistance","sets":4,"reps":"6-10","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Schrägbankdrücken","kind":"assistance","sets":3,"reps":"8-12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Extensions","kind":"assistance","sets":3,"reps":"15","unit":"","weight":45.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Curls LH (Obergriff)","kind":"assistance","sets":3,"reps":"10-12","unit":"","weight":25.0,"increment":5.0,"remark":"Brachialis","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hanging Leg Raises","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"vom Freitag hierher","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":3,"name":"Military Press","mainLift":"Military Press","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Row","kind":"assistance","sets":4,"reps":"10","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dips","kind":"assistance","sets":3,"reps":"20","unit":"","weight":5.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Farmer's Walk KH","kind":"assistance","sets":3,"reps":"40","unit":"m","weight":30.0,"increment":2.5,"remark":"je Hand; Trapez + Griff","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Suitcase Carry KH","kind":"assistance","sets":3,"reps":"30","unit":"m","weight":30.0,"increment":2.5,"remark":"je Seite, aufrecht bleiben","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":4,"name":"Kreuzheben","mainLift":"Kreuzheben","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontkniebeuge","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Einarmiges Rudern","kind":"assistance","sets":3,"reps":"12","unit":"","weight":32.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Shrugs LH","kind":"assistance","sets":3,"reps":"12","unit":"","weight":100.0,"increment":5.0,"remark":"oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Zottman Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":2.5,"remark":"Brachialis, langsam ablassen","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":5,"name":"Core","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wipers","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hip Raise Twists","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Get Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Back Reach","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dead Bug","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"je Seite, unterer Rücken am Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Ab Roller","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Crunches","kind":"assistance","sets":3,"reps":"20","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hollow Hold","kind":"assistance","sets":3,"reps":"1","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"V-Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Liegendes Beinheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Superman Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":0.0,"increment":2.5,"remark":"Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":6,"name":"Schultern & Unterarme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Seitheben","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Flys","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Face Pulls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":17.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"YTW Raises","kind":"assistance","sets":2,"reps":"10","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"External Rotations","kind":"assistance","sets":3,"reps":"15","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Nackendrücken","kind":"assistance","sets":2,"reps":"12","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Trizepsdrücken stehend","kind":"assistance","sets":3,"reps":"15","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Kickbacks","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"Trizeps seitlicher Kopf, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plate Pinch Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Cross-Body Hammer Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":15.0,"increment":2.5,"remark":"Brachialis, je Arm","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":7,"name":"Arme","mainLift":"","exercises":[{"name":"Dumbbell Complex","kind":"assistance","sets":3,"reps":"8","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hang Cleans","kind":"assistance","sets":3,"reps":"8","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Arnold Press","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Biceps Curls","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hammer Curls","kind":"assistance","sets":4,"reps":"8-10","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":3,"deloadReps":"12","tmLift":"","tmPercent":0.0},{"name":"Enges Bankdrücken","kind":"assistance","sets":3,"reps":"8","unit":"","weight":50.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"Bankdrücken","tmPercent":0.6}]}]};
-const APP_VERSION = 10;
+const APP_VERSION = 11;
 const STORE_KEY = 'sport531.v1';
 
 const WAVE = [
@@ -1502,6 +1502,8 @@ const BODY_FIELDS = [
   ['skeletalMuscle', 'Skelettmuskel', '%', 1, 1],
   ['water', 'Körperwasser', '%', 1, 1],
   ['visceral', 'Viszeralfett', '', 1, -1],
+  ['fatMass', 'Fettmasse', 'kg', 1, -1],
+  ['subcutaneousFat', 'Unterhautfett', '%', 1, -1],
   ['bone', 'Knochenmasse', 'kg', 1, 0],
   ['protein', 'Protein', '%', 1, 1],
   ['bmr', 'Grundumsatz', 'kcal', 0, 0],
@@ -1705,7 +1707,9 @@ function parseAnyDate(s) {
 const CSV_COLUMNS = [
   ['visceral', /viszeral|visceral/i],
   ['skeletalMuscle', /skelett|skeletal/i],
+  ['subcutaneousFat', /unterhaut|subcutan|subkutan/i],
   ['leanMass', /fettfrei|lean|fat.?free/i],
+  ['fatMass', /fettmasse|fat.?mass/i],
   ['bodyFat', /körperfett|koerperfett|body.?fat|fettanteil|fat.?rate|^fett/i],
   ['muscle', /muskel|muscle/i],
   ['water', /wasser|water/i],
@@ -1910,10 +1914,12 @@ VIEWS['body-edit'] = (id) => {
     tab: 'body', back: '#/body', title: isNew ? 'Neue Messung' : 'Messung',
     body: `
       ${group('', `<label class="row field"><span>Zeitpunkt</span><input type="datetime-local" data-b="${bind(dateObj)}" data-f="date" data-t="text" value="${esc(dateObj.date)}"></label>`)}
-      ${isNew ? group('Aus Fitdays einfügen', `<div class="row"><button class="textbtn" data-action="body-paste">📋 Aus Zwischenablage einfügen</button></div>
+      ${isNew ? group('Aus Fitdays übernehmen', `<div class="row"><button class="textbtn" data-action="body-image">📷 Fitdays-Bericht (Bild) einlesen</button></div>
+        ${ui.ocrStatus ? `<div class="row"><span class="sub">${esc(ui.ocrStatus)}</span></div>` : ''}
+        <div class="row"><button class="textbtn" data-action="body-paste">📋 Aus Zwischenablage einfügen</button></div>
         ${textarea(m, 'pasteText', 'Oder hier einfügen: In Fitdays Werte kopieren, hier lange drücken → „Einsetzen“')}
         <div class="row"><button class="textbtn" data-action="body-parse">Werte erkennen</button></div>`,
-      'Erkannte Werte erscheinen unten – bitte kurz prüfen.') : ''}
+      'Bild: In Fitdays den Analysebericht als Bild speichern oder teilen, dann hier auswählen. Das Bild wird nur auf dem iPhone gelesen, nichts wird hochgeladen. Erkannte Werte erscheinen unten – bitte kurz prüfen.') : ''}
       ${group('Werte aus Fitdays', fields, 'Leere Felder werden nicht gespeichert.')}
       ${isNew ? '<button class="btn" data-action="body-save">Messung speichern</button>'
         : `<button class="btn" data-action="body-done">Fertig</button><button class="btn danger" data-action="body-del" data-id="${m.id}">Messung löschen</button>`}`,
@@ -1926,7 +1932,7 @@ Object.assign(ACTIONS, {
   'body-range': (d) => { ui.bodyRange = d.value; render(); },
   'body-save': () => {
     const m = ui.bodyDraft;
-    const entry = { date: new Date(m.date || Date.now()).toISOString(), source: 'Manuell' };
+    const entry = { date: new Date(m.date || Date.now()).toISOString(), source: m.source || 'Manuell' };
     for (const [k] of BODY_FIELDS) if (m[k] != null) entry[k] = m[k];
     if (Object.keys(entry).length <= 2) { alert('Bitte mindestens einen Wert eintragen.'); return; }
     mergeBody([entry]);
@@ -2061,6 +2067,7 @@ Object.assign(ACTIONS, {
 const PASTE_RULES = [
   ['visceral', /viszeral|visceral/i],
   ['skeletalMuscle', /skelett|skeletal/i],
+  ['subcutaneousFat', /unterhaut|subcutan|subkutan/i],
   ['leanMass', /fettfrei|lean|fat.?free/i],
   ['metabolicAge', /körperalter|koerperalter|stoffwechselalter|metabolic.?age|body.?age/i],
   ['bmr', /grundumsatz|\bbmr\b|basal|stoffwechselrate/i],
@@ -2068,12 +2075,51 @@ const PASTE_RULES = [
   ['bone', /knochen|bone/i],
   ['water', /wasser|water|hydration/i],
   ['bmi', /\bbmi\b/i],
+  ['fatMass', /fettmasse|fat.?mass/i],
   ['bodyFat', /körperfett|koerperfett|body.?fat|fettanteil|fettrate|fat.?rate|^\s*fett\b/i],
   ['muscle', /muskel|muscle/i],
   ['weight', /gewicht|weight/i],
 ];
 
+/** Fitdays-„Analysebericht zur Körperzusammensetzung“ (Bild per Texterkennung oder kopierter Text). */
+function parseFitdaysReport(text) {
+  const t = String(text || '');
+  const num = (v) => parseNum(v);
+  const r = {};
+  const rowRe = /(Gewicht|Fettmasse|Knochenmasse|Proteinmasse|Wassergewicht|Muskelmasse|Skelettmuskel)\s+(\d+[.,]\d+)\s*\(\s*\d+[.,]?\d*\s*-\s*\d+[.,]?\d*\s*\)\s*(\d+[.,]\d+)?/g;
+  const rows = {};
+  let m;
+  while ((m = rowRe.exec(t))) if (!rows[m[1]]) rows[m[1]] = { kg: num(m[2]), pct: m[3] != null ? num(m[3]) : null };
+  if (!rows.Gewicht) return null;
+  r.source = 'Fitdays-Bericht';
+  r.weight = rows.Gewicht.kg;
+  if (rows.Fettmasse) { r.fatMass = rows.Fettmasse.kg; r.bodyFat = Math.round((rows.Fettmasse.kg / r.weight) * 1000) / 10; }
+  if (rows.Knochenmasse) r.bone = rows.Knochenmasse.kg;
+  if (rows.Muskelmasse) r.muscle = rows.Muskelmasse.kg;
+  if (rows.Proteinmasse) r.protein = rows.Proteinmasse.pct != null ? rows.Proteinmasse.pct : Math.round((rows.Proteinmasse.kg / r.weight) * 1000) / 10;
+  if (rows.Wassergewicht) r.water = rows.Wassergewicht.pct != null ? rows.Wassergewicht.pct : Math.round((rows.Wassergewicht.kg / r.weight) * 1000) / 10;
+  if (rows.Skelettmuskel) r.skeletalMuscle = rows.Skelettmuskel.pct != null ? rows.Skelettmuskel.pct : Math.round((rows.Skelettmuskel.kg / r.weight) * 1000) / 10;
+  const one = (re, key) => { const x = re.exec(t); if (x) r[key] = num(x[1]); };
+  one(/Viszeral\S*\s+Fett\S*\s+(\d+(?:[.,]\d+)?)/i, 'visceral');
+  one(/Grundumsatz\s+(\d{3,5})/i, 'bmr');
+  one(/Fettfreie[sn]?\s+Körpergewicht\s+(\d+[.,]\d+)/i, 'leanMass');
+  one(/Unterhautfett\s+(\d+[.,]\d+)/i, 'subcutaneousFat');
+  one(/Körperalter\s+(\d{1,3})\b/i, 'metabolicAge');
+  const h = /Höhe\s*:?\s*(\d{3})\s*cm/i.exec(t);
+  if (h) r.bmi = Math.round((r.weight / (num(h[1]) / 100) ** 2) * 10) / 10;
+  const d = /Testzeit\s*:?\s*(\d{1,2})[./](\d{1,2})[./](\d{4})\s+(\d{1,2}):(\d{2})/i.exec(t);
+  if (d) {
+    // Fitdays (deutsch): Tag/Monat/Jahr
+    let [day, mon] = [Number(d[1]), Number(d[2])];
+    if (mon > 12 && day <= 12) [day, mon] = [mon, day];
+    r.date = localDateTime(new Date(Number(d[3]), mon - 1, day, Number(d[4]), Number(d[5])));
+  }
+  return r;
+}
+
 function parseFitdaysText(text) {
+  const report = parseFitdaysReport(text);
+  if (report) return report;
   const lines = String(text || '').split(/\r?\n|\s{3,}|\t|;|\|/).map((l) => l.trim()).filter(Boolean);
   const result = {};
   const numRe = /(-?\d+(?:[.,]\d+)?)/;
@@ -2107,11 +2153,12 @@ function parseFitdaysText(text) {
 
 function applyPastedText(text) {
   const parsed = parseFitdaysText(text);
-  const keys = Object.keys(parsed).filter((k) => k !== 'date');
+  const keys = Object.keys(parsed).filter((k) => k !== 'date' && k !== 'source');
   if (!keys.length) { alert('Im eingefügten Text wurden keine bekannten Werte gefunden (z. B. „Gewicht 79,3 kg“). Schick mir gern ein Beispiel, dann passe ich die Erkennung an.'); return; }
   ui.bodyDraft = { ...(ui.bodyDraft || {}), ...parsed, pasteText: text };
   render();
   toast(`${keys.length} Werte erkannt – bitte prüfen`);
+  return keys.length;
 }
 
 Object.assign(ACTIONS, {
@@ -2124,7 +2171,51 @@ Object.assign(ACTIONS, {
       alert('Kein Zugriff auf die Zwischenablage. Tippe ins Textfeld unten, halte gedrückt und wähle „Einsetzen“.');
     }
   },
+  'body-image': () => document.getElementById('body-image').click(),
   'body-parse': () => applyPastedText((ui.bodyDraft && ui.bodyDraft.pasteText) || ''),
+});
+
+// ---------- Texterkennung für Fitdays-Berichte (läuft lokal, Dateien liegen in ./ocr) ----------
+let ocrLoader = null;
+function loadOcr() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!ocrLoader) {
+    ocrLoader = new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.src = 'ocr/tesseract.min.js';
+      sc.onload = resolve;
+      sc.onerror = () => { ocrLoader = null; reject(new Error('Texterkennung konnte nicht geladen werden')); };
+      document.head.appendChild(sc);
+    });
+  }
+  return ocrLoader;
+}
+function setOcrStatus(text) {
+  ui.ocrStatus = text;
+  if (location.hash.startsWith('#/body-edit/new')) render();
+}
+async function readReportImage(file) {
+  setOcrStatus('⏳ Texterkennung wird geladen …');
+  try {
+    await loadOcr();
+    const worker = await Tesseract.createWorker('deu', 1, {
+      workerPath: 'ocr/worker.min.js', corePath: 'ocr/core', langPath: 'ocr/lang', workerBlobURL: false,
+      logger: (msg) => { if (msg.status === 'recognizing text') setOcrStatus(`⏳ Bild wird gelesen … ${Math.round(msg.progress * 100)} %`); },
+    });
+    const res = await worker.recognize(file);
+    await worker.terminate();
+    setOcrStatus('');
+    const n = applyPastedText(res.data.text);
+    if (!n) return;
+  } catch (e) {
+    setOcrStatus('');
+    alert(`Das Bild konnte nicht gelesen werden (${e.message || e}). Beim ersten Mal ist eine Internetverbindung nötig.`);
+  }
+}
+document.getElementById('body-image').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (file) readReportImage(file);
 });
 
 // ---------- Router ----------
@@ -2168,7 +2259,7 @@ window.addEventListener('hashchange', () => {
   }
   if (!location.hash.startsWith('#/new-cycle')) ui.draft = null;
   if (!location.hash.startsWith('#/xlsx')) ui.xlsx = null;
-  if (!location.hash.startsWith('#/body-edit/new')) ui.bodyDraft = null;
+  if (!location.hash.startsWith('#/body-edit/new')) { ui.bodyDraft = null; ui.ocrStatus = ''; }
   render();
   window.scrollTo(0, 0);
 });
