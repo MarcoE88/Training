@@ -2,7 +2,7 @@
 /* Sport – 5/3/1 Pervertor Trainingsplan (Web-App). Alle Daten bleiben lokal auf dem Gerät. */
 
 const SEED = {"number":61,"name":"Zyklus 061","program":"5/3/1 Pervertor","roundingStep":2.5,"barWeight":0.0,"pervertorSets":5,"notes":"Gewichte = nur Scheiben (Stange ~17 kg und Kurzhantelgriffe je 6 kg nicht mitgezählt). Plus-Sätze: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.","mainLifts":[{"name":"Kniebeuge","oneRepMax":155.0,"trainingMax":140.0,"previousTrainingMax":135.0,"increment":5.0,"order":0},{"name":"Bankdrücken","oneRepMax":95.0,"trainingMax":85.0,"previousTrainingMax":82.5,"increment":2.5,"order":1},{"name":"Kreuzheben","oneRepMax":160.0,"trainingMax":145.0,"previousTrainingMax":140.0,"increment":5.0,"order":2},{"name":"Military Press","oneRepMax":60.0,"trainingMax":55.0,"previousTrainingMax":52.5,"increment":2.5,"order":3}],"days":[{"weekday":1,"name":"Kniebeuge","mainLift":"Kniebeuge","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Romanian Deadlift","kind":"assistance","sets":3,"reps":"8","unit":"","weight":105.0,"increment":5.0,"remark":"kontrolliert","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Bulgarian Split Squat","kind":"assistance","sets":3,"reps":"8","unit":"","weight":0.0,"increment":2.5,"remark":"je Bein","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Shrugs","kind":"assistance","sets":3,"reps":"12","unit":"","weight":30.0,"increment":2.5,"remark":"je Hand, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":2,"name":"Bankdrücken","mainLift":"Bankdrücken","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Klimmzüge","kind":"assistance","sets":4,"reps":"6-10","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Schrägbankdrücken","kind":"assistance","sets":3,"reps":"8-12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Extensions","kind":"assistance","sets":3,"reps":"15","unit":"","weight":45.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Curls LH (Obergriff)","kind":"assistance","sets":3,"reps":"10-12","unit":"","weight":25.0,"increment":5.0,"remark":"Brachialis","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hanging Leg Raises","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"vom Freitag hierher","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":3,"name":"Military Press","mainLift":"Military Press","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Row","kind":"assistance","sets":4,"reps":"10","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dips","kind":"assistance","sets":3,"reps":"20","unit":"","weight":5.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Farmer's Walk KH","kind":"assistance","sets":3,"reps":"40","unit":"m","weight":30.0,"increment":2.5,"remark":"je Hand; Trapez + Griff","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Suitcase Carry KH","kind":"assistance","sets":3,"reps":"30","unit":"m","weight":30.0,"increment":2.5,"remark":"je Seite, aufrecht bleiben","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":4,"name":"Kreuzheben","mainLift":"Kreuzheben","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontkniebeuge","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Einarmiges Rudern","kind":"assistance","sets":3,"reps":"12","unit":"","weight":32.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Shrugs LH","kind":"assistance","sets":3,"reps":"12","unit":"","weight":100.0,"increment":5.0,"remark":"oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Zottman Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":2.5,"remark":"Brachialis, langsam ablassen","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":5,"name":"Core","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wipers","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hip Raise Twists","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Get Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Back Reach","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dead Bug","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"je Seite, unterer Rücken am Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Ab Roller","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Crunches","kind":"assistance","sets":3,"reps":"20","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hollow Hold","kind":"assistance","sets":3,"reps":"1","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"V-Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Liegendes Beinheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Superman Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":0.0,"increment":2.5,"remark":"Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":6,"name":"Schultern & Unterarme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Seitheben","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Flys","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Face Pulls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":17.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"YTW Raises","kind":"assistance","sets":2,"reps":"10","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"External Rotations","kind":"assistance","sets":3,"reps":"15","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Nackendrücken","kind":"assistance","sets":2,"reps":"12","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Trizepsdrücken stehend","kind":"assistance","sets":3,"reps":"15","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Kickbacks","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"Trizeps seitlicher Kopf, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plate Pinch Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Cross-Body Hammer Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":15.0,"increment":2.5,"remark":"Brachialis, je Arm","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":7,"name":"Arme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dumbbell Complex","kind":"assistance","sets":3,"reps":"8","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hang Cleans","kind":"assistance","sets":3,"reps":"8","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Arnold Press","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Biceps Curls","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hammer Curls","kind":"assistance","sets":4,"reps":"8-10","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":3,"deloadReps":"12","tmLift":"","tmPercent":0.0},{"name":"Enges Bankdrücken","kind":"assistance","sets":3,"reps":"8","unit":"","weight":50.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"Bankdrücken","tmPercent":0.6}]}]};
-const APP_VERSION = 12;
+const APP_VERSION = 13;
 const STORE_KEY = 'sport531.v1';
 
 const WAVE = [
@@ -67,6 +67,7 @@ state.cycles.forEach((c) => { if (c.notes) c.notes = c.notes.replace(/ABgerundet
 state.body = state.body || [];
 state.drafts = state.drafts || {};
 state.settings = state.settings || { units: 'metric' };
+if (!state.settings.runPace) state.settings.runPace = 6.5;
 // Zyklus 061: Am Sonntag fehlten in der Excel „9 Minute Workout“ und Joggen – einmalig ergänzen.
 state.migrations = state.migrations || {};
 if (!state.migrations.sunday061) {
@@ -125,6 +126,76 @@ function liftSets(c, lift, week) {
   }
   return sets;
 }
+// ---------- Kalorien-Schätzung (MET-Methode mit gemessenem Grundumsatz) ----------
+// kcal = MET × (Grundumsatz / 24) × Stunden. Ohne Grundumsatz: 1 kcal je kg Körpergewicht und Stunde.
+// MET-Werte nach dem Compendium of Physical Activities (Ainsworth u. a.).
+function energyBase() {
+  const now = new Date();
+  const w = bodyValueAt('weight', now);
+  const b = bodyValueAt('bmr', now);
+  if (!w && !b) return null;
+  const perHour = b ? b.bmr / 24 : w.weight;
+  return { perHour, weight: w ? w.weight : null, bmr: b ? b.bmr : null, date: (b || w).date };
+}
+const RUN_MET = [[6.4, 6.0], [8.0, 8.3], [8.4, 9.0], [9.7, 9.8], [10.8, 10.5], [11.3, 11.0], [12.1, 11.8], [12.9, 12.3], [13.8, 12.8], [14.5, 14.5], [16.1, 16.0]];
+function runMet(kmh) {
+  if (kmh <= RUN_MET[0][0]) return RUN_MET[0][1];
+  for (let i = 1; i < RUN_MET.length; i++) {
+    const [x1, y1] = RUN_MET[i - 1]; const [x2, y2] = RUN_MET[i];
+    if (kmh <= x2) return y1 + ((kmh - x1) / (x2 - x1)) * (y2 - y1);
+  }
+  return RUN_MET[RUN_MET.length - 1][1];
+}
+const runPace = () => (state.settings && state.settings.runPace) || 6.5; // min/km
+const avgReps = (r) => { const n = String(r || '').match(/\d+(?:[.,]\d+)?/g); return n ? n.map(parseNum).reduce((a, b) => a + b, 0) / n.length : 10; };
+/** Geschätzte Dauer (Min.) und MET einer Übung inkl. Satzpausen. */
+function exEnergy(c, ex, w) {
+  const sets = Math.max(exSets(ex, w) || 0, 1);
+  const reps = exReps(ex, w);
+  const n = avgReps(reps);
+  const name = ex.name || '';
+  if (/9 minute workout/i.test(name)) return { min: 9, met: 8.0 };
+  if (ex.kind === 'cardio') {
+    let min = ex.unit === 'Min.' ? n * sets : ex.unit === 'Sek.' ? (n * sets) / 60 : 0;
+    let met = /hiit/i.test(name) ? 8.0 : /box/i.test(name) ? 5.5 : /seil/i.test(name) ? 11.0 : /ruder/i.test(name) ? 7.0 : /rad|ergometer|bike/i.test(name) ? 6.8 : 7.0;
+    if (ex.unit === 'km' || ex.unit === 'm') {
+      const km = (ex.unit === 'km' ? n : n / 1000) * sets;
+      min = km * runPace();
+      met = /jogg|lauf|run/i.test(name) ? runMet(60 / runPace()) : met;
+    }
+    if (!min) min = 10;
+    return { min, met };
+  }
+  // Kraft/Assistenz: Arbeitszeit + Pause je Satz
+  if (ex.unit === 'Min.') return { min: sets * (n + 1), met: 4.0 };
+  if (ex.unit === 'Sek.') return { min: sets * (n / 60 + 1), met: 4.0 };
+  if (ex.unit === 'm' || ex.unit === 'km') return { min: sets * ((ex.unit === 'km' ? n * 1000 : n) / 1.0 / 60 + 1.5), met: 6.5 };
+  return { min: sets * ((n * 4) / 60 + 1.25), met: 5.0 };
+}
+/** Hauptübung: 3 Sätze mit je ~2,5 Min. Pause, Pervertor-Sätze mit ~1,5 Min. Pause. */
+function liftEnergy(c, lift, w) {
+  const min = liftSets(c, lift, w).reduce((t, st) => t + st.sets * ((avgReps(st.reps) * 4) / 60 + (st.perv ? 1.5 : 2.5)), 0);
+  return { min, met: 6.0 };
+}
+const kcalOf = (e, base) => (base ? e.met * base.perHour * (e.min / 60) : 0);
+const fmtKcal = (k) => `≈ ${fmt(Math.round(k / 5) * 5, 0)} kcal`;
+function dayEnergy(c, d, w) {
+  const base = energyBase();
+  if (!base) return null;
+  const parts = d.exercises.map((ex) => exEnergy(c, ex, w));
+  const lift = liftByName(c, d.mainLift);
+  if (lift) parts.push(liftEnergy(c, lift, w));
+  return { kcal: parts.reduce((t, e) => t + kcalOf(e, base), 0), min: parts.reduce((t, e) => t + e.min, 0), base };
+}
+const exKcalText = (c, ex, w) => { const base = energyBase(); return base ? fmtKcal(kcalOf(exEnergy(c, ex, w), base)) : ''; };
+function energyGroup(c, d, w) {
+  const e = dayEnergy(c, d, w);
+  if (!e) return group('', row('<span class="sub">🔥 Für eine Kalorien-Schätzung im Tab „Körper“ eine Messung eintragen.</span>'));
+  const basis = [e.base.weight ? kg(e.base.weight) : '', e.base.bmr ? `Grundumsatz ${fmt(e.base.bmr, 0)} kcal` : ''].filter(Boolean).join(', ');
+  return group('', row(`<span class="grow"><span class="bold">🔥 ${fmtKcal(e.kcal)}</span><div class="tiny">ca. ${fmt(Math.round(e.min / 5) * 5, 0)} Min. Training</div></span>`),
+    `Grobe Schätzung inkl. Grundumsatz während des Trainings. Basis: letzte Messung vom ${fmtDate(e.base.date)} (${basis}); Joggen mit ${fmtIn(runPace(), 1)} Min./km.`);
+}
+
 const platesPerSide = (c, w) => Math.max((w - (c.barWeight || 0)) / 2, 0);
 
 const exSets = (ex, w) => (w === 4 && ex.deloadSets > 0 ? ex.deloadSets : ex.sets);
@@ -330,6 +401,8 @@ function dayRow(c, d, w, href, highlightToday = false) {
     const top = liftSets(c, lift, w)[2];
     info = `${esc(lift.name)}: ${top.reps} @ ${kg(top.weight)}`;
   }
+  const en = dayEnergy(c, d, w);
+  if (en) info += ` · ${fmtKcal(en.kcal)}`;
   const pos = dayPos(c, d, w);
   const wd = pos || d.weekday;
   const date = weekDate(c, w, wd);
@@ -354,7 +427,7 @@ function exerciseRow(c, ex, w, href) {
   const deload = w === 4 && (ex.deloadSets > 0 || ex.deloadReps) ? ' <span class="badge deload">Deload</span>' : '';
   return row(`<div class="grow"><div>${esc(ex.name || 'Neue Übung')}${deload}</div>
     ${summary ? `<div class="sub num">${boldKg(esc(summary))}</div>` : ''}
-    ${ex.remark ? `<div class="tiny">${esc(ex.remark)}</div>` : ''}</div>`, href);
+    ${ex.remark || energyBase() ? `<div class="tiny">${[esc(ex.remark || ''), exKcalText(c, ex, w)].filter(Boolean).join(' · ')}</div>` : ''}</div>`, href);
 }
 
 function weekSeg(c, current, action) {
@@ -490,6 +563,7 @@ VIEWS.day = (cId, dId, wStr) => {
     tab: 'plan', back: `#/cycle-home/${c.id}`, title: `${weekdayName(dayWeekday(c, d, w))} · W${w}`,
     body: `
       ${weekSeg(c, w, 'day-week')}
+      ${energyGroup(c, d, w)}
       ${(() => {
         const pos = dayPos(c, d, w);
         const opts = WEEKDAYS.map((n, i) => {
@@ -506,7 +580,7 @@ VIEWS.day = (cId, dId, wStr) => {
         + select('Wochentag (Grundplan)', d, 'weekday', WEEKDAYS.map((n, i) => [i + 1, n]), 'int')
         + select('Hauptübung', d, 'mainLift', liftOptions))}
       ${section('cardio', 'Kondition')}
-      ${lift ? group(`Hauptübung · ${esc(lift.name)} (TM ${kg(lift.trainingMax)})`,
+      ${lift ? group(`Hauptübung · ${esc(lift.name)} (TM ${kg(lift.trainingMax)})${energyBase() ? ` · ${fmtKcal(kcalOf(liftEnergy(c, lift, w), energyBase()))}` : ''}`,
         liftSets(c, lift, w).map((s) => setRow(c, s)).join(''),
         w < 4 ? 'Plus-Satz: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.' : 'Deload-Woche: keine Pervertor-Sätze.') : ''}
       ${section('assistance', 'Assistenz')}
@@ -687,7 +761,7 @@ VIEWS.workout = (cId, dId, wStr) => {
   const entryView = (ex) => {
     const e = s.entries[ex.id];
     if (!e) return '';
-    const sub = [exSummary(c, ex, w), ex.remark].filter(Boolean).join(' · ');
+    const sub = [exSummary(c, ex, w), ex.remark, exKcalText(c, ex, w)].filter(Boolean).join(' · ');
     let details = '';
     if (e.done && ex.kind === 'assistance') {
       const b = bind(e);
@@ -712,7 +786,7 @@ VIEWS.workout = (cId, dId, wStr) => {
   let main = '';
   if (lift) {
     const e1rm = plusSet && s.plusReps > 0 ? plusSet.weight * (1 + s.plusReps / 30) : 0;
-    main = group(`Hauptübung · ${esc(lift.name)}`,
+    main = group(`Hauptübung · ${esc(lift.name)}${energyBase() ? ` · ${fmtKcal(kcalOf(liftEnergy(c, lift, w), energyBase()))}` : ''}`,
       sets.map((st) => setRow(c, st, { check: s.mainDone.includes(st.id) })).join('')
       + (plusSet ? `<div class="row field"><span>Wdh. im ${plusSet.reps}-Satz</span><div class="stepper">
           <button class="round" data-action="plus" data-d="-1">−</button><span class="num bold" style="min-width:28px;text-align:center">${s.plusReps}</span>
@@ -724,6 +798,7 @@ VIEWS.workout = (cId, dId, wStr) => {
     tab: 'training', back: '#/training', title: `${weekdayName(dayWeekday(c, d, w))} · W${w}`,
     action: '<button class="act" data-action="all-done">Alle</button>',
     body: `
+      ${energyGroup(c, d, w)}
       ${group('', `<label class="row field"><span>Datum</span><input type="datetime-local" data-b="${bind(s)}" data-f="date" data-t="text" value="${esc(s.date)}"></label>
         <div class="row" style="display:block"><div class="sub">${done} von ${total} erledigt</div>
         <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`,
@@ -1907,7 +1982,9 @@ VIEWS.body = () => {
         <p class="foot">Senkrechte Linien = Start eines Trainingszyklus.</p></section>
       ${cycleRows ? group('Je Trainingszyklus', cycleRows, 'Veränderung vom Zyklusstart bis zum Ende (bzw. heute).') : ''}
       ${group(`Messungen (${list.length})`, recent)}
-      ${actions}`,
+      ${actions}
+      ${group('Kalorien-Schätzung', input('Joggen-Tempo (Min. je km)', state.settings, 'runPace', 'num'),
+        'Die kcal je Übung und Trainingstag werden aus deiner letzten Messung (Grundumsatz, sonst Gewicht) und typischen MET-Werten geschätzt. 6,5 = 6:30 Min./km.')}`,
   };
 };
 
