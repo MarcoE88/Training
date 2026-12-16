@@ -490,7 +490,7 @@
 
   // ---------- Zuordnung Übungsname → Animation ----------
   const MAP = [
-    [/9 minute|zirkel|circuit|burpee/i, 'burpee'], [/hiit|hampel|jumping/i, 'jacks'], [/box/i, 'boxing'], [/jogg|lauf|\brun/i, 'jog'],
+    [/9 minute/i, 'nineMin'], [/zirkel|circuit|burpee/i, 'burpee'], [/hiit|hampel|jumping/i, 'jacks'], [/box/i, 'boxing'], [/jogg|lauf|\brun/i, 'jog'],
     [/romanian|rdl|rumän/i, 'rdl'], [/kreuzheben|deadlift/i, 'deadlift'],
     [/bulgarian|split squat|ausfallschritt|lunge/i, 'splitSquat'], [/front.?kniebeuge|front.?squat/i, 'frontSquat'], [/kniebeuge|squat/i, 'squat'],
     [/shrugs? lh|lh.?shrug|langhantel.?shrug/i, 'shrugBB'], [/shrug/i, 'shrugDB'],
@@ -575,5 +575,6 @@
     return () => { stopped = true; cancelAnimationFrame(raf); };
   }
 
+  M.nineMin = Object.assign({}, M.jacks, { cues: ['60 Sek. Erwärmung, z. B. Hampelmann oder lockeres Hüpfen.', '3 Dehnübungen à 8 Wdh. in 2 Runden, danach 3 Minuten Intervalle mit dem Timer (Tab Stoppuhr → 9-Min-Workout).', 'Zum Schluss eine Cool-down-Übung mit 8 Wdh.'] });
   window.Moves = { M, moveKeyFor, play, svgFor, framePoses, poseAt, cuesFor: (key) => (M[key] || M.generic).cues };
 })();
