@@ -26,13 +26,15 @@
   // ---------- Zeichnen ----------
   // Anatomische Figur: Glieder als geschwungene Umrisse mit Muskelbäuchen, Licht von links oben,
   // trainierte Muskeln rot mit Faserstruktur, übrige Muskeln als feine graue Konturen.
-  const f1 = (v) => v.toFixed(1);
-  const pathEl = (d, fill, stroke = C.line, sw = 0.8, extra = '') => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"${extra}/>`;
-  const circle = (p, r, fill, stroke = 'none', sw = 0) => `<circle cx="${p.x.toFixed(2)}" cy="${p.y.toFixed(2)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+  // Zahl mit einer Nachkommastelle (ganzzahlig gerechnet – deutlich schneller als toFixed, das bei jedem Bild tausendfach läuft)
+  const f1 = (v) => { let r = Math.round(v * 10); const neg = r < 0; if (neg) r = -r; const q = (r / 10) | 0; const d = r - q * 10; return (neg ? '-' : '') + q + (d ? `.${d}` : ''); };
+  // Linienenden/-ecken rund: als Attribut der äußeren Gruppe gesetzt (spart Text je Pfad)
+  const pathEl = (d, fill, stroke = C.line, sw = 0.8, extra = '') => `<path d="${d}" fill="${fill}"${stroke === 'none' || !sw ? '' : ` stroke="${stroke}" stroke-width="${sw}"`}${extra}/>`;
+  const circle = (p, r, fill, stroke = 'none', sw = 0) => `<circle cx="${f1(p.x)}" cy="${f1(p.y)}" r="${r}" fill="${fill}"${stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="${sw}"`}/>`;
   const line = (a, b, w, color = C.eq) => `<line x1="${a.x.toFixed(2)}" y1="${a.y.toFixed(2)}" x2="${b.x.toFixed(2)}" y2="${b.y.toFixed(2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
   const rect = (x, y, w, h, fill, rot = 0, cx = x, cy = y, rx = 2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${rot ? `transform="rotate(${rot} ${cx} ${cy})"` : ''}/>`;
 
-  /** Catmull-Rom → kubische Bézier (geschlossen oder offen). */
+  /** Catmull-Rom → kubische Bézier (geschlossen oder offen). Die Griffe sind symmetrisch, daher ab dem 2. Segment „S“ (kürzer). */
   function smooth(pts, closed = true) {
     const n = pts.length;
     if (n < 2) return '';
@@ -41,7 +43,8 @@
     const end = closed ? n : n - 1;
     for (let i = 0; i < end; i++) {
       const p0 = g(i - 1); const p1 = g(i); const p2 = g(i + 1); const p3 = g(i + 2);
-      d += `C${f1(p1.x + (p2.x - p0.x) / 6)} ${f1(p1.y + (p2.y - p0.y) / 6)} ${f1(p2.x - (p3.x - p1.x) / 6)} ${f1(p2.y - (p3.y - p1.y) / 6)} ${f1(p2.x)} ${f1(p2.y)}`;
+      const c2 = `${f1(p2.x - (p3.x - p1.x) / 6)} ${f1(p2.y - (p3.y - p1.y) / 6)} ${f1(p2.x)} ${f1(p2.y)}`;
+      d += i === 0 ? `C${f1(p1.x + (p2.x - p0.x) / 6)} ${f1(p1.y + (p2.y - p0.y) / 6)} ${c2}` : `S${c2}`;
     }
     return closed ? `${d}Z` : d;
   }
@@ -81,18 +84,38 @@
     return [...pos, ...capPts(1, 1), ...neg, ...capPts(0, -1)];
   }
   const LIGHT = P(-0.5, -0.86);
-  /** Gefülltes Glied mit Licht- und Schattenkante. */
-  function limb(g, tone) {
-    const sL = g.n.x * LIGHT.x + g.n.y * LIGHT.y >= 0 ? 1 : -1;
-    const wm = (g.w(0.5, 1) + g.w(0.5, -1)) / 2;
-    const band = (k) => smooth([0.14, 0.32, 0.5, 0.68, 0.86].map((t) => g.at(t, k * g.w(t, k > 0 ? 1 : -1))), false);
-    return pathEl(smooth(outline(g)), tone.fill, C.line, 0.75)
-      + pathEl(band(-sL * 0.6), 'none', '#1E2630', wm * 0.62, ' opacity="0.08"')
-      + pathEl(band(sL * 0.42), 'none', '#FFFFFF', wm * 0.5, ' opacity="0.42"');
+  // Hautfarben: nahe Seite hell, ferne Seite dunkler; Hose grau
+  const SK = { near: '#CFD4DA', far: '#A9B0B9', shorts: '#6A7078', shortsFar: '#575D64', hair: '#50565D', lineFar: '#737B85' };
+  // Je Bild gesammelte Verläufe (Schattierung quer über jede Form)
+  let GR = null; let GID = 0;
+  // Verlaufs-Vorlagen je Grundfarbe: Farbstopps einmal in DEFS, je Form nur noch die Richtung (href)
+  const hexRGB = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mixC = (a, b, t) => { const B2 = hexRGB(b); return `#${hexRGB(a).map((x, i) => Math.round(x + (B2[i] - x) * t).toString(16).padStart(2, '0')).join('')}`; };
+  const TPL = {}; let TPL_DEFS = '';
+  for (const [key, col, k] of [['n', SK.near, 1], ['f', SK.far, 1], ['s', SK.shorts, 0.75], ['sf', SK.shortsFar, 0.75], ['h', SK.hair, 0.7]]) {
+    TPL[col] = key;
+    TPL_DEFS += `<linearGradient id="mvT${key}"><stop offset="0" stop-color="${mixC(col, '#FFFFFF', 0.66 * k)}"/><stop offset="0.3" stop-color="${mixC(col, '#FFFFFF', 0.2 * k)}"/>`
+      + `<stop offset="0.55" stop-color="${col}"/><stop offset="0.88" stop-color="${mixC(col, '#1A222C', 0.34 * k)}"/><stop offset="1" stop-color="${mixC(col, '#1A222C', 0.22 * k)}"/></linearGradient>`;
+  }
+  /** Verlauf von der Lichtseite `a` zur Schattenseite `b` in der Grundfarbe `col`; liefert die url(#…). */
+  function shadeUrl(a, b, col) {
+    const id = `mvs${(++GID).toString(36)}`;
+    if (GR) GR.push(`<linearGradient id="${id}" href="#mvT${TPL[col] || 'n'}" gradientUnits="userSpaceOnUse" x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}"/>`);
+    return `url(#${id})`;
+  }
+  /** Körperform: schattierte Grundfläche mit Kontur, darauf die Muskeln (`inner`). */
+  function vol(d, lit, dark, tone, inner = '') {
+    return pathEl(d, shadeUrl(lit, dark, tone.fill), tone.line || (tone.far ? SK.lineFar : C.line), 0.7) + inner;
+  }
+  const litSide = (g) => (g.n.x * LIGHT.x + g.n.y * LIGHT.y >= 0 ? 1 : -1);
+  /** Gefülltes Glied mit Rundung (Licht links oben) und Muskeln. */
+  function limb(g, tone, inner = '', cap = 0.95) {
+    const sL = litSide(g);
+    return vol(smooth(outline(g, cap)), g.at(0.5, sL * g.w(0.5, sL)), g.at(0.5, -sL * g.w(0.5, -sL)), tone, inner);
   }
   /** Muskelbauch auf Seite `side` zwischen t0..t1; outer/inner = Anteil der lokalen Breite (inner < 0 → über die Achse). */
   function bellyPts(g, side, t0, t1, outer, inner, sharp = 0.55) {
-    const N = 10; const A = []; const B = []; const mids = [];
+    const N = 8; const A = []; const B = []; const mids = [];
     for (let i = 0; i <= N; i++) {
       const u = i / N; const t = t0 + (t1 - t0) * u;
       const o = outer * g.w(t, side); const ii = inner >= 0 ? inner * g.w(t, side) : inner * g.w(t, -side);
@@ -101,20 +124,24 @@
     }
     return { A, B, mids };
   }
+  /** Muskel: trainiert = rot mit Fasern; sonst feines Relief (Kontur, Furche, Glanzlicht). */
   function belly(g, side, t0, t1, outer, inner, on, far = false, sharp = 0.55) {
     const { A, B, mids } = bellyPts(g, side, t0, t1, outer, inner, sharp);
-    if (!on) return pathEl(smooth(B.slice(2, -2), false), 'none', far ? C.defFar : C.def, 0.65);
-    const shape = [...A, ...B.slice(1, -1).reverse()];
+    const shape = smooth([...A, ...B.slice(1, -1).reverse()]);
     const fib = (k) => smooth(mids.slice(1, -1).map(([t, mid, h]) => g.at(t, side * (mid + h * k))), false);
+    if (!on) return relief(shape, smooth(B.slice(1, -1), false), fib(0.3), far);
     const col = far ? C.muscleFar : C.muscle;
-    return pathEl(smooth(shape), col, far ? '#8E3329' : C.muscleLine, 0.6)
+    return pathEl(shape, col, far ? '#8E3329' : C.muscleLine, 0.6, ' fill-opacity="0.86"')
       + pathEl(fib(0.5), 'none', '#FFB4A6', 1.1, ' opacity="0.55"')
-      + pathEl(fib(-0.15), 'none', C.muscleLine, 0.45, ' opacity="0.7"')
-      + pathEl(fib(-0.55), 'none', C.muscleLine, 0.45, ' opacity="0.55"');
+      + pathEl(fib(-0.15) + fib(-0.55), 'none', C.muscleLine, 0.45, ' opacity="0.62"');
   }
+  /** Relief eines nicht trainierten Muskels: zarte Kontur, weiche Furche an der Innenkante, Glanzlicht. */
+  const relief = (shape, groove, hi, far = false) => pathEl(shape, 'none', far ? C.defFar : C.def, 0.45, ' opacity="0.45"')
+    + (groove ? pathEl(groove, 'none', far ? '#7A828C' : '#8C949E', 0.6, ' opacity="0.85"') : '')
+    + (hi ? pathEl(hi, 'none', '#FFFFFF', 1.6, ` opacity="${far ? 0.16 : 0.32}"`) : '');
   /** Freie Muskelform (Frontansicht) aus Punkten. */
   function blob(pts, on, far = false) {
-    if (!on) return pathEl(smooth(pts), 'none', far ? C.defFar : C.def, 0.6);
+    if (!on) return relief(smooth(pts), '', '', far);
     return pathEl(smooth(pts), far ? C.muscleFar : C.muscle, C.muscleLine, 0.6);
   }
   const blobShade = (pts) => pathEl(smooth(pts), 'none', '#FFB4A6', 1, ' opacity="0.5"');
@@ -269,7 +296,7 @@
 
   // Rumpf als Folge elliptischer Querschnitte: [t, vorne, hinten, seitlich]
   const TOR = [[-0.14, 5.5, 7.5, 8.6], [-0.04, 8.2, 9.6, 10.6], [0.1, 8.2, 10.6, 11.0], [0.3, 7.5, 8.2, 9.8], [0.5, 8.0, 8.6, 10.4],
-    [0.68, 9.6, 9.8, 12.2], [0.84, 10.4, 9.8, 13.2], [0.97, 8.8, 9.0, 13.4], [1.07, 5.0, 6.4, 7.6]];
+    [0.68, 9.8, 9.8, 12.8], [0.84, 10.8, 9.8, 14.4], [0.97, 9.0, 9.0, 14.6], [1.07, 5.0, 6.4, 7.6]];
   function torW(t) {
     if (t <= TOR[0][0]) return TOR[0].slice(1);
     for (let i = 0; i < TOR.length - 1; i++) {
@@ -316,57 +343,119 @@
       span += Math.abs(pa - pb);
       A.push(prA(c, surf(F, t, pa))); B.push(prA(c, surf(F, t, pb))); mids.push([t, pa, pb]);
     }
-    if (span < 30) return '';
+    if (span < (opts.minSpan ?? 30)) return '';
     const shape = smooth([...A, ...B.slice(1, -1).reverse()]);
-    if (!on) return opts.noDef ? '' : pathEl(shape, 'none', C.def, 0.6, ' opacity="0.75"');
     const fib = (k) => smooth(mids.slice(1, -1).map(([t, pa, pb]) => prA(c, surf(F, t, pb + (pa - pb) * k))), false);
-    return pathEl(shape, C.muscle, C.muscleLine, 0.6)
-      + pathEl(fib(0.72), 'none', '#FFB4A6', 1.1, ' opacity="0.5"')
-      + pathEl(fib(0.42), 'none', C.muscleLine, 0.45, ' opacity="0.7"')
-      + pathEl(fib(0.18), 'none', C.muscleLine, 0.45, ' opacity="0.5"');
+    // Glanzlicht auf der dem Licht zugewandten Hälfte, Furche an der anderen Kante
+    const ctr = P(A.concat(B).reduce((q, a) => q + a.x, 0) / (2 * A.length), A.concat(B).reduce((q, a) => q + a.y, 0) / (2 * A.length));
+    const aLit = (A[N >> 1].x - ctr.x) * LIGHT.x + (A[N >> 1].y - ctr.y) * LIGHT.y > 0;
+    if (!on) {
+      if (opts.noDef) return '';
+      return relief(shape, smooth((aLit ? B : A).slice(1, -1), false), opts.noHi ? '' : fib(aLit ? 0.68 : 0.32));
+    }
+    return pathEl(shape, C.muscle, C.muscleLine, 0.6, ' fill-opacity="0.86"')
+      + pathEl(fib(aLit ? 0.72 : 0.28), 'none', '#FFB4A6', 1.1, ' opacity="0.5"')
+      + pathEl(fib(0.42) + fib(aLit ? 0.18 : 0.82), 'none', C.muscleLine, 0.45, ' opacity="0.6"');
+  }
+  /** Sichtbare Linie über die Rumpfoberfläche (Schlüsselbein, Bund …). */
+  function surfLine(c, F, pts, minVis = 0.01) {
+    const vis = pts.filter(([t, phi]) => surfVis(c, F, t, phi) > minVis).map(([t, phi]) => prA(c, surf(F, t, phi)));
+    return vis.length >= 3 ? smooth(vis, false) : '';
+  }
+  /** Muskelfläche als Umriss in Rumpfkoordinaten [t, φ]; Fasern als Strecken [[t, φ], [t, φ]]. */
+  function patchPoly(c, F, pts, on, o = {}) {
+    const tc = pts.reduce((q, a) => q + a[0], 0) / pts.length; const pc = pts.reduce((q, a) => q + a[1], 0) / pts.length;
+    if (surfVis(c, F, tc, pc) <= 0.03) return '';
+    const pj = (a) => prA(c, surf(F, a[0], visPhi(c, F, a[0], a[1])));
+    const shape = smooth(pts.map(pj));
+    const pl = (arr) => smooth(arr.map(pj), false);
+    if (!on) return relief(shape, o.groove ? pl(o.groove) : '', o.hi ? pl(o.hi) : '');
+    let s = pathEl(shape, C.muscle, C.muscleLine, 0.6, ' fill-opacity="0.86"');
+    if (o.fibers) s += pathEl(o.fibers.map(pl).join(''), 'none', C.muscleLine, 0.45, ' opacity="0.6"');
+    if (o.hi) s += pathEl(pl(o.hi), 'none', '#FFB4A6', 1.2, ' opacity="0.55"');
+    return s;
   }
   function drawTorso(c, F, T) {
-    const out = [];
     const sp0 = prA(c, surf(F, 0, 0)); const sp1 = prA(c, surf(F, 1, 0));
     const dl = dist(sp0, sp1) || 1; const ds = P((sp1.x - sp0.x) / dl, (sp1.y - sp0.y) / dl); const Ns = P(-ds.y, ds.x);
-    const A = []; const B = [];
-    for (const t of [-0.14, -0.06, 0.04, 0.14, 0.26, 0.38, 0.5, 0.62, 0.73, 0.83, 0.92, 0.99, 1.04, 1.07]) {
+    // Umriss: je Querschnitt die beiden äußersten Punkte quer zur Rumpfachse
+    const ext = (t) => {
       const ctr = pr(c, F.hip.x + F.d.x * F.len * t, F.hip.y + F.d.y * F.len * t, 0);
-      let mx = -1e9; let mn = 1e9; let pa = null; let pb = null;
+      let mx = -1e9; let mn = 1e9; let pa = null; let pb = null; let fa = 0; let fb = 0;
       for (let phi = 0; phi < 360; phi += 10) {
         const q = prA(c, surf(F, t, phi)); const k = (q.x - ctr.x) * Ns.x + (q.y - ctr.y) * Ns.y;
-        if (k > mx) { mx = k; pa = q; }
-        if (k < mn) { mn = k; pb = q; }
+        if (k > mx) { mx = k; pa = q; fa = phi; }
+        if (k < mn) { mn = k; pb = q; fb = phi; }
       }
-      A.push(pa); B.push(pb);
-    }
+      return { pa, pb, fa, fb };
+    };
+    const TT = [-0.14, -0.06, 0.04, 0.14, 0.26, 0.38, 0.5, 0.62, 0.73, 0.83, 0.92, 0.99, 1.04, 1.07];
+    const E = TT.map(ext); const A = E.map((e) => e.pa); const B = E.map((e) => e.pb);
     const top = pr(c, F.hip.x + F.d.x * F.len * 1.1, F.hip.y + F.d.y * F.len * 1.1, 0);
     const bot = pr(c, F.hip.x - F.d.x * F.len * 0.19, F.hip.y - F.d.y * F.len * 0.19, 0);
-    out.push(pathEl(smooth([...A, top, ...B.reverse(), bot]), 'url(#mvNear)', C.line, 0.75));
-    // Licht/Schatten entlang der Silhouette
-    B.reverse();
-    const lit = Ns.x * LIGHT.x + Ns.y * LIGHT.y > 0 ? A : B; const dark = lit === A ? B : A;
-    const mid = (arr, k) => smooth(arr.slice(2, -3).map((q, i) => { const t = i + 2; const ctr = P((A[t].x + B[t].x) / 2, (A[t].y + B[t].y) / 2); return P(ctr.x + (q.x - ctr.x) * k, ctr.y + (q.y - ctr.y) * k); }), false);
-    out.push(pathEl(mid(dark, 0.72), 'none', '#1E2630', 6, ' opacity="0.07"'));
-    out.push(pathEl(mid(lit, 0.5), 'none', '#FFFFFF', 6, ' opacity="0.32"'));
+    const sil = smooth([...A, top, ...[...B].reverse(), bot]);
+    const aLit = Ns.x * LIGHT.x + Ns.y * LIGHT.y > 0;
+    const inner = [];
     // Muskeln
     for (const sg of [1, -1]) {
-      out.push(patch(c, F, 0.62, 0.96, sg * 44, 38, T.has('chest')));
-      out.push(patch(c, F, 0.12, 0.54, sg * 62, 22, T.has('obliques')));
-      out.push(patch(c, F, 0.42, 0.92, sg * 122, 30, T.has('back'), 0.55, { noDef: true }));
-      out.push(patch(c, F, -0.14, 0.27, sg * 146, 32, T.has('glutes')));
-      out.push(patch(c, F, 0.18, 0.52, 180 - sg * 11, 9, T.has('lowback'), 0.4, { noDef: true }));
-      for (const [r0, r1] of [[0.08, 0.22], [0.24, 0.37], [0.39, 0.52]]) out.push(patch(c, F, r0, r1, sg * 11, 9.5, T.has('abs'), 0.22));
+      // Brustmuskel: vom Brustbein zur Achsel, Fasern laufen zum Oberarm zusammen
+      const pec = [[0.975, 5], [0.995, 38], [0.95, 74], [0.865, 88], [0.765, 78], [0.685, 52], [0.665, 24], [0.68, 6]].map(([t, ph]) => [t, sg * ph]);
+      inner.push(patchPoly(c, F, pec, T.has('chest'), {
+        groove: [[0.765, 78], [0.685, 52], [0.665, 24], [0.68, 6]].map(([t, ph]) => [t, sg * ph]),
+        hi: [[0.93, 14], [0.9, 44], [0.86, 70]].map(([t, ph]) => [t, sg * ph]),
+        fibers: [[0.7, 9], [0.76, 8], [0.82, 8], [0.88, 8], [0.94, 10], [0.98, 30]].map(([t, ph], i) => [[t, sg * ph], [0.86 + i * 0.012, sg * 70], [0.875 + i * 0.008, sg * 82]]),
+      }));
+      for (let k = 0; k < 3; k++) inner.push(patch(c, F, 0.57 + k * 0.065, 0.63 + k * 0.065, sg * 76, 7, false, 0.6, { minSpan: 18, noHi: true }));
+      inner.push(patch(c, F, 0.12, 0.54, sg * 62, 22, T.has('obliques')));
+      inner.push(patch(c, F, 0.42, 0.92, sg * 122, 30, T.has('back'), 0.55));
+      inner.push(patch(c, F, 0.18, 0.52, 180 - sg * 11, 9, T.has('lowback'), 0.4, { noDef: true }));
+      for (const [r0, r1] of [[0.08, 0.22], [0.24, 0.37], [0.39, 0.52]]) inner.push(patch(c, F, r0, r1, sg * 11, 9.5, T.has('abs'), 0.22));
+      // Schlüsselbein
+      const cl = surfLine(c, F, Array.from({ length: 9 }, (_, i) => [1.045 - 0.035 * (i / 8), sg * (5 + i * 8.5)]), 0.03);
+      if (cl) inner.push(pathEl(cl, 'none', C.def, 0.6, ' opacity="0.9"') + pathEl(cl, 'none', '#FFFFFF', 1.2, ' opacity="0.3" transform="translate(-0.4 -0.7)"'));
     }
-    out.push(patch(c, F, 0.56, 0.95, 180, 26, T.has('back'), 0.55, { noDef: true }));
-    out.push(patch(c, F, 0.86, 1.07, 180, 72, T.has('traps'), 0.5, { noDef: true }));
-    return out.join('');
+    inner.push(patch(c, F, 0.56, 0.95, 180, 26, T.has('back'), 0.55));
+    inner.push(patch(c, F, 0.86, 1.07, 180, 72, T.has('traps'), 0.5));
+    // Bauchnabel
+    if (surfVis(c, F, 0.16, 0) > 0.08) inner.push(pathEl(smooth([prA(c, surf(F, 0.168, -5)), prA(c, surf(F, 0.155, 0)), prA(c, surf(F, 0.168, 5))], false), 'none', '#7A838E', 0.7));
+    // Shorts: Becken bis zum Bund
+    const tw = 0.065;
+    const sT = [-0.14, -0.06, 0.01, tw]; const sE = sT.map(ext);
+    const arc = (t, f0, f1, n = 14) => {
+      let d = wrap(f1 - f0);
+      if (surfVis(c, F, t, f0 + d / 2) <= 0) d = d > 0 ? d - 360 : d + 360;
+      return Array.from({ length: n + 1 }, (_, i) => prA(c, surf(F, t, f0 + (d * i) / n)));
+    };
+    const eW = sE[sE.length - 1];
+    const band = arc(tw, eW.fa, eW.fb);
+    const shorts = [...sE.map((e) => e.pa), ...band.slice(1, -1), ...sE.map((e) => e.pb).reverse(), bot];
+    inner.push(pathEl(smooth(shorts), SK.shorts, '#4C5259', 0.55));
+    const e2 = ext(tw - 0.035);
+    inner.push(pathEl(smooth(arc(tw - 0.035, e2.fa, e2.fb, 12).slice(1, -1), false), 'none', '#50565D', 0.6, ' opacity="0.9"'));
+    inner.push(pathEl(smooth(band.slice(2, -2), false), 'none', '#8C939B', 0.6, ' opacity="0.7"'));
+    // Gesäß (über der Hose, nur wenn trainiert)
+    if (T.has('glutes')) {
+      for (const sg of [1, -1]) {
+        const gl = [[0.2, 12], [0.25, 44], [0.17, 84], [0.0, 96], [-0.14, 82], [-0.2, 46], [-0.17, 14], [0.02, 6]].map(([t, x]) => [t, sg * (180 - x)]);
+        inner.push(patchPoly(c, F, gl, true, {
+          hi: [[0.14, 30], [0.08, 58], [-0.04, 74]].map(([t, x]) => [t, sg * (180 - x)]),
+          fibers: [[0.18, 14], [0.21, 34], [0.2, 56]].map(([t, x], i) => [[t, sg * (180 - x)], [-0.02 - i * 0.05, sg * (180 - 70 - i * 6)], [-0.08 - i * 0.04, sg * (180 - 92)]]),
+        }));
+      }
+    }
+    const iM = 6;
+    return vol(sil, aLit ? A[iM] : B[iM], aLit ? B[iM] : A[iM], { fill: SK.near }, inner.join(''));
   }
   function head3(c, j, p, T) {
     const hdir = p.t + (p.hd || 0);
     const u = P(Math.sin(rad(hdir)), Math.cos(rad(hdir))); const f = P(Math.sin(rad(hdir - 90)), Math.cos(rad(hdir - 90)));
-    const H = (a, b, z) => [j.headC.x + f.x * a + u.x * b, j.headC.y + f.y * a + u.y * b, z];
-    const vis = (a, b, z) => (f.x * a + u.x * b) * c.v[0] + (f.y * a + u.y * b) * c.v[1] + z * c.v[2];
+    const HS = 0.93; // Kopfgröße
+    const H = (a, b, z, k = 1) => [j.headC.x + (f.x * a + u.x * b) * HS * k, j.headC.y + (f.y * a + u.y * b) * HS * k, z * HS * k];
+    // Blickrichtung im Kopfsystem (a = vorn, b = oben, z = seitlich)
+    const vf = f.x * c.v[0] + f.y * c.v[1]; const vu = u.x * c.v[0] + u.y * c.v[1]; const vz = c.v[2];
+    const AX = (a, b) => [a >= 0 ? 8.6 : 9.4, b >= 0 ? 10 : 8.4, 7.8];
+    const nvis = (a, b, z) => { const [A, B, Cz] = AX(a, b); return (a / (A * A)) * vf + (b / (B * B)) * vu + (z / (Cz * Cz)) * vz; };
+    const vis = (a, b, z) => a * vf + b * vu + z * vz;
     const pts = [prA(c, H(0, 10, 0))];
     for (let i = 0; i < 14; i++) {
       for (let k = 1; k < 7; k++) {
@@ -375,25 +464,101 @@
       }
     }
     for (const q of [[7.6, -8.6, 2.6], [7.6, -8.6, -2.6], [2.4, -9.4, 5.4], [2.4, -9.4, -5.4], [10.4, -0.9, 0], [9.2, -5.2, 0], [9.0, -6.8, 1.6], [9.0, -6.8, -1.6]]) pts.push(prA(c, H(...q)));
-    let s = pathEl(smooth(hull(pts)), 'url(#mvNear)', C.line, 0.75);
+    const hc = prA(c, H(0, 0, 0)); const lo = P(LIGHT.x * 9, LIGHT.y * 9);
+    let s = vol(smooth(hull(pts)), P(hc.x + lo.x, hc.y + lo.y), P(hc.x - lo.x, hc.y - lo.y), { fill: SK.near });
+    // Kurze Haare: Kappe oberhalb einer schrägen Ebene (vorn hoch, im Nacken tief), nur der sichtbare Teil
+    const HC = 1.0; const HK = 0.55; const inCap = (a, b) => b - HK * a > HC;
+    const NH = 40; const hair = []; const hv = [];
+    for (let i = 0; i < NH; i++) {
+      const la = (i / NH) * 2 * Math.PI; const ca = Math.cos(la); const sa = Math.sin(la); const A = ca >= 0 ? 8.6 : 9.4;
+      const pt = (th) => { const st = Math.sin(th); const ct = Math.cos(th); return [A * st * ca, (ct >= 0 ? 10 : 8.4) * ct, 7.8 * st * sa]; };
+      const fn = (th) => { const q = pt(th); return q[1] - HK * q[0] - HC; };
+      let lo2 = 0; let hi2 = Math.PI;
+      for (let k = 1; k <= 24; k++) { const th = (k / 24) * Math.PI; if (fn(th) < 0) { lo2 = ((k - 1) / 24) * Math.PI; hi2 = th; break; } }
+      for (let k = 0; k < 12; k++) { const m2 = (lo2 + hi2) / 2; if (fn(m2) > 0) lo2 = m2; else hi2 = m2; }
+      const q = pt((lo2 + hi2) / 2); hair.push(q); hv.push(nvis(...q) > 0);
+    }
+    const NT = 48; const term = []; const tc = [];
+    // Umrisslinie (Normale ⟂ Blickrichtung): Großkreis auf der Einheitskugel, gleichmäßig abgetastet
+    for (let i = 0; i < NT; i++) {
+      const th = (i / NT) * 2 * Math.PI; let A = 8.6; let B = 10; let q = null;
+      for (let it = 0; it < 3; it++) {
+        const w = v3.norm([vf / A, vu / B, vz / 7.8]);
+        const e1 = v3.norm(v3.cross(w, Math.abs(w[2]) < 0.95 ? [0, 0, 1] : [1, 0, 0])); const e2 = v3.cross(w, e1);
+        const X = v3.add(v3.add([0, 0, 0], e1, Math.cos(th)), e2, Math.sin(th));
+        q = [A * X[0], B * X[1], 7.8 * X[2]];
+        const A2 = X[0] >= 0 ? 8.6 : 9.4; const B2 = X[1] >= 0 ? 10 : 8.4;
+        if (A2 === A && B2 === B) break;
+        A = A2; B = B2;
+      }
+      term.push(q); tc.push(inCap(q[0], q[1]));
+    }
+    const run = (flags) => { // zusammenhängender (zyklischer) Bereich mit true
+      const n = flags.length; const cnt = flags.filter(Boolean).length;
+      if (!cnt) return []; if (cnt === n) return flags.map((_, i) => i);
+      let st = flags.findIndex((v, i) => v && !flags[(i - 1 + n) % n]); const r = [];
+      while (flags[st % n] && r.length < n) { r.push(st % n); st++; }
+      return r;
+    };
+    const hr = run(hv); const tr = run(tc);
+    let hp = [];
+    if (hr.length === NH) hp = hr.map((i) => hair[i]);
+    else if (!hr.length) hp = tr.length === NT ? term : [];
+    else {
+      let tp = tr.map((i) => term[i]);
+      const last = prA(c, H(...hair[hr[hr.length - 1]]));
+      if (tp.length > 1 && dist(last, prA(c, H(...tp[0]))) > dist(last, prA(c, H(...tp[tp.length - 1])))) tp = tp.reverse();
+      hp = hr.map((i) => hair[i]).concat(tp);
+    }
+    if (hp.length > 2) {
+      const hpp = hp.map((q) => prA(c, H(q[0], q[1], q[2], 1.05)));
+      const top = prA(c, H(0, 10, 0));
+      s += vol(smooth(hpp), P(top.x + lo.x * 0.6, top.y + lo.y * 0.6), P(top.x - lo.x * 0.9, top.y - lo.y * 0.9), { fill: SK.hair, far: true });
+      // Haaransatz weich auslaufen lassen
+      const edge = hr.length && hr.length < NH ? hr.map((i) => prA(c, H(hair[i][0], hair[i][1], hair[i][2], 1.03))) : [];
+      if (edge.length > 2) s += pathEl(smooth(edge, false), 'none', '#6A7078', 1.2, ' opacity="0.6"');
+    }
     // Ohr auf der nahen Seite
-    const ez = c.cy >= 0 ? 8.0 : -8.0;
-    s += pathEl(smooth(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 2 * Math.PI; return prA(c, H(-1.2 + 1.9 * Math.cos(a), -0.9 + 2.9 * Math.sin(a), ez)); })), 'url(#mvNear)', C.line, 0.6)
-      + pathEl(smooth([prA(c, H(-0.6, 1.0, ez)), prA(c, H(-1.6, -0.6, ez)), prA(c, H(-0.8, -2.2, ez))], false), 'none', C.def, 0.5);
+    const ez = c.cy >= 0 ? 7.9 : -7.9;
+    if (nvis(-1, -1, ez) > -0.02) {
+      s += pathEl(smooth(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 2 * Math.PI; return prA(c, H(-1.2 + 1.9 * Math.cos(a), -0.9 + 2.9 * Math.sin(a), ez)); })), SK.near, C.line, 0.6)
+        + pathEl(smooth([prA(c, H(-0.6, 1.0, ez)), prA(c, H(-1.7, 0.4, ez)), prA(c, H(-1.6, -1.2, ez)), prA(c, H(-0.8, -2.4, ez))], false), 'none', '#8A929C', 0.55)
+        + circle(prA(c, H(-0.4, -1.0, ez)), 0.5, '#9AA2AC');
+    }
+    // Kieferlinie auf der nahen Seite
+    if (nvis(4, -6, ez * 0.7) > 0) s += pathEl(smooth([prA(c, H(-0.6, -4.6, ez * 0.92)), prA(c, H(3.2, -7.6, ez * 0.74)), prA(c, H(7.2, -8.7, ez * 0.32))], false), 'none', '#9AA2AC', 0.55, ' opacity="0.8"');
     // Gesicht
     if (vis(1, 0, 0) > 0.02) {
       for (const z of [3.3, -3.3]) {
         if (vis(0.82, 0.1, z / 9) > 0.05) {
-          s += circle(prA(c, H(7.5, 1.5, z)), 0.95, '#5E666F');
-          s += pathEl(smooth([prA(c, H(7.0, 3.4, z - 1.6)), prA(c, H(7.9, 3.9, z)), prA(c, H(7.3, 3.5, z + 1.6))], false), 'none', C.def, 0.6);
+          s += pathEl(smooth([prA(c, H(7.3, 1.4, z - 1.4)), prA(c, H(7.9, 1.9, z)), prA(c, H(7.4, 1.4, z + 1.4)), prA(c, H(7.8, 1.1, z))]), '#EEF0F2', '#7A828C', 0.4);
+          s += circle(prA(c, H(7.9, 1.45, z)), 0.62, '#4F565E');
+          s += pathEl(smooth([prA(c, H(7.2, 2.0, z - 1.5)), prA(c, H(7.95, 2.35, z)), prA(c, H(7.35, 2.0, z + 1.5))], false), 'none', '#6A727B', 0.5);
+          s += pathEl(smooth([prA(c, H(7.4, 3.5, z - 2.0)), prA(c, H(8.2, 4.05, z - 0.2)), prA(c, H(7.7, 3.75, z + 1.9))], false), 'none', '#60666D', 0.8);
         }
       }
-      s += pathEl(smooth([prA(c, H(8.7, 2.4, 0)), prA(c, H(10.3, -1.0, 0)), prA(c, H(9.0, -2.5, 0))], false), 'none', C.def, 0.65);
-      s += pathEl(smooth([prA(c, H(8.7, -5.2, -1.9)), prA(c, H(9.2, -5.5, 0)), prA(c, H(8.7, -5.2, 1.9))], false), 'none', C.def, 0.6);
+      s += pathEl(smooth([prA(c, H(8.6, 2.6, 0)), prA(c, H(10.3, -1.1, 0)), prA(c, H(9.7, -2.6, 0)), prA(c, H(9.0, -2.8, 0))], false), 'none', '#8E96A0', 0.6);
+      for (const z of [1.2, -1.2]) if (vis(0.9, -0.2, z / 6) > 0.04) s += pathEl(smooth([prA(c, H(9.4, -2.2, z * 0.6)), prA(c, H(9.1, -2.7, z)), prA(c, H(8.8, -2.4, z * 1.3))], false), 'none', '#7F8791', 0.5);
+      s += pathEl(smooth([prA(c, H(8.6, -5.0, -2.0)), prA(c, H(9.3, -5.3, 0)), prA(c, H(8.6, -5.0, 2.0))], false), 'none', '#7A828C', 0.65);
+      s += pathEl(smooth([prA(c, H(8.7, -6.2, -1.1)), prA(c, H(9.1, -6.4, 0)), prA(c, H(8.7, -6.2, 1.1))], false), 'none', '#9AA2AC', 0.5, ' opacity="0.8"');
     }
     return s;
   }
-
+  // Hosenbein über dem oberen Oberschenkel
+  function shortsLeg(g, far) {
+    const t1 = 0.3; const ext = 0.9; const ts = [0, 0.08, 0.16, 0.24, t1];
+    const pos = ts.map((t) => g.at(t, g.w(t, 1) + ext)); const neg = ts.map((t) => g.at(t, -(g.w(t, -1) + ext))).reverse();
+    const hemC = g.at(t1 + 0.07, 0); // Saum als Bogen (Hosenbein ist rund)
+    // oben dieselbe Rundung wie der Oberschenkel (deckt das Hüftgelenk ab)
+    const wp = g.w(0, 1) + ext; const wn = g.w(0, -1) + ext; const cc = (wp - wn) / 2; const rr = (wp + wn) / 2;
+    const cap = [135, 90, 45].map((an) => g.at((-rr * Math.sin(rad(an)) * 0.6) / g.len, cc - rr * Math.cos(rad(an))));
+    const d = `${smooth([cap[1], cap[0], ...pos], false)}Q${f1(hemC.x)} ${f1(hemC.y)} ${f1(neg[0].x)} ${f1(neg[0].y)}L${smooth([...neg, cap[2], cap[1]], false).slice(1)}Z`;
+    const sL = litSide(g); const tm = 0.2;
+    const h0 = g.at(t1 - 0.05, g.w(t1, 1) + ext); const h1 = g.at(t1 - 0.05, -g.w(t1, -1) - ext); const hq = g.at(t1 + 0.02, 0);
+    const hem = pathEl(`M${f1(h0.x)} ${f1(h0.y)}Q${f1(hq.x)} ${f1(hq.y)} ${f1(h1.x)} ${f1(h1.y)}`, 'none', '#4C5259', 0.55)
+      + pathEl(smooth([g.at(0.08, -g.w(0.08, -1) * 0.2), g.at(0.19, g.w(0.19, 1) * 0.15), g.at(0.28, g.w(0.28, 1) * 0.55)], false), 'none', '#50565D', 0.5, ' opacity="0.7"');
+    return vol(d, g.at(tm, sL * (g.w(tm, sL) + ext)), g.at(tm, -sL * (g.w(tm, -sL) + ext)), { fill: far ? SK.shortsFar : SK.shorts, line: '#454B52' }, hem);
+  }
   function drawSide3(p, m) {
     const c = camFor(m);
     let j;
@@ -413,7 +578,7 @@
       return (dn > wF * 0.7 && nv > 0.1) || (dn < -wB * 0.7 && nv < -0.1);
     };
     const mid2 = (a, b) => P((a.x + b.x) / 2, (a.y + b.y) / 2);
-    const zSh = 15; const zHip = 8;
+    const zSh = 16.5; const zHip = 8;
     const gz = m.gripZ ?? (m.eq === 'bb' ? 20 : 16);
     const nearSg = c.cy >= 0 ? 1 : -1;
     CUR = { c, raw: [], floorY: null };
@@ -430,16 +595,16 @@
       if (sa > 0) out.push(`<g class="bg">${groundEllipse(c, (x0 + x1) / 2, GROUND, (x1 - x0) / 2 + 10, 17, '#1E2630', (0.1 * sa).toFixed(3))}</g>`);
       out.push(CUR.raw.join(''));
       if (sceneSvg) out.push(`<g transform="matrix(${c.cy.toFixed(4)} ${(c.sy * c.sp).toFixed(4)} 0 ${c.cp.toFixed(4)} ${(CX - CX * c.cy).toFixed(3)} ${(CY - CY * c.cp - CX * c.sy * c.sp).toFixed(3)})">${sceneSvg}</g>`);
-      const tone = (far) => ({ fill: far ? 'url(#mvFar)' : 'url(#mvNear)' });
+      const tone = (far) => ({ fill: far ? SK.far : SK.near, far });
       // Arme
       const arm = (s) => {
-        const far = s === 'F'; const a = sides['arm' + s]; const sg = far ? -nearSg : nearSg;
+        const far = s === 'F'; const a = sides['arm' + s]; const sg = far ? -nearSg : nearSg; const tn = tone(far);
         const zE = ((zSh + gz) / 2 + 0.8) * sg;
         const S = pr(c, j.sh.x, j.sh.y, zSh * sg); const E = pr(c, j['elb' + s].x, j['elb' + s].y, zE);
         const W = pr(c, j['wr' + s].x, j['wr' + s].y, gz * sg); const Hd = pr(c, j['hand' + s].x, j['hand' + s].y, gz * sg);
-        const ua = G(S, E, prof(a, [[0, 5.4, 5.9], [0.3, 5.5, 6.3], [0.55, 6.0, 5.5], [0.8, 5.0, 4.5], [1, 4.0, 4.0]]));
-        const fa = G(E, W, prof(a, [[0, 4.2, 4.0], [0.25, 4.8, 4.3], [0.6, 3.5, 3.3], [1, 2.5, 2.5]]));
-        const hd = G(W, add(Hd, angTo(W, Hd), 1.2), [[0, 2.6, 2.6], [0.5, 3.4, 3.2], [1, 3.0, 2.8]]);
+        const ua = G(S, E, prof(a, [[0, 5.8, 6.2], [0.3, 6.0, 6.8], [0.55, 6.6, 5.9], [0.8, 5.2, 4.7], [1, 4.1, 4.1]]));
+        const fa = G(E, W, prof(a, [[0, 4.6, 4.3], [0.25, 5.3, 4.7], [0.6, 3.8, 3.4], [1, 2.6, 2.6]]));
+        const hd = G(W, add(Hd, angTo(W, Hd), 1.2), [[0, 2.7, 2.7], [0.5, 3.5, 3.3], [1, 3.1, 2.9]]);
         // Unterarmdrehung: 0° = Untergriff (Handfläche vorn/oben), 90° = neutral (Daumen vorn), 180° = Obergriff
         const rot = rad(p['rot' + s] ?? m.rot ?? 0);
         const fd = v3.norm([j['hand' + s].x - j['elb' + s].x, j['hand' + s].y - j['elb' + s].y, 0]);
@@ -448,12 +613,18 @@
         const h3 = [j['hand' + s].x, j['hand' + s].y, gz * sg];
         const thumb = G(prA(c, v3.add(v3.add(h3, thumbDir, 1.6), fd, -2.2)), prA(c, v3.add(v3.add(h3, thumbDir, 3.4), fd, 0.6)), [[0, 1.5, 1.5], [1, 1.2, 1.2]]);
         const dir = angTo(S, E);
-        const dg = G(add(S, dir, -3.5), add(S, dir, 12), [[0, 6.0, 6.0], [0.3, 6.4, 6.2], [1, 2.2, 2.2]]);
-        const upper = limb(ua, tone(far)) + belly(ua, a, 0.2, 0.9, 0.93, 0.02, T.has('biceps') && (p.biHi ?? 1) > 0.5, far) + belly(ua, -a, 0.08, 0.8, 0.93, 0.0, T.has('triceps'), far)
-          + pathEl(smooth(outline(dg, 0.8)), far ? 'url(#mvFar)' : 'url(#mvNear)', C.line, 0.75) + (T.has('delts') ? belly(dg, 1, 0.02, 1, 0.92, -0.92, true, far, 0.4) : '');
-        let lower = limb(fa, tone(far)) + belly(fa, a, 0.06, 0.62, 0.92, -0.85, T.has('forearm') && (p.faHi ?? 1) > 0.5, far);
+        const dg = G(add(S, dir, -3.2), add(S, dir, 12.2), [[0, 5.3, 5.3], [0.25, 6.0, 5.8], [0.62, 4.3, 4.1], [1, 1.2, 1.2]]);
+        const hiB = T.has('biceps') && (p.biHi ?? 1) > 0.5; const hiT = T.has('triceps'); const hiF = T.has('forearm') && (p.faHi ?? 1) > 0.5;
+        const upper = limb(ua, tn,
+          belly(ua, -a, 0.1, 0.84, 0.97, 0.36, hiT, far) // Trizeps, langer Kopf
+          + belly(ua, -a, 0.05, 0.58, 0.42, -0.16, hiT, far) // Trizeps, seitlicher Kopf
+          + belly(ua, a, 0.52, 0.95, 0.3, -0.28, false, far, 0.5) // Oberarmmuskel
+          + belly(ua, a, 0.17, 0.9, 0.96, -0.22, hiB, far)) // Bizeps
+          + limb(dg, { fill: tn.fill, far, line: far ? SK.lineFar : '#939BA5' }, T.has('delts') ? belly(dg, 1, 0.02, 1, 0.92, -0.92, true, far, 0.4) : belly(dg, 1, 0.1, 0.95, 0.36, -0.36, false, far, 0.45), 0.8);
+        let lower = limb(fa, tn, belly(fa, -a, 0.08, 0.62, 0.94, 0.12, hiF, far) + belly(fa, a, 0.03, 0.66, 0.96, -0.1, hiF, far));
         const hp = j['hand' + s];
-        const handSvg = limb(hd, tone(far)) + limb(thumb, tone(far));
+        const knuckles = [0.56, 0.76].map((t) => pathEl(smooth([hd.at(t, hd.w(t, 1) * 0.85), hd.at(t + 0.06, 0), hd.at(t, -hd.w(t, -1) * 0.85)], false), 'none', '#8A929C', 0.45, ' opacity="0.85"')).join('');
+        const handSvg = limb(hd, tn, knuckles) + limb(thumb, tn);
         if (m.eq === 'db' || (m.eq === 'db1' && !far)) {
           const db = dumbbell3(c, h3, v3.add(v3.add([0, 0, 0], [0, 0, 1], Math.cos(rot)), ant, Math.sin(rot)), far);
           lower += db.back + db.handle + handSvg + db.front;
@@ -464,16 +635,29 @@
         LY[overTorso(mid2(j['elb' + s], j['wr' + s])) ? 3 : 0].push(lower);
       };
       const leg = (s) => {
-        const far = s === 'F'; const a = sides['leg' + s]; const sg = far ? -nearSg : nearSg;
+        const far = s === 'F'; const a = sides['leg' + s]; const sg = far ? -nearSg : nearSg; const tn = tone(far);
         const Hp = pr(c, j.hip.x, j.hip.y, zHip * sg); const K = pr(c, j['knee' + s].x, j['knee' + s].y, (zHip + 0.6) * sg);
         const A = pr(c, j['ank' + s].x, j['ank' + s].y, (zHip + 1) * sg);
         const heel = add(j['ank' + s], j['ft' + s] + 180, 3.4);
         const Hl = pr(c, heel.x, heel.y, (zHip + 1) * sg); const To = pr(c, j['toe' + s].x, j['toe' + s].y, (zHip + 1.6) * sg);
-        const th = G(Hp, K, prof(a, [[0, 7.8, 8.2], [0.33, 8.9, 8.4], [0.7, 7.4, 6.9], [1, 5.3, 5.3]]));
-        const sh = G(K, A, prof(a, [[0, 4.6, 5.2], [0.3, 4.3, 6.3], [0.62, 3.5, 4.3], [1, 2.8, 2.9]]));
-        const ft = G(Hl, To, [[0, 2.7, 3.4], [0.35, 2.6, 3.3], [0.75, 2.1, 2.1], [1, 1.7, 1.5]]);
-        const thigh = limb(th, tone(far)) + belly(th, a, 0.1, 0.93, 0.94, -0.05, T.has('quads'), far) + belly(th, -a, 0.12, 0.88, 0.93, 0.05, T.has('hams'), far);
-        const lower = limb(sh, tone(far)) + belly(sh, -a, 0.04, 0.62, 0.95, -0.15, T.has('calves'), far) + limb(ft, tone(far));
+        const th = G(Hp, K, prof(a, [[0, 8.3, 8.6], [0.33, 9.5, 8.9], [0.7, 7.9, 7.2], [1, 5.4, 5.4]]));
+        const sh = G(K, A, prof(a, [[0, 4.7, 5.4], [0.3, 4.4, 6.6], [0.62, 3.6, 4.4], [1, 2.8, 2.9]]));
+        const ft = G(Hl, To, [[0, 2.8, 3.4], [0.35, 2.7, 3.3], [0.75, 2.2, 2.2], [1, 1.8, 1.6]]);
+        const hiQ = T.has('quads'); const hiH = T.has('hams'); const hiC = T.has('calves');
+        const thM = belly(th, -a, 0.14, 0.9, 0.96, 0.34, hiH, far) // Beinbeuger
+          + belly(th, a, 0.1, 0.92, 0.4, -0.5, hiQ, far) // äußerer Schenkelmuskel
+          + belly(th, a, 0.06, 0.84, 0.97, 0.42, hiQ, far) // gerader Schenkelmuskel
+          + belly(th, a, 0.62, 0.97, 0.99, 0.5, hiQ, far, 0.4); // innerer Schenkelmuskel (Tropfen)
+        const thigh = limb(th, tn, thM, 0.6) + shortsLeg(th, far);
+        const shM = belly(sh, -a, 0.04, 0.56, 0.96, -0.1, hiC, far) // Wadenmuskel
+          + belly(sh, -a, 0.36, 0.84, 0.72, 0.06, hiC, far, 0.5) // Schollenmuskel
+          + belly(sh, a, 0.08, 0.7, 0.82, 0.14, false, far) // Schienbeinmuskel
+          + pathEl(smooth([sh.at(0.0, a * sh.w(0, a) * 0.95), sh.at(0.07, a * sh.w(0.07, a) * 0.55), sh.at(0.04, a * sh.w(0.04, a) * 0.1)], false), 'none', far ? C.defFar : C.def, 0.5, ' opacity="0.8"');
+        // Zehen
+        const toeSide = ft.n.y >= 0 ? -1 : 1; // Fußrücken (oben)
+        const toes = pathEl(smooth([ft.at(0.76, toeSide * ft.w(0.76, toeSide) * 0.95), ft.at(0.79, 0), ft.at(0.77, -toeSide * ft.w(0.77, -toeSide) * 0.6)], false), 'none', '#8A929C', 0.45)
+          + [0.15, -0.45].map((k) => pathEl(`M${f1(ft.at(0.82, toeSide * k * 2).x)} ${f1(ft.at(0.82, toeSide * k * 2).y)}L${f1(ft.at(0.98, toeSide * k * 1.6).x)} ${f1(ft.at(0.98, toeSide * k * 1.6).y)}`, 'none', '#8A929C', 0.4)).join('');
+        const lower = limb(sh, tn, shM) + limb(ft, tn, toes);
         if (!far) { LY[overTorso(mid2(j.hip, j['knee' + s])) ? 5 : 1].push(thigh, lower); return; }
         LY[overTorso(mid2(j.hip, j['knee' + s])) ? 3 : 0].push(thigh);
         LY[overTorso(mid2(j['knee' + s], j['ank' + s])) ? 3 : 0].push(lower);
@@ -488,7 +672,14 @@
       // Kopf hinter dem Oberkörper (z. B. vorgebeugt, Kamera hinten)? Dann vor dem Rumpf zeichnen.
       const dep = (q) => (q.x - CX) * c.v[0] + (q.y - CY) * c.v[1];
       const hl = dep(j.headC) < dep(j.sh) - 3 ? 0 : 4;
-      LY[hl].push(limb(G(pr(c, add(j.sh, p.t, -2).x, add(j.sh, p.t, -2).y, 0), pr(c, neckTop.x, neckTop.y, 0), [[0, 5.4, 5.4], [0.5, 4.1, 4.1], [1, 3.9, 3.9]]), tone(false)));
+      const nb = add(j.sh, p.t, -2);
+      const ng = G(pr(c, nb.x, nb.y, 0), pr(c, neckTop.x, neckTop.y, 0), [[0, 6.4, 6.4], [0.5, 4.7, 4.7], [1, 4.4, 4.4]]);
+      // Kopfwender (vom Ohr zum Brustbein) als Relief auf der nahen Seite
+      const hu = P(Math.sin(rad(hdir)), Math.cos(rad(hdir))); const hf = P(Math.sin(rad(hdir - 90)), Math.cos(rad(hdir - 90)));
+      const mast = pr(c, j.headC.x - hf.x * 1.2 - hu.x * 4.6, j.headC.y - hf.y * 1.2 - hu.y * 4.6, nearSg * 5.2);
+      const stern = prA(c, surf(F, 1.03, nearSg * 9));
+      const scm = (hf.x * c.v[0] + hf.y * c.v[1]) > -0.35 ? relief(smooth([mast, P((mast.x + stern.x) / 2 + (hf.x * c.cy) * 0.8, (mast.y + stern.y) / 2), stern], false), '', '') : '';
+      LY[hl].push(limb(ng, tone(false), scm));
       LY[hl].push(head3(c, j, p, T));
       // Langhantel quer zum Körper
       if (m.eq === 'bb') {
@@ -517,13 +708,15 @@
     const shY = neck.y + 4 - shrug;
     const H = pel.y - shY;
     const nx = neck.x;
-    const tone = { fill: 'url(#mvNear)' };
+    const tone = { fill: SK.near };
+    const softLine = { fill: SK.near, line: '#939BA5' };
+    const rl = (pts, hi) => relief(smooth(pts, false), '', hi ? smooth(hi, false) : '');
     // seitliche Seite (+1/−1) einer Achse, die nach außen (Richtung s) zeigt
     const outSide = (g, s) => (g.n.x * s + g.n.y * -0.25 >= 0 ? 1 : -1);
     // Bodenschatten
     if (!m.noShadow && pel.y + 70 > GROUND) out.push(`<ellipse class="bg" cx="${f1(pel.x)}" cy="${GROUND + 0.5}" rx="28" ry="3.2" fill="#1E2630" opacity="0.1"/>`);
     if (m.scene) out.push(m.scene(p, pel));
-    const legs = [];
+    // Beine
     for (const s of [-1, 1]) {
       const k = s < 0 ? 'L' : 'R';
       const hipP = P(pel.x + s * 8, pel.y);
@@ -534,38 +727,51 @@
       const ank = P(knee.x + s * L.shin * Math.sin(rad(ka)) * ls, knee.y + L.shin * Math.cos(rad(ka)) * ls);
       let th = G(hipP, knee, [[0, 8, 8], [1, 5, 5]]);
       const o = outSide(th, s);
-      th = G(hipP, knee, prof(o, [[0, 8.2, 6.8], [0.3, 8.6, 6.6], [0.62, 7.2, 6.6], [0.82, 6.0, 6.5], [1, 5.0, 5.0]]));
-      const sh = G(knee, ank, prof(o, [[0, 4.8, 5.0], [0.3, 5.0, 5.8], [0.65, 3.8, 3.8], [1, 2.8, 2.8]]));
-      const ft = G(P(ank.x, ank.y - 1), P(ank.x + s * 2 * ls, ank.y + 3.4 * Math.sign(ls || 1)), [[0, 3.3, 3.3], [1, 3.1, 3.1]]);
-      out.push(limb(ft, tone));
-      out.push(limb(sh, tone));
-      out.push(belly(sh, -o, 0.08, 0.55, 0.95, 0.15, T.has('calves')));
-      out.push(limb(th, tone));
-      out.push(belly(th, o, 0.1, 0.86, 0.85, -0.55, T.has('quads')));
-      out.push(belly(th, -o, 0.6, 0.93, 0.95, 0.1, T.has('quads'), false, 0.7));
-      legs.push({ hipP, knee });
+      th = G(hipP, knee, prof(o, [[0, 8.6, 7.0], [0.3, 9.1, 6.9], [0.62, 7.6, 6.9], [0.82, 6.2, 6.8], [1, 5.1, 5.1]]));
+      const sh = G(knee, ank, prof(o, [[0, 5.0, 5.2], [0.3, 5.3, 6.1], [0.65, 3.9, 3.9], [1, 2.8, 2.8]]));
+      const ft = G(P(ank.x, ank.y - 1), P(ank.x + s * 2 * ls, ank.y + 3.6 * Math.sign(ls || 1)), [[0, 3.3, 3.3], [1, 3.2, 3.2]]);
+      const hiQ = T.has('quads'); const hiC = T.has('calves');
+      const toes = [-0.4, 0.1, 0.55].map((q) => pathEl(`M${f1(ft.at(0.72, q * 3).x)} ${f1(ft.at(0.72, q * 3).y)}L${f1(ft.at(1.0, q * 3).x)} ${f1(ft.at(1.0, q * 3).y)}`, 'none', '#8A929C', 0.4)).join('');
+      out.push(limb(ft, tone, toes));
+      const kc = sh.at(0.03, 0);
+      out.push(limb(sh, tone, belly(sh, -o, 0.06, 0.55, 0.96, 0.2, hiC) + belly(sh, o, 0.08, 0.48, 0.92, 0.35, hiC) + belly(sh, o, 0.12, 0.72, 0.3, -0.15, false)
+        + relief(smooth(Array.from({ length: 8 }, (_, i) => { const w = (i / 8) * 2 * Math.PI; return P(kc.x + Math.cos(w) * 2.6, kc.y - 1 + Math.sin(w) * 3); })), '', '')));
+      out.push(limb(th, tone, belly(th, -o, 0.04, 0.5, 0.92, 0.25, false) // Adduktoren
+        + belly(th, o, 0.12, 0.9, 0.94, 0.12, hiQ) // äußerer Schenkelmuskel
+        + belly(th, o, 0.05, 0.84, 0.42, -0.42, hiQ) // gerader Schenkelmuskel
+        + belly(th, -o, 0.56, 0.95, 0.96, 0.12, hiQ, false, 0.4), 0.6)); // innerer (Tropfen)
+      out.push(shortsLeg(th, false));
     }
     // Rumpf
     const xAt = (f) => nx + (pel.x - nx) * f;
     const side = (s) => [
-      P(nx + s * 5, shY - 7 - shrug * 0.4), P(nx + s * 13, shY - 2.5), P(nx + s * 16, shY + 4), P(nx + s * 15, shY + H * 0.3),
-      P(xAt(0.6) + s * 11.6, shY + H * 0.6), P(pel.x + s * 11.4, pel.y - 2), P(pel.x + s * 8.5, pel.y + 6)];
+      P(nx + s * 5, shY - 7 - shrug * 0.4), P(nx + s * 13, shY - 2.5), P(nx + s * 16.5, shY + 4), P(nx + s * 15.6, shY + H * 0.3),
+      P(xAt(0.6) + s * 11.8, shY + H * 0.6), P(pel.x + s * 11.6, pel.y - 2), P(pel.x + s * 8.5, pel.y + 6)];
     const L1 = side(-1); const R1 = side(1);
     const torso = [...L1, P(pel.x, pel.y + 8), ...R1.reverse(), P(nx, shY - 8 - shrug * 0.4)];
-    // Hals
-    out.push(limb(G(P(nx, shY + 2), P(nx, shY - 11 - (bent ? 0 : 0)), [[0, 5.4, 5.4], [0.5, 3.9, 3.9], [1, 3.8, 3.8]]), tone));
-    out.push(pathEl(smooth(torso), 'url(#mvNear)', C.line, 0.75));
-    out.push(pathEl(smooth([P(nx - 12, shY + H * 0.12), P(nx - 6, shY + H * 0.5), P(nx, shY + H * 0.9)], false), 'none', '#FFFFFF', 7, ' opacity="0.28"'));
+    const torsoD = smooth(torso);
+    // Hals mit Kopfwendern
+    const nk = G(P(nx, shY + 2), P(nx, shY - 11), [[0, 6.2, 6.2], [0.5, 4.5, 4.5], [1, 4.3, 4.3]]);
+    out.push(limb(nk, tone, bent ? '' : [-1, 1].map((q) => rl([P(nx + q * 4, shY - 10), P(nx + q * 2.6, shY - 4), P(nx + q * 0.9, shY + 0.8)])).join('')));
+    const inner = [];
     if (!bent) {
       for (const s of [-1, 1]) {
         // Brust
-        const pec = [P(nx + s * 1.5, shY + 3), P(nx + s * 8, shY + 2), P(nx + s * 13.5, shY + 4.5), P(nx + s * 13.5, shY + H * 0.22), P(nx + s * 8, shY + H * 0.33), P(nx + s * 1.5, shY + H * 0.3)];
-        out.push(blob(pec, T.has('chest')));
-        if (T.has('chest')) out.push(blobShade([P(nx + s * 4, shY + 6), P(nx + s * 9, shY + 6.5), P(nx + s * 11, shY + H * 0.16)].concat([P(nx + s * 8, shY + H * 0.2), P(nx + s * 4, shY + H * 0.18)])));
+        const pec = [P(nx + s * 1.2, shY + 3), P(nx + s * 8, shY + 1.6), P(nx + s * 13.8, shY + 4), P(nx + s * 14.2, shY + H * 0.2), P(nx + s * 9, shY + H * 0.33), P(nx + s * 1.2, shY + H * 0.3)];
+        if (T.has('chest')) {
+          inner.push(blob(pec, true) + blobShade([P(nx + s * 4, shY + 6), P(nx + s * 9, shY + 6.5), P(nx + s * 11, shY + H * 0.16)].concat([P(nx + s * 8, shY + H * 0.2), P(nx + s * 4, shY + H * 0.18)])));
+          for (let i = 0; i < 5; i++) inner.push(pathEl(smooth([P(nx + s * 1.6, shY + 4 + i * H * 0.055), P(nx + s * 8, shY + 4 + i * H * 0.04), P(nx + s * 13.4, shY + 5.5)], false), 'none', C.muscleLine, 0.45, ' opacity="0.6"'));
+        } else {
+          inner.push(relief(smooth(pec), smooth([pec[3], pec[4], pec[5]], false), smooth([P(nx + s * 3, shY + 5.5), P(nx + s * 8, shY + 5), P(nx + s * 12, shY + 7)], false)));
+        }
+        // Schlüsselbein
+        inner.push(rl([P(nx + s * 1.5, shY - 0.6), P(nx + s * 7, shY - 0.2), P(nx + s * 13, shY - 1.6)]));
+        // Sägemuskel
+        for (let i = 0; i < 3; i++) inner.push(rl([P(nx + s * 14, shY + H * (0.27 + i * 0.07)), P(nx + s * 11.6, shY + H * (0.3 + i * 0.07)), P(nx + s * 10.6, shY + H * (0.33 + i * 0.07))]));
         // seitliche Bauchmuskeln
-        out.push(blob([P(nx + s * 9.5, shY + H * 0.42), P(nx + s * 13.2, shY + H * 0.36), P(xAt(0.6) + s * 11.2, shY + H * 0.62), P(pel.x + s * 10.4, pel.y - 4), P(pel.x + s * 8.4, pel.y - 6), P(nx + s * 8.6, shY + H * 0.6)], T.has('obliques')));
+        inner.push(blob([P(nx + s * 9.5, shY + H * 0.42), P(nx + s * 13.2, shY + H * 0.36), P(xAt(0.6) + s * 11.4, shY + H * 0.62), P(pel.x + s * 10.6, pel.y - 4), P(pel.x + s * 8.4, pel.y - 6), P(nx + s * 8.6, shY + H * 0.6)], T.has('obliques')));
         // Latissimus (von vorn seitlich sichtbar)
-        if (T.has('back')) out.push(blob([P(nx + s * 15.4, shY + H * 0.18), P(nx + s * 14.8, shY + H * 0.4), P(xAt(0.6) + s * 11.8, shY + H * 0.6), P(nx + s * 12.6, shY + H * 0.34)], true));
+        if (T.has('back')) inner.push(blob([P(nx + s * 15.8, shY + H * 0.18), P(nx + s * 15.2, shY + H * 0.4), P(xAt(0.6) + s * 12, shY + H * 0.6), P(nx + s * 12.8, shY + H * 0.34)], true));
       }
       // gerader Bauchmuskel: 3 × 2 Felder
       const y0 = shY + H * 0.37; const y1 = pel.y - H * 0.04; const rh = (y1 - y0) / 3;
@@ -573,49 +779,85 @@
         for (const s of [-1, 1]) {
           const cx = xAt(0.5 + r * 0.15) + s * 3.3; const cy = y0 + rh * (r + 0.5); const hw = 2.9 - r * 0.15; const hh = rh * 0.44;
           const pts = [P(cx - hw, cy - hh), P(cx + hw, cy - hh), P(cx + hw, cy + hh), P(cx - hw, cy + hh)];
-          out.push(T.has('abs') ? pathEl(smooth(pts), C.muscle, C.muscleLine, 0.6) + blobShade([P(cx - hw * 0.4, cy - hh * 0.5), P(cx + hw * 0.4, cy - hh * 0.5), P(cx, cy)]) : pathEl(smooth(pts), 'none', C.def, 0.55, ' opacity="0.8"'));
+          inner.push(T.has('abs') ? pathEl(smooth(pts), C.muscle, C.muscleLine, 0.6) + blobShade([P(cx - hw * 0.4, cy - hh * 0.5), P(cx + hw * 0.4, cy - hh * 0.5), P(cx, cy)])
+            : relief(smooth(pts), smooth([pts[2], pts[3]], false), smooth([P(cx - hw * 0.5, cy - hh * 0.4), P(cx + hw * 0.3, cy - hh * 0.55)], false)));
         }
       }
+      // Bauchnabel
+      const nb = P(xAt(0.88), pel.y - H * 0.13);
+      inner.push(pathEl(smooth([P(nb.x - 1, nb.y), P(nb.x, nb.y + 0.9), P(nb.x + 1, nb.y)], false), 'none', '#7A838E', 0.7));
     }
+    // Shorts (auf den Rumpf zugeschnitten)
+    const clip = `mvc${(++GID).toString(36)}`;
+    if (GR) GR.push(`<clipPath id="${clip}"><path d="${torsoD}"/></clipPath>`);
+    const yw = pel.y - (bent ? 3 : 5.5);
+    inner.push(`<g clip-path="url(#${clip})">${pathEl(`M${f1(pel.x - 30)} ${f1(yw)}Q${f1(pel.x)} ${f1(yw + 2.6)} ${f1(pel.x + 30)} ${f1(yw)}L${f1(pel.x + 30)} ${f1(pel.y + 16)}L${f1(pel.x - 30)} ${f1(pel.y + 16)}Z`, SK.shorts, '#4C5259', 0.55)}`
+      + pathEl(`M${f1(pel.x - 30)} ${f1(yw + 2)}Q${f1(pel.x)} ${f1(yw + 4.6)} ${f1(pel.x + 30)} ${f1(yw + 2)}`, 'none', '#50565D', 0.6)
+      + pathEl(smooth([P(pel.x, yw + 3.4), P(pel.x - 0.4, pel.y + 2), P(pel.x, pel.y + 8)], false), 'none', '#555B62', 0.5, ' opacity="0.8"') + '</g>');
+    out.push(vol(torsoD, P(nx - 15, shY + H * 0.3), P(nx + 15, shY + H * 0.45), tone, inner.join('')));
     // Trapez über Hals und Schultern
     const trap = [P(nx - 4.2, shY - 9 - shrug * 0.4), P(nx - 13, shY - 2.4), P(nx - 6, shY + 0.6), P(nx, shY + 1.6), P(nx + 6, shY + 0.6), P(nx + 13, shY - 2.4), P(nx + 4.2, shY - 9 - shrug * 0.4)];
-    out.push(T.has('traps') ? pathEl(smooth(trap), C.muscle, C.muscleLine, 0.6) + blobShade([P(nx - 9, shY - 3), P(nx - 4, shY - 6), P(nx + 4, shY - 6), P(nx + 9, shY - 3)]) : pathEl(smooth(trap.slice(1, 6), false), 'none', C.def, 0.6));
+    out.push(T.has('traps') ? pathEl(smooth(trap), C.muscle, C.muscleLine, 0.6) + blobShade([P(nx - 9, shY - 3), P(nx - 4, shY - 6), P(nx + 4, shY - 6), P(nx + 9, shY - 3)])
+      : pathEl(smooth(trap.slice(1, 6), false), 'none', C.def, 0.55, ' opacity="0.7"'));
     // Kopf
+    const hairVol = (d, cx, cy) => vol(d, P(cx - 6, cy - 9), P(cx + 6, cy + 2), { fill: SK.hair, line: '#3E434A' });
     if (bent) {
-      out.push(pathEl(smooth(Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * 2 * Math.PI; return P(nx + Math.sin(a) * 8.8, shY + 3 - Math.cos(a) * 9.2); })), 'url(#mvNear)', C.line, 0.75));
+      const hc = P(nx, shY + 3);
+      const headPts = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 2 * Math.PI; return P(hc.x + Math.sin(a) * 8.6, hc.y - Math.cos(a) * 9.0); });
+      out.push(vol(smooth(headPts), P(hc.x - 6, hc.y - 6), P(hc.x + 6, hc.y + 6), tone));
+      // vorgebeugt: von oben fast nur Haare; in Rückenlage (faceUp) Gesicht mit Haaransatz oben
+      const up = !!m.faceUp; const span = up ? 1.35 : 2.1;
+      const hp = Array.from({ length: 11 }, (_, i) => { const a = -span + (i / 10) * 2 * span; return P(hc.x + Math.sin(a) * 8.9, hc.y - Math.cos(a) * 9.3); });
+      const hd = `${smooth(hp, false)}Q${f1(hc.x)} ${f1(hc.y + (up ? -7.5 : 2.4))} ${f1(hp[0].x)} ${f1(hp[0].y)}Z`;
+      out.push(hairVol(hd, hc.x, hc.y));
+      if (up) {
+        for (const q of [-1, 1]) out.push(circle(P(hc.x + q * 3.2, hc.y - 0.6), 0.62, '#4F565E') + pathEl(smooth([P(hc.x + q * 1.4, hc.y - 2.6), P(hc.x + q * 3.2, hc.y - 3.1), P(hc.x + q * 5, hc.y - 2.5)], false), 'none', '#60666D', 0.8));
+        out.push(pathEl(smooth([P(hc.x - 0.3, hc.y), P(hc.x - 0.8, hc.y + 2.8), P(hc.x + 0.8, hc.y + 3.1)], false), 'none', '#8E96A0', 0.55)
+          + pathEl(smooth([P(hc.x - 2, hc.y + 5.2), P(hc.x, hc.y + 5.7), P(hc.x + 2, hc.y + 5.2)], false), 'none', '#7A828C', 0.65));
+      }
     } else {
       const hc = P(nx, shY - 8 - L.head + 0.5);
-      for (const s of [-1, 1]) out.push(pathEl(smooth([P(hc.x + s * 7.6, hc.y - 2.2), P(hc.x + s * 10, hc.y - 1.4), P(hc.x + s * 9.6, hc.y + 2.4), P(hc.x + s * 7.4, hc.y + 3)]), '#C3C9D0', C.line, 0.6));
-      out.push(pathEl(smooth(Array.from({ length: 12 }, (_, i) => {
-        const a = (i / 12) * 2 * Math.PI; const c = Math.cos(a);
-        return P(hc.x + Math.sin(a) * 8.3 * (c < 0 ? 1 + 0.24 * c : 1), hc.y - c * (c > 0 ? 10 : 10.6));
-      })), 'url(#mvNear)', C.line, 0.75));
-      out.push(circle(P(hc.x - 3.3, hc.y + 0.6), 0.9, '#6E767F') + circle(P(hc.x + 3.3, hc.y + 0.6), 0.9, '#6E767F'));
-      out.push(pathEl(smooth([P(hc.x - 0.2, hc.y + 1.2), P(hc.x - 1, hc.y + 4), P(hc.x + 0.6, hc.y + 4.6)], false), 'none', C.def, 0.6));
+      for (const s of [-1, 1]) out.push(pathEl(smooth([P(hc.x + s * 7.6, hc.y - 2.2), P(hc.x + s * 10, hc.y - 1.4), P(hc.x + s * 9.6, hc.y + 2.4), P(hc.x + s * 7.4, hc.y + 3)]), SK.near, C.line, 0.6)
+        + pathEl(smooth([P(hc.x + s * 9.1, hc.y - 0.9), P(hc.x + s * 8.6, hc.y + 0.6), P(hc.x + s * 8.9, hc.y + 1.9)], false), 'none', '#8A929C', 0.5));
+      const hpt = (a, k = 1) => { const cc = Math.cos(a); return P(hc.x + Math.sin(a) * 8.3 * (cc < 0 ? 1 + 0.24 * cc : 1) * k, hc.y - cc * (cc > 0 ? 10 : 10.6) * k); };
+      out.push(vol(smooth(Array.from({ length: 12 }, (_, i) => hpt((i / 12) * 2 * Math.PI))), P(hc.x - 6, hc.y - 6), P(hc.x + 7, hc.y + 6), tone));
+      // Haare: Kappe über einem leicht geschwungenen Haaransatz
+      const top = Array.from({ length: 11 }, (_, i) => hpt(-1.28 + (i / 10) * 2.56, 1.05));
+      const hd = `${smooth(top, false)}C${f1(hc.x + 7.4)} ${f1(hc.y - 5.2)} ${f1(hc.x + 4)} ${f1(hc.y - 7.2)} ${f1(hc.x)} ${f1(hc.y - 6.8)}C${f1(hc.x - 4)} ${f1(hc.y - 7.2)} ${f1(hc.x - 7.4)} ${f1(hc.y - 5.2)} ${f1(top[0].x)} ${f1(top[0].y)}Z`;
+      out.push(hairVol(hd, hc.x, hc.y));
+      // Gesicht
+      for (const s of [-1, 1]) {
+        const ex = hc.x + s * 3.3; const ey = hc.y + 0.6;
+        out.push(pathEl(smooth([P(ex - 1.6, ey), P(ex, ey - 0.9), P(ex + 1.6, ey), P(ex, ey + 0.6)]), '#EEF0F2', '#7A828C', 0.4) + circle(P(ex, ey - 0.1), 0.62, '#4F565E')
+          + pathEl(smooth([P(ex - 1.7, ey - 0.4), P(ex, ey - 1.25), P(ex + 1.7, ey - 0.4)], false), 'none', '#6A727B', 0.5)
+          + pathEl(smooth([P(ex - s * 2.0, ey - 2.4), P(ex + s * 0.2, ey - 3.0), P(ex + s * 2.1, ey - 2.5)], false), 'none', '#60666D', 0.8)
+          + pathEl(smooth([P(hc.x + s * 7.6, hc.y + 1), P(hc.x + s * 6.6, hc.y + 6.6), P(hc.x + s * 2.6, hc.y + 9.8)], false), 'none', '#9AA2AC', 0.5, ' opacity="0.7"'));
+      }
+      out.push(pathEl(smooth([P(hc.x - 0.3, hc.y + 1.2), P(hc.x - 0.9, hc.y + 4.2), P(hc.x - 1.6, hc.y + 4.9), P(hc.x, hc.y + 5.3), P(hc.x + 1.6, hc.y + 4.9)], false), 'none', '#8E96A0', 0.55));
+      out.push(pathEl(smooth([P(hc.x - 2.2, hc.y + 7.2), P(hc.x, hc.y + 7.7), P(hc.x + 2.2, hc.y + 7.2)], false), 'none', '#7A828C', 0.65)
+        + pathEl(smooth([P(hc.x - 1.1, hc.y + 8.6), P(hc.x, hc.y + 8.9), P(hc.x + 1.1, hc.y + 8.6)], false), 'none', '#9AA2AC', 0.5, ' opacity="0.8"'));
     }
     // Arme
     for (const s of [-1, 1]) {
       const k = s < 0 ? 'L' : 'R';
-      const shP = P(nx + s * 15, shY);
+      const shP = P(nx + s * 15.5, shY);
       const a = p['a' + k] ?? 6; const f = p['f' + k] ?? a;
       const us = p['us' + k] ?? 1; const fs = p['fs' + k] ?? 1;
       const elb = P(shP.x + s * L.uarm * us * Math.sin(rad(a)), shP.y + L.uarm * us * Math.cos(rad(a)));
       const wr = P(elb.x + s * L.farm * fs * Math.sin(rad(f)), elb.y + L.farm * fs * Math.cos(rad(f)));
       let ua = G(shP, elb, [[0, 5, 5], [1, 4, 4]]);
       const o = outSide(ua, s);
-      ua = G(shP, elb, prof(o, [[0, 5.4, 5.2], [0.45, 5.5, 5.0], [0.8, 4.6, 4.3], [1, 3.9, 3.9]]));
-      const fa = G(elb, wr, prof(o, [[0, 4.4, 4.2], [0.3, 4.9, 4.2], [0.65, 3.6, 3.3], [1, 2.6, 2.6]]));
+      ua = G(shP, elb, prof(o, [[0, 5.9, 5.6], [0.45, 6.1, 5.4], [0.8, 4.9, 4.6], [1, 4.1, 4.1]]));
+      const fa = G(elb, wr, prof(o, [[0, 4.6, 4.4], [0.3, 5.2, 4.4], [0.65, 3.8, 3.4], [1, 2.6, 2.6]]));
       const handP = dist(elb, wr) > 1 ? add(wr, angTo(elb, wr), 3.6) : P(wr.x, wr.y + 3.6);
-      out.push(limb(fa, tone));
-      out.push(belly(fa, o, 0.05, 0.62, 0.9, -0.85, T.has('forearm')));
-      out.push(limb(G(wr, handP, [[0, 2.7, 2.7], [0.6, 3.4, 3.4], [1, 3.1, 3.1]]), tone));
-      out.push(limb(ua, tone));
-      out.push(belly(ua, -o, 0.25, 0.9, 0.55, -0.6, T.has('biceps')));
-      if (T.has('triceps')) out.push(belly(ua, -o, 0.12, 0.78, 0.95, 0.35, true));
+      const hiF = T.has('forearm'); const hiB = T.has('biceps'); const hiT = T.has('triceps');
+      out.push(limb(fa, tone, belly(fa, o, 0.05, 0.62, 0.92, -0.3, hiF) + belly(fa, -o, 0.08, 0.6, 0.9, 0.05, hiF)));
+      const hg = G(wr, handP, [[0, 2.7, 2.7], [0.6, 3.5, 3.5], [1, 3.2, 3.2]]);
+      out.push(limb(hg, tone, [0.55, 0.78].map((t) => pathEl(smooth([hg.at(t, hg.w(t, 1) * 0.85), hg.at(t + 0.06, 0), hg.at(t, -hg.w(t, -1) * 0.85)], false), 'none', '#8A929C', 0.45)).join('')));
+      out.push(limb(ua, tone, belly(ua, o, 0.1, 0.8, 0.95, 0.45, hiT) + belly(ua, -o, 0.12, 0.78, 0.95, 0.4, hiT) + belly(ua, -o, 0.25, 0.9, 0.55, -0.6, hiB)));
       const dir = angTo(shP, elb);
-      const dg = G(add(shP, dir, -4), add(shP, dir, 13.5), prof(o, [[0, 6.8, 6.2], [0.35, 7.4, 6.4], [1, 2.6, 2.4]]));
-      out.push(pathEl(smooth(outline(dg, 0.8)), 'url(#mvNear)', C.line, 0.75));
-      if (T.has('delts')) out.push(belly(dg, o, 0.02, 1, 0.92, -0.92, true, false, 0.4));
+      const dg = G(add(shP, dir, -4), add(shP, dir, 13.5), prof(o, [[0, 6.6, 6.0], [0.3, 7.2, 6.2], [0.65, 5.0, 4.4], [1, 1.6, 1.4]]));
+      out.push(limb(dg, softLine, T.has('delts') ? belly(dg, o, 0.02, 1, 0.92, -0.92, true, false, 0.4) : belly(dg, o, 0.1, 0.95, 0.4, -0.4, false, false, 0.45), 0.8));
       if (m.eq === 'db' || (m.eq === 'db1' && s > 0)) {
         const hw = handP;
         out.push(rect(hw.x - 7, hw.y - 2.2, 14, 4.4, C.eq, 0, 0, 0, 2) + rect(hw.x - 10, hw.y - 6, 4.6, 12, C.eq, 0, 0, 0, 1.6) + rect(hw.x + 5.4, hw.y - 6, 4.6, 12, C.eq, 0, 0, 0, 1.6)
@@ -627,10 +869,8 @@
     return out.join('');
   }
   const DEFS = `<defs>
-    <linearGradient id="mvNear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DADEE3"/><stop offset="1" stop-color="#B9C0C9"/></linearGradient>
     <radialGradient id="mvFloor" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E3E7EB"/><stop offset="0.7" stop-color="#EDF0F3"/><stop offset="1" stop-color="#F4F6F8" stop-opacity="0"/></radialGradient>
-    <linearGradient id="mvFar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7BEC7"/><stop offset="1" stop-color="#9BA3AD"/></linearGradient>
-  </defs>`;
+  ${TPL_DEFS}</defs>`;
 
   // ---------- Szenen-Helfer ----------
   const floor = (y = GROUND) => { if (CUR) { CUR.floorY = y; return ''; } return `<g class="bg">${line(P(-20, y), P(220, y), 2.4, C.floor)}</g>`; };
@@ -904,7 +1144,7 @@
     frames: [{ d: 1100, p: {} }, { d: 1100, p: { x: 92, y: 154, t: 100, handN: [156, 168], handF: [156, 168] } }],
     cues: ['Kniend, Rad unter den Schultern.', 'Langsam nach vorne rollen, Bauch fest, kein Hohlkreuz.', 'Aus dem Bauch zurückrollen.'] };
   M.abRoller.base.footN = [34, 176]; M.abRoller.base.footF = [34, 176];
-  M.wipers = { view: 'front', eq: 'none', target: ['obliques', 'abs'],
+  M.wipers = { view: 'front', eq: 'none', target: ['obliques', 'abs'], faceUp: true,
     scene: () => `<g class="bg">${line(P(10, 150), P(190, 150), 2.4, C.floor)}</g>`,
     base: { x: 100, y: 150, ts: 0.18, legS: 1, legL: 180, legR: 180, aL: 90, aR: 90, fL: 90, fR: 90 },
     frames: [{ d: 900, p: { legL: 180 + 50, legR: 180 - 50 } }, { d: 900, p: { legL: 180 - 50, legR: 180 + 50 } }],
@@ -991,7 +1231,13 @@
     }
     return poses[0];
   }
-  function drawPose(m, p) { return m.view === 'front' ? drawFront(p, m) : drawSide3(p, m); }
+  function drawPose(m, p) {
+    GR = [];
+    try {
+      const body = m.view === 'front' ? drawFront(p, m) : drawSide3(p, m);
+      return `<defs>${GR.join('')}</defs>${body}`;
+    } finally { GR = null; }
+  }
 
   /** Einheitlicher Bildausschnitt je Übung: Figur samt Geräten über alle Phasen vermessen und einpassen. */
   function fitFor(m) {
@@ -1024,7 +1270,7 @@
   }
   function svgFor(m, p, size = 220) {
     const fit = fitFor(m);
-    return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;height:auto">${DEFS}<g transform="${fit}">${drawPose(m, p)}</g></svg>`;
+    return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg" style="display:block;max-width:100%;height:auto">${DEFS}<g transform="${fit}" stroke-linejoin="round" stroke-linecap="round">${drawPose(m, p)}</g></svg>`;
   }
 
   /** Startet die Animation in `el`. Gibt eine Stopp-Funktion zurück. */
@@ -1033,7 +1279,7 @@
     const poses = framePoses(m);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let raf = 0; let start = 0; let stopped = false;
-    el.innerHTML = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">${DEFS}<g transform="${fitFor(m)}"></g></svg>`;
+    el.innerHTML = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">${DEFS}<g transform="${fitFor(m)}" stroke-linejoin="round" stroke-linecap="round"></g></svg>`;
     const g = el.querySelector('svg > g');
     const tick = (ts) => {
       if (stopped) return;
