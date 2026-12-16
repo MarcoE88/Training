@@ -231,10 +231,24 @@
   }
   // nach Tiefe sortiert: erst ferne, dann nahe Teile
   const byDepth = (c, parts) => parts.map(([z, svg]) => [z * c.cy, svg]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join('');
-  function dumbbell3(c, h, z, far) {
+  // Zylinder mit beliebiger Achse (3D-Mittelpunkt `o`, Einheitsachse `ax`, von h0 bis h1 entlang der Achse)
+  const v3 = { add: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+  function cyl3(c, o, ax, h0, h1, r, body = C.eq, face = '#454C55') {
+    const u = v3.norm(v3.cross(ax, Math.abs(ax[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])); const w = v3.cross(ax, u);
+    const rg = (h, rr) => Array.from({ length: 22 }, (_, i) => { const a = (i / 22) * 2 * Math.PI; return prA(c, v3.add(v3.add(v3.add(o, ax, h), u, rr * Math.cos(a)), w, rr * Math.sin(a))); });
+    const hf = v3.dot(ax, c.v) >= 0 ? Math.max(h0, h1) : Math.min(h0, h1);
+    return pathEl(poly(hull([...rg(h0, r), ...rg(h1, r)])), body, '#15191E', 0.7) + pathEl(poly(rg(hf, r)), face, '#15191E', 0.6)
+      + pathEl(poly(rg(hf, r * 0.7)), 'none', '#5E656E', 0.55) + pathEl(poly(rg(hf, 1.6)), '#8E959D', 'none', 0);
+  }
+  const dep3 = (c, a) => (a[0] - CX) * c.v[0] + (a[1] - CY) * c.v[1] + a[2] * c.v[2];
+  /** Kurzhantel um den Griffmittelpunkt h3 mit Griffrichtung ax: { back, handle, front } für die Zeichenreihenfolge mit der Hand. */
+  function dumbbell3(c, h3, ax, far) {
     const body = far ? '#3E444B' : C.eq; const face = far ? '#5A6169' : '#4A5159';
-    return byDepth(c, [[z - 6.8, cyl(c, h.x, h.y, z - 9, z - 4.6, 6.4, body, face)], [z, line(pr(c, h.x, h.y, z - 5), pr(c, h.x, h.y, z + 5), 2.6, '#5B626B')],
-      [z + 6.8, cyl(c, h.x, h.y, z + 4.6, z + 9, 6.4, body, face)]]);
+    const headA = cyl3(c, h3, ax, 4.6, 9, 6.4, body, face); const headB = cyl3(c, h3, ax, -9, -4.6, 6.4, body, face);
+    const aFront = dep3(c, v3.add(h3, ax, 7)) >= dep3(c, v3.add(h3, ax, -7));
+    return { back: aFront ? headB : headA, handle: line(prA(c, v3.add(h3, ax, -5)), prA(c, v3.add(h3, ax, 5)), 2.6, '#5B626B'), front: aFront ? headA : headB };
   }
   function barbell3(c, b, r) {
     const side = (sg) => cyl(c, b.x, b.y, sg * 23, sg * 28.5, r) + cyl(c, b.x, b.y, sg * 21.2, sg * 23, 3.2, '#5B626B', '#7B828B');
@@ -426,13 +440,24 @@
         const ua = G(S, E, prof(a, [[0, 5.4, 5.9], [0.3, 5.5, 6.3], [0.55, 6.0, 5.5], [0.8, 5.0, 4.5], [1, 4.0, 4.0]]));
         const fa = G(E, W, prof(a, [[0, 4.2, 4.0], [0.25, 4.8, 4.3], [0.6, 3.5, 3.3], [1, 2.5, 2.5]]));
         const hd = G(W, add(Hd, angTo(W, Hd), 1.2), [[0, 2.6, 2.6], [0.5, 3.4, 3.2], [1, 3.0, 2.8]]);
+        // Unterarmdrehung: 0° = Untergriff (Handfläche vorn/oben), 90° = neutral (Daumen vorn), 180° = Obergriff
+        const rot = rad(p['rot' + s] ?? m.rot ?? 0);
+        const fd = v3.norm([j['hand' + s].x - j['elb' + s].x, j['hand' + s].y - j['elb' + s].y, 0]);
+        const ant = [a * -fd[1], a * fd[0], 0]; const outw = [0, 0, sg];
+        const thumbDir = v3.add(v3.add([0, 0, 0], outw, Math.cos(rot)), ant, Math.sin(rot));
+        const h3 = [j['hand' + s].x, j['hand' + s].y, gz * sg];
+        const thumb = G(prA(c, v3.add(v3.add(h3, thumbDir, 1.6), fd, -2.2)), prA(c, v3.add(v3.add(h3, thumbDir, 3.4), fd, 0.6)), [[0, 1.5, 1.5], [1, 1.2, 1.2]]);
         const dir = angTo(S, E);
         const dg = G(add(S, dir, -3.5), add(S, dir, 12), [[0, 6.0, 6.0], [0.3, 6.4, 6.2], [1, 2.2, 2.2]]);
-        const upper = limb(ua, tone(far)) + belly(ua, a, 0.2, 0.9, 0.93, 0.02, T.has('biceps'), far) + belly(ua, -a, 0.08, 0.8, 0.93, 0.0, T.has('triceps'), far)
+        const upper = limb(ua, tone(far)) + belly(ua, a, 0.2, 0.9, 0.93, 0.02, T.has('biceps') && (p.biHi ?? 1) > 0.5, far) + belly(ua, -a, 0.08, 0.8, 0.93, 0.0, T.has('triceps'), far)
           + pathEl(smooth(outline(dg, 0.8)), far ? 'url(#mvFar)' : 'url(#mvNear)', C.line, 0.75) + (T.has('delts') ? belly(dg, 1, 0.02, 1, 0.92, -0.92, true, far, 0.4) : '');
-        let lower = limb(fa, tone(far)) + belly(fa, a, 0.06, 0.62, 0.92, -0.85, T.has('forearm'), far) + limb(hd, tone(far));
+        let lower = limb(fa, tone(far)) + belly(fa, a, 0.06, 0.62, 0.92, -0.85, T.has('forearm') && (p.faHi ?? 1) > 0.5, far);
         const hp = j['hand' + s];
-        if (m.eq === 'db' || (m.eq === 'db1' && !far)) lower += dumbbell3(c, hp, gz * sg, far);
+        const handSvg = limb(hd, tone(far)) + limb(thumb, tone(far));
+        if (m.eq === 'db' || (m.eq === 'db1' && !far)) {
+          const db = dumbbell3(c, h3, v3.add(v3.add([0, 0, 0], [0, 0, 1], Math.cos(rot)), ant, Math.sin(rot)), far);
+          lower += db.back + db.handle + handSvg + db.front;
+        } else lower += handSvg;
         if (m.eq === 'plate' && !far) lower += cyl(c, hp.x, hp.y + 9, gz * sg + 1.5 * sg, gz * sg + 4 * sg, 12);
         if (!far) { LY[7].push(upper, lower); return; }
         LY[overTorso(mid2(j.sh, j['elb' + s])) ? 3 : 0].push(upper);
@@ -649,7 +674,12 @@
     cues: ['Ellbogen eng am Körper, Oberarme bewegen sich nicht.', 'Hantel kontrolliert bis zur Schulter heben, langsam ablassen.', 'Nicht mit dem Oberkörper schwingen.'] };
   M.hammer = with_(M.curlAlt, { target: ['biceps', 'forearm'], cues: ['Neutraler Griff (Daumen zeigt nach oben) – trainiert Brachialis und Unterarm.', 'Ellbogen bleiben seitlich am Körper.', 'Oben kurz halten, langsam ablassen.'] });
   M.crossHammer = with_(M.hammer, { cues: ['Hantel quer vor dem Körper zur gegenüberliegenden Schulter führen.', 'Neutraler Griff, Ellbogen bleibt am Körper.', 'Kontrolliert ablassen, kein Schwung.'] });
-  M.zottman = with_(M.curlAlt, { target: ['biceps', 'forearm'], frames: [{ d: 700, p: {} }, { d: 500, p: { fN: 158, fF: 158, aN: 12, aF: 12 } }, { d: 900, p: {} }],
+  const zTop = { fN: 158, fF: 158, aN: 12, aF: 12 };
+  M.zottman = with_(M.curlAlt, { target: ['biceps', 'forearm'], frames: [
+    { d: 1000, p: { rotN: 0, rotF: 0, faHi: 0 } },
+    { d: 650, p: with_(zTop, { rotN: 0, rotF: 0, faHi: 0 }) },
+    { d: 1500, p: with_(zTop, { rotN: 180, rotF: 180, faHi: 1 }) },
+    { d: 650, p: { rotN: 180, rotF: 180, faHi: 1 } }],
     cues: ['Mit Untergriff hochcurlen.', 'Oben die Hände drehen (Obergriff).', 'Im Obergriff langsam ablassen – das trainiert den Unterarm.'] });
   M.curlBB = { view: 'side', eq: 'bb', plateR: 13, target: ['biceps', 'forearm'], scene: sideFloor, base: with_(STAND, { handN: [108, 128], handF: [108, 128] }),
     frames: [{ d: 900, p: {} }, { d: 900, p: { handN: [110, 66], handF: [110, 66] } }],
@@ -1017,6 +1047,10 @@
 
   // Kamera: Übungen für Rücken/Beinbeuger/Trizeps schräg von hinten zeigen
   for (const k of ['squat', 'deadlift', 'rdl', 'rowDB', 'landmineRow', 'pullup', 'facePull', 'overheadExt', 'kickback', 'landmineExt']) M[k].yaw = -45;
+  // Griffhaltung der Kurzhanteln (Unterarmdrehung): neutral = 90°, Obergriff = 180°
+  for (const k of ['hammer', 'crossHammer', 'farmer', 'suitcase', 'rowDB', 'kickback', 'splitSquat', 'complex']) M[k].rot = 90;
+  for (const k of ['front', 'inclineDB', 'revWristCurl']) M[k].rot = 180;
+  M.arnold.frames = [{ d: 900, p: { rotN: 0, rotF: 0 } }, { d: 900, p: { handN: [104, 6], handF: [104, 6], rotN: 180, rotF: 180 } }];
   Object.assign(M.superman, { yaw: 40, pitch: 32 }); Object.assign(M.deadBug, { yaw: 20, pitch: 50 });
   // Griffbreite (Abstand der Hände von der Körpermitte)
   Object.assign(M.squat, { gripZ: 24 }); Object.assign(M.bench, { gripZ: 22 }); Object.assign(M.benchClose, { gripZ: 15 });
