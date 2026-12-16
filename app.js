@@ -2,7 +2,7 @@
 /* Sport – 5/3/1 Pervertor Trainingsplan (Web-App). Alle Daten bleiben lokal auf dem Gerät. */
 
 const SEED = {"number":61,"name":"Zyklus 061","program":"5/3/1 Pervertor","roundingStep":2.5,"barWeight":0.0,"pervertorSets":5,"notes":"Gewichte = nur Scheiben (Stange ~17 kg und Kurzhantelgriffe je 6 kg nicht mitgezählt). Plus-Sätze: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.","mainLifts":[{"name":"Kniebeuge","oneRepMax":155.0,"trainingMax":140.0,"previousTrainingMax":135.0,"increment":5.0,"order":0},{"name":"Bankdrücken","oneRepMax":95.0,"trainingMax":85.0,"previousTrainingMax":82.5,"increment":2.5,"order":1},{"name":"Kreuzheben","oneRepMax":160.0,"trainingMax":145.0,"previousTrainingMax":140.0,"increment":5.0,"order":2},{"name":"Military Press","oneRepMax":60.0,"trainingMax":55.0,"previousTrainingMax":52.5,"increment":2.5,"order":3}],"days":[{"weekday":1,"name":"Kniebeuge","mainLift":"Kniebeuge","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Romanian Deadlift","kind":"assistance","sets":3,"reps":"8","unit":"","weight":105.0,"increment":5.0,"remark":"kontrolliert","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Bulgarian Split Squat","kind":"assistance","sets":3,"reps":"8","unit":"","weight":0.0,"increment":2.5,"remark":"je Bein","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Shrugs","kind":"assistance","sets":3,"reps":"12","unit":"","weight":30.0,"increment":2.5,"remark":"je Hand, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":2,"name":"Bankdrücken","mainLift":"Bankdrücken","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Klimmzüge","kind":"assistance","sets":4,"reps":"6-10","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Schrägbankdrücken","kind":"assistance","sets":3,"reps":"8-12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Extensions","kind":"assistance","sets":3,"reps":"15","unit":"","weight":45.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Curls LH (Obergriff)","kind":"assistance","sets":3,"reps":"10-12","unit":"","weight":25.0,"increment":5.0,"remark":"Brachialis","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hanging Leg Raises","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"vom Freitag hierher","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":3,"name":"Military Press","mainLift":"Military Press","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Row","kind":"assistance","sets":4,"reps":"10","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dips","kind":"assistance","sets":3,"reps":"20","unit":"","weight":5.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Farmer's Walk KH","kind":"assistance","sets":3,"reps":"40","unit":"m","weight":30.0,"increment":2.5,"remark":"je Hand; Trapez + Griff","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Suitcase Carry KH","kind":"assistance","sets":3,"reps":"30","unit":"m","weight":30.0,"increment":2.5,"remark":"je Seite, aufrecht bleiben","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":4,"name":"Kreuzheben","mainLift":"Kreuzheben","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontkniebeuge","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Einarmiges Rudern","kind":"assistance","sets":3,"reps":"12","unit":"","weight":32.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Shrugs LH","kind":"assistance","sets":3,"reps":"12","unit":"","weight":100.0,"increment":5.0,"remark":"oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Zottman Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":2.5,"remark":"Brachialis, langsam ablassen","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":5,"name":"Core","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wipers","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hip Raise Twists","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Get Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Back Reach","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dead Bug","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"je Seite, unterer Rücken am Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Ab Roller","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Crunches","kind":"assistance","sets":3,"reps":"20","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hollow Hold","kind":"assistance","sets":3,"reps":"1","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"V-Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Liegendes Beinheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Superman Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":0.0,"increment":2.5,"remark":"Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":6,"name":"Schultern & Unterarme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Seitheben","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Flys","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Face Pulls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":17.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"YTW Raises","kind":"assistance","sets":2,"reps":"10","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"External Rotations","kind":"assistance","sets":3,"reps":"15","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Nackendrücken","kind":"assistance","sets":2,"reps":"12","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Trizepsdrücken stehend","kind":"assistance","sets":3,"reps":"15","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Kickbacks","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"Trizeps seitlicher Kopf, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plate Pinch Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Cross-Body Hammer Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":15.0,"increment":2.5,"remark":"Brachialis, je Arm","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":7,"name":"Arme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dumbbell Complex","kind":"assistance","sets":3,"reps":"8","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hang Cleans","kind":"assistance","sets":3,"reps":"8","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Arnold Press","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Biceps Curls","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hammer Curls","kind":"assistance","sets":4,"reps":"8-10","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":3,"deloadReps":"12","tmLift":"","tmPercent":0.0},{"name":"Enges Bankdrücken","kind":"assistance","sets":3,"reps":"8","unit":"","weight":50.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"Bankdrücken","tmPercent":0.6}]}]};
-const APP_VERSION = 14;
+const APP_VERSION = 15;
 const STORE_KEY = 'sport531.v1';
 
 const WAVE = [
@@ -2147,10 +2147,11 @@ function swFormat(ms) {
 let wakeLock = null;
 async function swWakeLock() {
   try {
-    if (sw.running && document.visibilityState === 'visible' && 'wakeLock' in navigator && !wakeLock) {
+    const active = sw.running || (typeof iv !== 'undefined' && iv.running);
+    if (active && document.visibilityState === 'visible' && 'wakeLock' in navigator && !wakeLock) {
       wakeLock = await navigator.wakeLock.request('screen');
       wakeLock.addEventListener('release', () => { wakeLock = null; });
-    } else if (!sw.running && wakeLock) {
+    } else if (!active && wakeLock) {
       await wakeLock.release();
       wakeLock = null;
     }
@@ -2168,16 +2169,122 @@ function swLapRows() {
   }
   const rows = [];
   if (sw.running || swTotal() > 0) {
-    rows.push(`<div class="sw-lap"><span>Runde ${n + 1}</span><span id="sw-lap-current">${swFormat(swCurrentLap())}</span></div>`);
+    rows.push(`<div class="sw-lap head"><span>Runde</span><span>Rundenzeit</span><span>Gesamt</span></div>`);
+    rows.push(`<div class="sw-lap"><span>Runde ${n + 1}</span><span id="sw-lap-current">${swFormat(swCurrentLap())}</span><span id="sw-lap-total" class="muted">${swFormat(swTotal())}</span></div>`);
   }
+  let cum = swLapsSum();
   for (let i = n - 1; i >= 0; i--) {
     const cls = i === best ? 'green' : i === worst ? 'red' : '';
-    rows.push(`<div class="sw-lap ${cls}"><span>Runde ${i + 1}</span><span>${swFormat(sw.laps[i])}</span></div>`);
+    rows.push(`<div class="sw-lap ${cls}"><span>Runde ${i + 1}</span><span>${swFormat(sw.laps[i])}</span><span class="muted">${swFormat(cum)}</span></div>`);
+    cum -= sw.laps[i];
+  }
+  if (n >= 2) {
+    const avg = swLapsSum() / n;
+    rows.push(`<div class="sw-stats"><span>Schnellste <b class="green">${swFormat(sw.laps[best])}</b></span><span>Ø <b>${swFormat(avg)}</b></span><span>Langsamste <b class="red">${swFormat(sw.laps[worst])}</b></span></div>`);
   }
   return rows.join('');
 }
 
+// ---------- Intervall-Timer für das 9-Minuten-Workout ----------
+const IV_KEY = 'sport531.interval';
+const IV_MODES = [
+  { id: 1, work: 40, rest: 20 },
+  { id: 2, work: 45, rest: 15 },
+  { id: 3, work: 50, rest: 10 },
+  { id: 4, work: 60, rest: 0 },
+];
+const IV_ROUNDS = 3;
+const IV_EXERCISES = 3; // je Runde 3 Übungen à 1 Minute = 9 Minuten
+const IV_PREP = 5;
+const iv = (() => {
+  try { const s = JSON.parse(localStorage.getItem(IV_KEY)); if (s && s.mode) return s; } catch (e) { /* leer */ }
+  return { mode: 1, running: false, startedAt: 0, elapsed: 0 };
+})();
+const ivSave = () => { try { localStorage.setItem(IV_KEY, JSON.stringify(iv)); } catch (e) { /* voll */ } };
+const ivMode = () => IV_MODES.find((m) => m.id === iv.mode) || IV_MODES[0];
+const ivSlot = () => ivMode().work + ivMode().rest;
+const ivTotalSec = () => IV_PREP + IV_ROUNDS * IV_EXERCISES * ivSlot();
+const ivElapsed = () => iv.elapsed + (iv.running ? Date.now() - iv.startedAt : 0);
+/** Aktueller Abschnitt aus der verstrichenen Zeit. */
+function ivState(ms = ivElapsed()) {
+  const m = ivMode();
+  const t = ms / 1000;
+  const total = ivTotalSec();
+  if (t >= total) return { phase: 'done', left: 0, len: 1, round: IV_ROUNDS, ex: IV_EXERCISES, totalLeft: 0, key: 'done' };
+  if (t < IV_PREP) return { phase: 'prep', left: IV_PREP - t, len: IV_PREP, round: 1, ex: 1, totalLeft: total - t, key: 'prep' };
+  const u = t - IV_PREP;
+  const idx = Math.floor(u / ivSlot());
+  const within = u - idx * ivSlot();
+  const round = Math.floor(idx / IV_EXERCISES) + 1;
+  const ex = (idx % IV_EXERCISES) + 1;
+  const work = within < m.work;
+  return { phase: work ? 'work' : 'rest', left: work ? m.work - within : ivSlot() - within, len: work ? m.work : m.rest, round, ex, idx, totalLeft: total - t, key: `${idx}-${work ? 'w' : 'r'}` };
+}
+const ivFmt = (sec) => { const s = Math.ceil(sec - 1e-6); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const IV_LABEL = { prep: 'Bereit machen', work: 'Workout', rest: 'Pause', done: 'Geschafft! 💪' };
+
+// Töne (Web Audio; wird beim Start-Tippen freigeschaltet)
+let ivAudio = null;
+function ivBeep(freq = 880, dur = 0.12, vol = 0.25) {
+  try {
+    if (!ivAudio) ivAudio = new (window.AudioContext || window.webkitAudioContext)();
+    if (ivAudio.state === 'suspended') ivAudio.resume();
+    const o = ivAudio.createOscillator(); const g = ivAudio.createGain();
+    o.frequency.value = freq; o.type = 'sine';
+    g.gain.setValueAtTime(vol, ivAudio.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, ivAudio.currentTime + dur);
+    o.connect(g); g.connect(ivAudio.destination);
+    o.start(); o.stop(ivAudio.currentTime + dur + 0.02);
+  } catch (e) { /* kein Ton */ }
+  if (navigator.vibrate) navigator.vibrate(dur * 1000);
+}
+let ivLastKey = null; let ivLastCount = null;
+function ivSounds(st) {
+  if (st.key !== ivLastKey) {
+    if (ivLastKey !== null) {
+      if (st.phase === 'work') ivBeep(1175, 0.45, 0.35);
+      else if (st.phase === 'rest') ivBeep(523, 0.45, 0.3);
+      else if (st.phase === 'done') { ivBeep(1175, 0.2); setTimeout(() => ivBeep(1397, 0.2), 250); setTimeout(() => ivBeep(1760, 0.5), 500); }
+    }
+    ivLastKey = st.key; ivLastCount = null;
+  }
+  const c = Math.ceil(st.left);
+  if (st.phase !== 'done' && c <= 3 && c >= 1 && c !== ivLastCount && st.len > 3) { ivBeep(880, 0.1); ivLastCount = c; }
+}
+
+function intervalView() {
+  const st = ivState();
+  const m = ivMode();
+  const started = iv.running || ivElapsed() > 0;
+  const R = 92; const CIRC = 2 * Math.PI * R;
+  const frac = st.phase === 'done' ? 1 : 1 - st.left / st.len;
+  const modes = IV_MODES.map((x) => `<button class="iv-mode ${x.id === iv.mode ? 'on' : ''}" data-action="iv-mode" data-value="${x.id}" ${started ? 'disabled' : ''}>
+      <b>Modus ${x.id}</b><span>${x.work} s Workout</span><span>${x.rest ? `${x.rest} s Pause` : 'ohne Pause'}</span></button>`).join('');
+  const left = started && !iv.running ? '<button class="sw-btn gray" data-action="iv-reset">Zurück&shy;setzen</button>' : '<button class="sw-btn gray" disabled>Zurück&shy;setzen</button>';
+  const right = st.phase === 'done' ? '<button class="sw-btn green" data-action="iv-reset">Neu</button>'
+    : iv.running ? '<button class="sw-btn red" data-action="iv-toggle">Pause</button>'
+      : `<button class="sw-btn green" data-action="iv-toggle">${started ? 'Weiter' : 'Start'}</button>`;
+  return `
+    <div class="iv-modes">${modes}</div>
+    <div class="iv-ring ${st.phase}" id="iv-ring-wrap">
+      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" class="track"/>
+        <circle id="iv-ring" cx="100" cy="100" r="${R}" class="bar" stroke-dasharray="${CIRC.toFixed(1)}" stroke-dashoffset="${(CIRC * (1 - frac)).toFixed(1)}" transform="rotate(-90 100 100)"/></svg>
+      <div class="iv-center">
+        <div class="iv-phase" id="iv-phase">${IV_LABEL[st.phase]}</div>
+        <div class="iv-time" id="iv-time">${st.phase === 'done' ? '9:00' : ivFmt(st.left)}</div>
+        <div class="iv-sub" id="iv-sub">${st.phase === 'done' ? '3 Runden abgeschlossen' : `Runde ${st.round}/${IV_ROUNDS} · Übung ${st.ex}/${IV_EXERCISES}`}</div>
+      </div>
+    </div>
+    <div class="iv-total">Gesamt verbleibend <b id="iv-total">${ivFmt(st.totalLeft)}</b></div>
+    <div class="sw-buttons">${left}${right}</div>
+    <p class="hint">3 Runden × 3 Übungen à 1 Minute (${m.work} s Workout${m.rest ? ` + ${m.rest} s Pause` : ''}). Töne bei Wechsel und 3-2-1-Countdown, der Bildschirm bleibt an.</p>`;
+}
+
 VIEWS.stopwatch = () => {
+  const modeSeg = seg([['watch', 'Stoppuhr'], ['interval', '9-Min-Workout']], ui.swView || iv.view || 'watch', 'sw-view');
+  if ((ui.swView || iv.view) === 'interval') {
+    return { tab: 'stopwatch', title: '9-Minuten-Workout', body: modeSeg + intervalView() };
+  }
   const total = swTotal();
   const left = sw.running
     ? '<button class="sw-btn gray" data-action="sw-lap">Runde</button>'
@@ -2189,6 +2296,7 @@ VIEWS.stopwatch = () => {
   return {
     tab: 'stopwatch', title: 'Stoppuhr',
     body: `
+      ${modeSeg}
       <div class="sw-time" id="sw-time">${swFormat(total)}</div>
       <div class="sw-buttons">${left}${right}</div>
       <div class="sw-laps">${swLapRows()}</div>`,
@@ -2202,6 +2310,14 @@ Object.assign(ACTIONS, {
   },
   'sw-lap': () => { if (!sw.running) return; sw.laps.push(swCurrentLap()); swSave(); render(); },
   'sw-reset': () => { if (sw.running) return; sw.elapsed = 0; sw.laps = []; swSave(); render(); },
+  'sw-view': (d) => { ui.swView = d.value; iv.view = d.value; ivSave(); render(); },
+  'iv-mode': (d) => { if (iv.running || ivElapsed() > 0) return; iv.mode = Number(d.value); ivSave(); render(); },
+  'iv-toggle': () => {
+    if (iv.running) { iv.elapsed = ivElapsed(); iv.running = false; } else { iv.startedAt = Date.now(); iv.running = true; ivBeep(660, 0.08, 0.15); }
+    ivLastKey = ivState().key;
+    ivSave(); swWakeLock(); render();
+  },
+  'iv-reset': () => { iv.running = false; iv.elapsed = 0; iv.startedAt = 0; ivLastKey = null; ivSave(); swWakeLock(); render(); },
 });
 
 // Laufende Anzeige aktualisieren, ohne die Seite neu aufzubauen.
@@ -2213,6 +2329,22 @@ Object.assign(ACTIONS, {
     if (l) l.textContent = swFormat(swCurrentLap());
     const p = document.getElementById('sw-pill-time');
     if (p) p.textContent = swFormat(swTotal());
+    const lt = document.getElementById('sw-lap-total');
+    if (lt) lt.textContent = swFormat(swTotal());
+  }
+  if (iv.running) {
+    const st = ivState();
+    const prevKey = ivLastKey;
+    ivSounds(st);
+    if (st.phase === 'done') { iv.running = false; iv.elapsed = ivTotalSec() * 1000; ivSave(); swWakeLock(); render(); }
+    else if (prevKey !== st.key && location.hash.startsWith('#/stopwatch')) render();
+    else {
+      const t = document.getElementById('iv-time'); if (t) t.textContent = ivFmt(st.left);
+      const tot = document.getElementById('iv-total'); if (tot) tot.textContent = ivFmt(st.totalLeft);
+      const ring = document.getElementById('iv-ring');
+      if (ring) { const c = 2 * Math.PI * 92; ring.setAttribute('stroke-dashoffset', (c * (st.left / st.len)).toFixed(1)); }
+      const pill = document.getElementById('iv-pill-time'); if (pill) pill.textContent = `${IV_LABEL[st.phase]} ${ivFmt(st.left)}`;
+    }
   }
   requestAnimationFrame(swTick);
 }());
@@ -2394,6 +2526,7 @@ function render() {
       <h1>${esc(view.title)}</h1>${view.action || '<span></span>'}</header>
     <main>${view.body}</main>
     ${sw.running && view.tab !== 'stopwatch' ? `<a class="sw-pill" href="#/stopwatch">⏱ <span id="sw-pill-time">${swFormat(swTotal())}</span></a>` : ''}
+    ${iv.running && view.tab !== 'stopwatch' ? `<a class="sw-pill iv ${ivState().phase}" href="#/stopwatch" style="${sw.running ? 'bottom:calc(env(safe-area-inset-bottom) + 112px)' : ''}">⏲ <span id="iv-pill-time">${IV_LABEL[ivState().phase]} ${ivFmt(ivState().left)}</span></a>` : ''}
     <nav class="tabs">${TABS.map(([id, label]) => `<a href="#/${id}" class="${view.tab === id ? 'on' : ''}">${TAB_ICONS[id]}<span>${label}</span></a>`).join('')}</nav>`;
 }
 

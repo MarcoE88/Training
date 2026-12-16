@@ -324,7 +324,7 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 .sw-btn:disabled { opacity: 0.5; }
 .sw-laps { border-top: 0.5px solid var(--line); }
 .sw-lap {
-  display: flex; justify-content: space-between;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: baseline;
   padding: 12px 4px;
   border-bottom: 0.5px solid var(--line);
   font-variant-numeric: tabular-nums;
@@ -347,3 +347,37 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 }
 .tiny b, .sub b { color: var(--text); font-weight: 700; }
 .row { font-size: 18px; }
+
+.sw-lap > span:nth-child(2), .sw-lap > span:nth-child(3) { text-align: right; }
+.sw-lap.head { font-size: 13px; color: var(--muted); padding: 8px 4px 6px; }
+.sw-lap .muted { color: var(--muted); font-size: 15px; }
+.sw-stats { display: flex; justify-content: space-between; gap: 8px; padding: 12px 4px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sw-stats b { display: block; font-size: 15px; color: var(--text); }
+.sw-stats b.green { color: #30D158; } .sw-stats b.red { color: #FF453A; }
+.iv-modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 4px 0 14px; }
+.iv-mode { display: flex; flex-direction: column; gap: 2px; align-items: center; padding: 8px 2px; border-radius: 12px; border: 1.5px solid transparent; background: var(--card); color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+.iv-mode b { font-size: 14px; }
+.iv-mode span { color: var(--muted); }
+.iv-mode.on { border-color: var(--accent); }
+.iv-mode.on b { color: var(--accent); }
+.iv-mode:disabled:not(.on) { opacity: 0.45; }
+.iv-ring { position: relative; width: min(78vw, 300px); margin: 4px auto 8px; }
+.iv-ring svg { width: 100%; height: auto; display: block; }
+.iv-ring circle { fill: none; stroke-width: 12; }
+.iv-ring .track { stroke: var(--seg); }
+.iv-ring .bar { stroke: #30D158; stroke-linecap: round; transition: stroke 0.3s; }
+.iv-ring.rest .bar { stroke: #FF9F0A; }
+.iv-ring.prep .bar { stroke: #0A84FF; }
+.iv-ring.done .bar { stroke: var(--accent); }
+.iv-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.iv-phase { font-size: 20px; font-weight: 700; color: #30D158; text-transform: uppercase; letter-spacing: 0.5px; }
+.iv-ring.rest .iv-phase { color: #FF9F0A; }
+.iv-ring.prep .iv-phase { color: #0A84FF; }
+.iv-ring.done .iv-phase { color: var(--accent); text-transform: none; }
+.iv-time { font-size: min(17vw, 68px); font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.iv-sub { font-size: 15px; color: var(--muted); font-weight: 600; }
+.iv-total { text-align: center; color: var(--muted); margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+.iv-total b { color: var(--text); }
+.sw-pill.iv { background: #30D158; }
+.sw-pill.iv.rest { background: #FF9F0A; }
+.sw-pill.iv.prep { background: #0A84FF; }
