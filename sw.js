@@ -1,6 +1,6 @@
 // Offline-Unterstützung: erst Netzwerk (für Updates), sonst Cache.
-const CACHE = 'sport-v15';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+const CACHE = 'sport-v16';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './moves.js', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
