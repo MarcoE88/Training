@@ -2,7 +2,7 @@
 /* Sport – 5/3/1 Pervertor Trainingsplan (Web-App). Alle Daten bleiben lokal auf dem Gerät. */
 
 const SEED = {"number":61,"name":"Zyklus 061","program":"5/3/1 Pervertor","roundingStep":2.5,"barWeight":0.0,"pervertorSets":5,"notes":"Gewichte = nur Scheiben (Stange ~17 kg und Kurzhantelgriffe je 6 kg nicht mitgezählt). Plus-Sätze: sauber so viele Wdh. wie möglich, 1–2 Wdh. vor Muskelversagen stoppen.","mainLifts":[{"name":"Kniebeuge","oneRepMax":155.0,"trainingMax":140.0,"previousTrainingMax":135.0,"increment":5.0,"order":0},{"name":"Bankdrücken","oneRepMax":95.0,"trainingMax":85.0,"previousTrainingMax":82.5,"increment":2.5,"order":1},{"name":"Kreuzheben","oneRepMax":160.0,"trainingMax":145.0,"previousTrainingMax":140.0,"increment":5.0,"order":2},{"name":"Military Press","oneRepMax":60.0,"trainingMax":55.0,"previousTrainingMax":52.5,"increment":2.5,"order":3}],"days":[{"weekday":1,"name":"Kniebeuge","mainLift":"Kniebeuge","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Romanian Deadlift","kind":"assistance","sets":3,"reps":"8","unit":"","weight":105.0,"increment":5.0,"remark":"kontrolliert","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Bulgarian Split Squat","kind":"assistance","sets":3,"reps":"8","unit":"","weight":0.0,"increment":2.5,"remark":"je Bein","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Shrugs","kind":"assistance","sets":3,"reps":"12","unit":"","weight":30.0,"increment":2.5,"remark":"je Hand, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":2,"name":"Bankdrücken","mainLift":"Bankdrücken","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Klimmzüge","kind":"assistance","sets":4,"reps":"6-10","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Schrägbankdrücken","kind":"assistance","sets":3,"reps":"8-12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Extensions","kind":"assistance","sets":3,"reps":"15","unit":"","weight":45.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Curls LH (Obergriff)","kind":"assistance","sets":3,"reps":"10-12","unit":"","weight":25.0,"increment":5.0,"remark":"Brachialis","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hanging Leg Raises","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"vom Freitag hierher","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":3,"name":"Military Press","mainLift":"Military Press","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Landmine Row","kind":"assistance","sets":4,"reps":"10","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dips","kind":"assistance","sets":3,"reps":"20","unit":"","weight":5.0,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Farmer's Walk KH","kind":"assistance","sets":3,"reps":"40","unit":"m","weight":30.0,"increment":2.5,"remark":"je Hand; Trapez + Griff","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Suitcase Carry KH","kind":"assistance","sets":3,"reps":"30","unit":"m","weight":30.0,"increment":2.5,"remark":"je Seite, aufrecht bleiben","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":4,"name":"Kreuzheben","mainLift":"Kreuzheben","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontkniebeuge","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Einarmiges Rudern","kind":"assistance","sets":3,"reps":"12","unit":"","weight":32.5,"increment":2.5,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Shrugs LH","kind":"assistance","sets":3,"reps":"12","unit":"","weight":100.0,"increment":5.0,"remark":"oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Zottman Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":12.5,"increment":2.5,"remark":"Brachialis, langsam ablassen","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":5,"name":"Core","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"HIIT","kind":"cardio","sets":1,"reps":"10","unit":"Min.","weight":0.0,"increment":2.5,"remark":"30/60 Sek.","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wipers","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hip Raise Twists","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Get Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plank Back Reach","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dead Bug","kind":"assistance","sets":3,"reps":"12","unit":"","weight":0.0,"increment":2.5,"remark":"je Seite, unterer Rücken am Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Ab Roller","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Crunches","kind":"assistance","sets":3,"reps":"20","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hollow Hold","kind":"assistance","sets":3,"reps":"1","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"V-Ups","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Liegendes Beinheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Superman Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":0.0,"increment":2.5,"remark":"Boden","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":6,"name":"Schultern & Unterarme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Boxing","kind":"cardio","sets":1,"reps":"15","unit":"Min.","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Seitheben","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Frontheben","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Flys","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Face Pulls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":17.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"YTW Raises","kind":"assistance","sets":2,"reps":"10","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"External Rotations","kind":"assistance","sets":3,"reps":"15","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Nackendrücken","kind":"assistance","sets":2,"reps":"12","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Trizepsdrücken stehend","kind":"assistance","sets":3,"reps":"15","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"KH-Kickbacks","kind":"assistance","sets":3,"reps":"15","unit":"","weight":7.5,"increment":2.5,"remark":"Trizeps seitlicher Kopf, oben 1 Sek. halten","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Reverse Wrist Curls","kind":"assistance","sets":3,"reps":"20","unit":"","weight":7.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Plate Pinch Hold","kind":"assistance","sets":3,"reps":"30","unit":"Sek.","weight":12.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Cross-Body Hammer Curls","kind":"assistance","sets":3,"reps":"10","unit":"","weight":15.0,"increment":2.5,"remark":"Brachialis, je Arm","deloadSets":2,"deloadReps":"","tmLift":"","tmPercent":0.0}]},{"weekday":7,"name":"Arme","mainLift":"","exercises":[{"name":"9 Minute Workout","kind":"cardio","sets":0,"reps":"","unit":"","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Joggen","kind":"cardio","sets":1,"reps":"10","unit":"km","weight":0.0,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Dumbbell Complex","kind":"assistance","sets":3,"reps":"8","unit":"","weight":2.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hang Cleans","kind":"assistance","sets":3,"reps":"8","unit":"","weight":35.0,"increment":5.0,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Arnold Press","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Biceps Curls","kind":"assistance","sets":3,"reps":"12","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":0,"deloadReps":"","tmLift":"","tmPercent":0.0},{"name":"Hammer Curls","kind":"assistance","sets":4,"reps":"8-10","unit":"","weight":22.5,"increment":2.5,"remark":"","deloadSets":3,"deloadReps":"12","tmLift":"","tmPercent":0.0},{"name":"Enges Bankdrücken","kind":"assistance","sets":3,"reps":"8","unit":"","weight":50.0,"increment":5.0,"remark":"","deloadSets":2,"deloadReps":"","tmLift":"Bankdrücken","tmPercent":0.6}]}]};
-const APP_VERSION = 20;
+const APP_VERSION = 21;
 const STORE_KEY = 'sport531.v1';
 
 const WAVE = [
@@ -183,7 +183,7 @@ const fmtKcal = (k) => `≈ ${fmt(Math.round(k / 5) * 5, 0)} kcal`;
 function dayEnergy(c, d, w) {
   const base = energyBase();
   if (!base) return null;
-  const parts = d.exercises.map((ex) => exEnergy(c, ex, w));
+  const parts = dayExercises(c, d, w).map((ex) => exEnergy(c, ex, w));
   const lift = liftByName(c, d.mainLift);
   if (lift) parts.push(liftEnergy(c, lift, w));
   return { kcal: parts.reduce((t, e) => t + kcalOf(e, base), 0), min: parts.reduce((t, e) => t + e.min, 0), base };
@@ -206,7 +206,7 @@ function logKcal(entries) {
         e = { ...e, min: e.min * Math.min(l.sets / all.length, 1) };
       } else e = { min: l.sets * 3, met: 6.0 };
     } else {
-      const planEx = day && day.exercises.find((x) => x.name === l.exerciseName);
+      const planEx = (day && day.exercises.find((x) => x.name === l.exerciseName)) || (c && c.days.flatMap((x) => x.exercises).find((x) => x.name === l.exerciseName));
       const ex = { kind: 'assistance', unit: '', ...(planEx || {}), name: l.exerciseName, sets: l.sets, reps: l.reps, deloadSets: 0, deloadReps: '' };
       e = exEnergy(c, ex, l.week);
     }
@@ -260,6 +260,58 @@ function exSummary(c, ex, w) {
   const wt = exWeight(c, ex);
   if (wt > 0) parts.push(kg(wt));
   return parts.join(' · ');
+}
+
+// ---------- Übungen kurzfristig verschieben ----------
+// c.exMoves[w][Übungs-ID] = ID des Trainingstags, an dem die Übung in Woche w gemacht wird.
+const exMove = (c, w, exId) => { const t = c.exMoves && c.exMoves[w] && c.exMoves[w][exId]; return t && dayById(c, t) ? t : null; };
+const homeDay = (c, ex) => c.days.find((d) => d.exercises.includes(ex)) || null;
+/** Übungen eines Tages in Woche w: eigene (ohne weggeschobene) plus hierher verschobene. */
+function dayExercises(c, d, w) {
+  const own = d.exercises.filter((e) => { const t = exMove(c, w, e.id); return !t || t === d.id; });
+  const guests = [];
+  c.days.forEach((o) => { if (o !== d) o.exercises.forEach((e) => { if (exMove(c, w, e.id) === d.id) guests.push(e); }); });
+  return own.concat(guests);
+}
+/** Vom Tag d in Woche w weggeschobene Übungen mit Zieltag. */
+const movedAway = (c, d, w) => d.exercises.map((e) => ({ ex: e, to: exMove(c, w, e.id) })).filter((x) => x.to && x.to !== d.id).map((x) => ({ ex: x.ex, to: dayById(c, x.to) }));
+function setExMove(c, ex, w, targetId, all) {
+  const home = homeDay(c, ex);
+  const weeks = all ? Array.from({ length: c.durationWeeks - w + 1 }, (_, i) => w + i) : [w];
+  c.exMoves = c.exMoves || {};
+  for (const ww of weeks) {
+    const o = c.exMoves[ww] = c.exMoves[ww] || {};
+    if (!targetId || (home && targetId === home.id)) delete o[ex.id]; else o[ex.id] = targetId;
+    if (!Object.keys(o).length) delete c.exMoves[ww];
+  }
+}
+const dayShort = (c, d, w) => weekdayName(dayWeekday(c, d, w)).slice(0, 2);
+
+// ---------- Werte der Vorwoche ----------
+/** Jüngster gespeicherter Eintrag dieser Übung vor Woche w im selben Zyklus. */
+function prevLog(c, ex, w) {
+  if (!ex.name) return null;
+  return state.logs.filter((l) => !l.isMainLift && l.cycleNumber === c.number && l.week < w && l.exerciseName === ex.name)
+    .sort((a, b) => b.week - a.week || String(b.date).localeCompare(String(a.date)))[0] || null;
+}
+const usePrev = () => state.settings.usePrev !== false;
+/** Startwerte einer Übung im Training: Plan oder – falls vorhanden – die tatsächlich gemachten Werte der Vorwoche. */
+function initEntry(c, ex, w, mode = usePrev()) {
+  const plan = { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false, src: 'plan' };
+  const l = mode ? prevLog(c, ex, w) : null;
+  if (!l) return plan;
+  // Wurde letzte Woche „obere Wdh. geschafft“ gemeldet, ist die Steigerung schon im Plan → übernehmen.
+  const inc = ex.increment || 2.5;
+  const progressed = l.progress === true || (l.progress === undefined && !ex.tmLift && l.weight > 0 && Math.abs(ex.weight - round2(l.weight + inc)) < 0.01);
+  const weight = progressed ? round2(l.weight + inc) : l.weight;
+  // In der Deload-Woche bleibt die reduzierte Satzzahl aus dem Plan.
+  const sets = w === 4 && ex.deloadSets > 0 ? Math.min(ex.deloadSets, l.sets) : l.sets;
+  return { ...plan, sets, reps: l.reps, weight, src: 'prev', prevWeek: l.week };
+}
+const sameAsPlan = (c, ex, e, w) => e.sets === exSets(ex, w) && String(e.reps) === String(exReps(ex, w)) && Math.abs((e.weight || 0) - exWeight(c, ex)) < 0.01;
+function entrySummary(c, ex, e, w) {
+  const tmp = { ...ex, sets: e.sets, reps: e.reps, deloadSets: 0, deloadReps: '', tmLift: '', weight: e.weight };
+  return exSummary(c, tmp, w);
 }
 
 /** Woche 3: 1+-Satz geschafft? null = nicht protokolliert. */
@@ -438,7 +490,7 @@ const draftKey = (c, d, w) => `${c.id}-${d.id}-${w}`;
 
 function dayRow(c, d, w, href, highlightToday = false) {
   const lift = liftByName(c, d.mainLift);
-  let info = `${d.exercises.length} Übungen`;
+  let info = `${dayExercises(c, d, w).length} Übungen`;
   if (lift) {
     const top = liftSets(c, lift, w)[2];
     info = `${esc(lift.name)}: ${top.reps} @ ${kg(top.weight)}`;
@@ -496,9 +548,38 @@ function openDemo(name) {
 }
 window.addEventListener('hashchange', closeDemo);
 
-function exerciseRow(c, ex, w, href) {
+/** Hinweis am ursprünglichen Tag: Übung ist diese Woche verschoben (mit Zurückholen). */
+const movedRow = (c, ex, to, w) => `<div class="row moved"><div class="grow"><div class="muted">${esc(ex.name)}</div>
+  <div class="tiny">↪ diese Woche am ${weekdayName(dayWeekday(c, to, w))} (${esc(to.name)})</div></div>
+  <button class="textbtn" data-action="ex-move" data-c="${c.id}" data-e="${ex.id}" data-w="${w}" data-to="">Zurückholen</button></div>`;
+/** Auswahl-Blatt: Übung in Woche w auf einen anderen Tag legen. */
+function openMoveSheet(c, exId, w) {
+  closeDemo();
+  const ex = c.days.flatMap((x) => x.exercises).find((x) => x.id === exId);
+  if (!ex) return;
+  const home = homeDay(c, ex);
+  const cur = exMove(c, w, ex.id) || home.id;
+  const days = c.days.filter((x) => dayPos(c, x, w) !== 0).sort((a, b) => dayWeekday(c, a, w) - dayWeekday(c, b, w));
+  const btn = (x) => `<button class="row link movepick ${x.id === cur ? 'on' : ''}" data-action="ex-move" data-c="${c.id}" data-e="${ex.id}" data-w="${w}" data-to="${x.id}">
+    <span class="grow"><span class="bold">${weekdayName(dayWeekday(c, x, w))}</span> <span class="tiny">${shortDate(weekDate(c, w, dayWeekday(c, x, w)))}</span>
+    <div class="tiny">${esc(x.name)}${x === home ? ' · laut Plan' : ''}</div></span>${x.id === cur ? '<span class="bold" style="color:var(--accent)">✓</span>' : ''}</button>`;
+  const el = document.createElement('div');
+  el.id = 'demo-sheet';
+  el.innerHTML = `<div class="demo-backdrop" data-action="demo-close"></div>
+    <div class="demo-panel" role="dialog" aria-label="Verschieben">
+      <div class="demo-head"><div class="grow"><div class="bold">${esc(ex.name)}</div><div class="tiny">In Woche ${w} an welchem Tag?</div></div>
+        <button class="demo-x" data-action="demo-close" aria-label="Schließen">✕</button></div>
+      <div class="card" style="margin-top:12px">${days.map(btn).join('')}</div>
+      ${w < c.durationWeeks ? `<label class="row card" style="margin-top:10px"><span class="grow">Auch für alle folgenden Wochen<div class="tiny">Woche ${w}–${c.durationWeeks} dieses Zyklus</div></span>
+        <span class="switch"><input type="checkbox" id="move-all"><i></i></span></label>` : ''}
+      <p class="tiny" style="margin:12px 4px 0">Der Grundplan bleibt unverändert. Sätze, Wiederholungen und Gewicht nimmt die Übung mit.</p>
+    </div>`;
+  document.body.appendChild(el);
+}
+function exerciseRow(c, ex, w, href, from = null) {
   const summary = exSummary(c, ex, w);
-  const deload = w === 4 && (ex.deloadSets > 0 || ex.deloadReps) ? ' <span class="badge deload">Deload</span>' : '';
+  let deload = w === 4 && (ex.deloadSets > 0 || ex.deloadReps) ? ' <span class="badge deload">Deload</span>' : '';
+  if (from) deload += ` <span class="badge upcoming">von ${dayShort(c, from, w)}</span>`;
   return row(`<div class="grow"><div>${esc(ex.name || 'Neue Übung')}${deload}</div>
     ${summary ? `<div class="sub num">${boldKg(esc(summary))}</div>` : ''}
     ${ex.remark || energyBase() ? `<div class="tiny">${[esc(ex.remark || ''), exKcalText(c, ex, w)].filter(Boolean).join(' · ')}</div>` : ''}</div>${demoBtn(ex.name)}`, href);
@@ -628,8 +709,10 @@ VIEWS.day = (cId, dId, wStr) => {
   const w = Number(wStr) || 1;
   const lift = liftByName(c, d.mainLift);
   const section = (kind, title) => {
-    const items = d.exercises.filter((e) => e.kind === kind);
-    return group(title, items.map((e) => exerciseRow(c, e, w, `#/exercise/${c.id}/${d.id}/${e.id}/${w}`)).join('')
+    const items = dayExercises(c, d, w).filter((e) => e.kind === kind);
+    const away = movedAway(c, d, w).filter((x) => x.ex.kind === kind);
+    return group(title, items.map((e) => { const h = homeDay(c, e); return exerciseRow(c, e, w, `#/exercise/${c.id}/${h.id}/${e.id}/${w}`, h !== d ? h : null); }).join('')
+      + away.map((x) => movedRow(c, x.ex, x.to, w)).join('')
       + `<div class="row"><button class="textbtn" data-action="add-ex" data-kind="${kind}" data-c="${c.id}" data-d="${d.id}" data-w="${w}">＋ ${title} hinzufügen</button></div>`);
   };
   const liftOptions = [['', 'Keine'], ...c.lifts.map((l) => [l.name, l.name])];
@@ -697,6 +780,16 @@ VIEWS.exercise = (cId, dId, eId, wStr) => {
       ${group('Woche 4 (Deload)', input('Sätze (0 = wie sonst)', ex, 'deloadSets', 'int')
         + input('Wiederholungen', ex, 'deloadReps', 'text', 'wie sonst'))}
       ${group('Bemerkung', textarea(ex, 'remark', 'z. B. je Seite, oben 1 Sek. halten'))}
+      ${(() => {
+        const home = homeDay(c, ex);
+        const cur = exMove(c, w, ex.id) || home.id;
+        const opts = c.days.filter((x) => dayPos(c, x, w) !== 0).sort((a, b) => dayWeekday(c, a, w) - dayWeekday(c, b, w))
+          .map((x) => `<option value="${x.id}" ${x.id === cur ? 'selected' : ''}>${weekdayName(dayWeekday(c, x, w))} · ${esc(x.name)}${x === home ? ' (Plan)' : ''}</option>`).join('');
+        return group(`Woche ${w}: an anderem Tag machen`,
+          `<label class="row field"><span>Tag</span><select data-exmove="1" data-c="${c.id}" data-e="${ex.id}" data-w="${w}">${opts}</select></label>`
+          + toggle('Auch für alle folgenden Wochen', ui, 'moveAll', `Woche ${w}–${c.durationWeeks} dieses Zyklus`),
+          'Der Grundplan bleibt unverändert; die Übung erscheint nur in dieser Woche am gewählten Tag (im Plan und im Training).');
+      })()}
       ${group('Reihenfolge', `<div class="row"><button class="textbtn" data-action="move-ex" data-dir="-1" data-c="${c.id}" data-d="${d.id}" data-e="${ex.id}">↑ Nach oben</button>
         <span class="grow"></span><button class="textbtn" data-action="move-ex" data-dir="1" data-c="${c.id}" data-d="${d.id}" data-e="${ex.id}">↓ Nach unten</button></div>`)}
       ${logs.length ? group('Zuletzt trainiert', logs.map((l) => row(`<span class="grow sub">${fmtDate(l.date)} · W${l.week}</span>
@@ -819,23 +912,29 @@ VIEWS.workout = (cId, dId, wStr) => {
       key, date: saved.length ? localDateTime(new Date(saved[0].date)) : localDateTime(),
       mainDone: savedMain ? sets.slice(0, savedMain.sets).map((x) => x.id) : [],
       plusReps: savedMain && savedMain.plusReps >= 0 ? savedMain.plusReps : (plusSet ? parseInt(plusSet.reps, 10) : 0),
-      entries: Object.fromEntries(d.exercises.map((ex) => {
+      entries: Object.fromEntries(dayExercises(c, d, w).map((ex) => {
         const l = saved.find((x) => !x.isMainLift && x.exerciseName === ex.name);
-        return [ex.id, l ? { done: true, sets: l.sets, reps: l.reps, weight: l.weight, progress: false }
-          : { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }];
+        return [ex.id, l ? { done: true, sets: l.sets, reps: l.reps, weight: l.weight, progress: !!l.progress, src: 'log' } : initEntry(c, ex, w)];
       })),
     };
   }
   const s = state.drafts[key];
-  d.exercises.forEach((ex) => { if (!s.entries[ex.id]) s.entries[ex.id] = { done: false, sets: exSets(ex, w), reps: exReps(ex, w), weight: exWeight(c, ex), progress: false }; });
+  const exs = dayExercises(c, d, w);
+  exs.forEach((ex) => { if (!s.entries[ex.id]) s.entries[ex.id] = initEntry(c, ex, w); });
   ui.session = s;
-  const total = d.exercises.length + sets.length;
-  const done = d.exercises.filter((ex) => s.entries[ex.id] && s.entries[ex.id].done).length + s.mainDone.length;
+  const total = exs.length + sets.length;
+  const done = exs.filter((ex) => s.entries[ex.id] && s.entries[ex.id].done).length + s.mainDone.length;
+  const prevAvail = exs.some((ex) => prevLog(c, ex, w));
 
   const entryView = (ex) => {
     const e = s.entries[ex.id];
     if (!e) return '';
-    const sub = [exSummary(c, ex, w), ex.remark, exKcalText(c, ex, w)].filter(Boolean).join(' · ');
+    const differs = !sameAsPlan(c, ex, e, w);
+    const sub = [differs ? entrySummary(c, ex, e, w) : exSummary(c, ex, w), ex.remark, exKcalText(c, ex, w)].filter(Boolean).join(' · ');
+    const home = homeDay(c, ex);
+    const tags = (home && home !== d ? ` <span class="badge upcoming">von ${dayShort(c, home, w)}</span>` : '')
+      + (e.src === 'prev' ? ` <span class="badge deload">wie W${e.prevWeek}</span>` : '');
+    const planNote = differs ? `<div class="tiny muted">Plan: ${esc(exSummary(c, ex, w) || '–')}</div>` : '';
     let details = '';
     if (e.done && ex.kind === 'assistance') {
       const b = bind(e);
@@ -852,11 +951,13 @@ VIEWS.workout = (cId, dId, wStr) => {
     }
     return `<div class="row entry"><div class="top">
       <button class="check ${e.done ? 'on' : ''}" data-action="toggle-done" data-e="${ex.id}">${e.done ? '✓' : ''}</button>
-      <div class="grow"><div>${esc(ex.name)}</div>${sub ? `<div class="tiny num">${boldKg(esc(sub))}</div>` : ''}</div>${demoBtn(ex.name)}</div>${details}</div>`;
+      <div class="grow"><div>${esc(ex.name)}${tags}</div>${sub ? `<div class="tiny num">${boldKg(esc(sub))}</div>` : ''}${planNote}</div>
+      <button class="demo-btn mv" data-action="ex-move-sheet" data-c="${c.id}" data-e="${ex.id}" data-w="${w}" aria-label="Auf anderen Tag verschieben">↪</button>${demoBtn(ex.name)}</div>${details}</div>`;
   };
 
-  const cardio = d.exercises.filter((e) => e.kind === 'cardio');
-  const assistance = d.exercises.filter((e) => e.kind === 'assistance');
+  const cardio = exs.filter((e) => e.kind === 'cardio');
+  const assistance = exs.filter((e) => e.kind === 'assistance');
+  const away = movedAway(c, d, w);
   let main = '';
   if (lift) {
     const e1rm = plusSet && s.plusReps > 0 ? plusSet.weight * (1 + s.plusReps / 30) : 0;
@@ -875,13 +976,15 @@ VIEWS.workout = (cId, dId, wStr) => {
       ${energyGroup(c, d, w)}
       ${group('', `<label class="row field"><span>Datum</span><input type="datetime-local" data-b="${bind(s)}" data-f="date" data-t="text" value="${esc(s.date)}"></label>
         <div class="row" style="display:block"><div class="sub">${done} von ${total} erledigt</div>
-        <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`,
+        <div class="progress"><div style="width:${total ? Math.round((done / total) * 100) : 0}%"></div></div></div>`
+        + (prevAvail ? `<div class="row field"><span>Vorgaben</span>${seg([['prev', 'Vorwoche'], ['plan', 'Plan']], usePrev() ? 'prev' : 'plan', 'prev-mode')}</div>` : ''),
         saved.length ? `✓ Gespeichert am ${new Date(saved[0].date).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}. Erneutes Speichern ersetzt diesen Eintrag.`
           : (s.touched ? `✓ Zwischenstand automatisch gesichert${s.savedAt ? ` (${s.savedAt})` : ''}. Zum Abschließen unten „Training speichern“ tippen.`
             : 'Abgehakte Übungen werden sofort gesichert, auch wenn du den Tab wechselst oder die App schließt.'))}
       ${cardio.length ? group('Kondition', cardio.map(entryView).join('')) : ''}
       ${main}
       ${assistance.length ? group('Assistenz', assistance.map(entryView).join('')) : ''}
+      ${away.length ? group('Diese Woche verschoben', away.map((x) => movedRow(c, x.ex, x.to, w)).join('')) : ''}
       <button class="btn" data-action="save-workout" ${done ? '' : 'disabled'}>✓ Training speichern</button>
       ${s.touched ? '<button class="btn secondary" data-action="discard-workout">Änderungen verwerfen</button>' : ''}`,
   };
@@ -1084,6 +1187,26 @@ const ACTIONS = {
     save();
     go('#/cycles');
   },
+  'prev-mode': (d) => {
+    state.settings.usePrev = d.value === 'prev';
+    const [, cId, dId, wStr] = route();
+    const c = cycleById(cId); const day = dayById(c, dId); const w = Number(wStr);
+    // noch nicht abgehakte Übungen neu vorbelegen
+    dayExercises(c, day, w).forEach((ex) => { const e = ui.session.entries[ex.id]; if (!e || !e.done) ui.session.entries[ex.id] = initEntry(c, ex, w); });
+    save(); render();
+    toast(usePrev() ? 'Werte der Vorwoche übernommen' : 'Werte aus dem Plan');
+  },
+  'ex-move-sheet': (d) => openMoveSheet(cycleById(d.c), d.e, Number(d.w)),
+  'ex-move': (d) => {
+    const c = cycleById(d.c); const w = Number(d.w);
+    const ex = c.days.flatMap((x) => x.exercises).find((x) => x.id === d.e);
+    if (!ex) return;
+    const allChk = document.getElementById('move-all');
+    setExMove(c, ex, w, d.to || null, !!(allChk && allChk.checked));
+    closeDemo(); save(); render();
+    const t = d.to && dayById(c, d.to);
+    toast(t && t !== homeDay(c, ex) ? `${ex.name} → ${weekdayName(dayWeekday(c, t, w))}` : `${ex.name} wieder am geplanten Tag`);
+  },
   'toggle-done': (d) => { const e = ui.session.entries[d.e]; e.done = !e.done; ui.session.touched = true; save(); render(); },
   'main-done': (d) => {
     const id = Number(d.id);
@@ -1115,11 +1238,11 @@ const ACTIONS = {
     // Bereits gespeicherten Eintrag dieses Tages ersetzen statt doppeln.
     const old = new Set(dayLogs(c, day, w).map((l) => l.id));
     state.logs = state.logs.filter((l) => !old.has(l.id));
-    for (const ex of day.exercises) {
+    for (const ex of dayExercises(c, day, w)) {
       const e = s.entries[ex.id];
       if (!e || !e.done) continue;
       state.logs.push({ id: uid(), date, cycleNumber: c.number, week: w, weekday: day.weekday, exerciseName: ex.name, sets: e.sets,
-        reps: e.reps, weight: e.weight, isMainLift: false, plusReps: -1 });
+        reps: e.reps, weight: e.weight, isMainLift: false, plusReps: -1, progress: !!e.progress });
       if (e.progress && !ex.tmLift) ex.weight = round2(e.weight + (ex.increment || 2.5));
     }
     const lift = liftByName(c, day.mainLift);
@@ -1196,6 +1319,16 @@ function applyInput(el, isChange) {
 document.addEventListener('input', (e) => { if (e.target.dataset && e.target.dataset.b) applyInput(e.target, false); });
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.dataset && el.dataset.exmove) {
+    const c = cycleById(el.dataset.c); const w = Number(el.dataset.w);
+    const ex = c.days.flatMap((x) => x.exercises).find((x) => x.id === el.dataset.e);
+    setExMove(c, ex, w, el.value, !!ui.moveAll);
+    save();
+    // Übung gehört weiter zu ihrem Grundplan-Tag → Seite bleibt gültig
+    render();
+    toast(el.value === homeDay(c, ex).id ? 'Wieder am geplanten Tag' : `Verschoben auf ${weekdayName(dayWeekday(c, dayById(c, el.value), w))}`);
+    return;
+  }
   if (el.dataset && el.dataset.sched) {
     const c = cycleById(el.dataset.c); const day = dayById(c, el.dataset.d);
     setDayPos(c, day, Number(el.dataset.w), Number(el.value));

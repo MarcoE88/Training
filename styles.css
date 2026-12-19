@@ -401,3 +401,9 @@ input::placeholder, textarea::placeholder { color: var(--faint); }
 .demo-cues li { margin: 6px 0; }
 @keyframes demoUp { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes demoFade { from { opacity: 0; } }
+
+/* Übung verschieben */
+.movepick { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; display: flex; align-items: center; gap: 8px; }
+.movepick.on { background: var(--accent-soft); }
+.row.moved { opacity: 0.85; }
+.demo-btn.mv { background: var(--seg); color: var(--muted); font-size: 16px; }
